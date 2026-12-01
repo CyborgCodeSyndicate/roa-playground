@@ -6,6 +6,14 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      environment:
+        description: OrangeHRM test environment
+        required: true
+        type: choice
+        default: staging
+        options:
+          - staging
+          - dev
       tagsInclude:
         description: JUnit tags to include
         required: false
@@ -22,17 +30,12 @@ jobs:
       kind: ui
       project_module: roa-e2e-check
       java_version: '27'
+      test_profiles: e2e,${{ inputs.environment }}
       tags_include: ${{ inputs.tagsInclude }}
       tags_exclude: ${{ inputs.tagsExclude }}
       max_methods_per_job: 4
-      test_environment: orangehrm-shared
-      test_secret_names: '["ORANGEHRM_SITE_USER", "ORANGEHRM_SITE_PASSWORD", "ORANGEHRM_ADMIN_USER", "ORANGEHRM_ADMIN_PASSWORD"]'
-      mvn_extra_test_args: >-
-        -Dskill.required.message=general.required
-        "-DORANGEHRM_SITE_USER=$ROA_TEST_SECRET_1"
-        "-DORANGEHRM_SITE_PASSWORD=$ROA_TEST_SECRET_2"
-        "-DORANGEHRM_ADMIN_USER=$ROA_TEST_SECRET_3"
-        "-DORANGEHRM_ADMIN_PASSWORD=$ROA_TEST_SECRET_4"
+      github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
+      test_properties_secret: ROA_TEST_PROPERTIES
       grid_hub_image: selenium/hub:4.44.0
       grid_node_image: selenium/node-chrome:4.44.0
       grid_node_max_sessions: 3

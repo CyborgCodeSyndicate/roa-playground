@@ -15,11 +15,12 @@
     <name>ROA End-to-End Check</name>
     <properties>
         <java.version>27</java.version>
-        <ui.config.file>config-stage</ui.config.file>
-        <api.config.file>config-stage</api.config.file>
-        <db.config.file>config-stage</db.config.file>
-        <framework.config.file>config-stage</framework.config.file>
-        <test.data.file>test_data-stage</test.data.file>
+        <playground.environment>staging</playground.environment>
+        <ui.config.file>config-${playground.environment}</ui.config.file>
+        <api.config.file>config-${playground.environment}</api.config.file>
+        <db.config.file>config-${playground.environment}</db.config.file>
+        <framework.config.file>config-${playground.environment}</framework.config.file>
+        <test.data.file>test_data-${playground.environment}</test.data.file>
         <surefire.forkCount>1</surefire.forkCount>
     </properties>
     <build>
@@ -29,6 +30,9 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <enablePropertiesElement>false</enablePropertiesElement>
+                    <systemPropertyVariables>
+                        <playground.environment>${playground.environment}</playground.environment>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
@@ -54,4 +58,18 @@
         </dependency>
     </dependencies>
 
+    <profiles>
+        <profile>
+            <id>dev</id>
+            <properties>
+                <playground.environment>dev</playground.environment>
+            </properties>
+        </profile>
+        <profile>
+            <id>staging</id>
+            <properties>
+                <playground.environment>staging</playground.environment>
+            </properties>
+        </profile>
+    </profiles>
 </project>

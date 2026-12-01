@@ -12,11 +12,15 @@ public final class Environment {
     }
 
     public static String baseUrl() {
-        String value = optional("ORANGEHRM_BASE_URL").orElse(SHARED_URL);
+        boolean development = "dev".equals(System.getProperty("playground.environment"));
+        String value = development ? required("ORANGEHRM_BASE_URL") : optional("ORANGEHRM_BASE_URL").orElse(SHARED_URL);
         URI uri = URI.create(value);
         if (uri.getHost() == null || uri.getRawUserInfo() != null || uri.getRawQuery() != null
                 || uri.getRawFragment() != null || !("https".equals(uri.getScheme()) || "http".equals(uri.getScheme()))) {
             throw new IllegalStateException("ORANGEHRM_BASE_URL must be an HTTP(S) application URL without credentials.");
+        }
+        if (development && isSharedOrigin(uri)) {
+            throw new IllegalStateException("The dev profile needs a separate OrangeHRM URL.");
         }
         return value.endsWith("/") ? value.substring(0, value.length() - 1) : value;
     }
