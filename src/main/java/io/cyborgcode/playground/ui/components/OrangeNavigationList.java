@@ -19,8 +19,18 @@ public final class OrangeNavigationList extends OxdElements implements ItemList 
 
     private List<SmartWebElement> search(SmartWebElement parent, String... values) {
         return Arrays.stream(values).map(value -> driver.getWait().until(ignored ->
-                findAll(parent, LINKS).stream().filter(link -> link.isDisplayed() && value.equals(link.getText().strip()))
+                findAll(parent, LINKS).stream().filter(link -> link.isDisplayed() && matches(link, value))
                         .findFirst().orElse(null))).toList();
+    }
+
+    private static boolean matches(SmartWebElement link, String value) {
+        return value.equals(link.getText().strip())
+                || (value.startsWith("/") && link.getDomProperty("href").endsWith(value));
+    }
+
+    private SmartWebElement visibleList(By locator) {
+        return driver.getWait().until(ignored -> findAll(null, locator).stream()
+                .filter(SmartWebElement::isDisplayed).findFirst().orElse(null));
     }
 
     private static boolean selected(SmartWebElement link) {
@@ -28,7 +38,7 @@ public final class OrangeNavigationList extends OxdElements implements ItemList 
     }
 
     @Override public void select(SmartWebElement container, String... values) { search(container, values).forEach(SmartWebElement::click); }
-    @Override public void select(By locator, String... values) { select(find(null, locator), values); }
+    @Override public void select(By locator, String... values) { select(visibleList(locator), values); }
     @Override public String select(SmartWebElement container, Strategy strategy) {
         var selected = OrangeChoices.choose(findAll(container, LINKS), strategy);
         String value = selected.getText().strip();
@@ -47,7 +57,7 @@ public final class OrangeNavigationList extends OxdElements implements ItemList 
     @Override public void deSelect(By... locators) { throw selectionRequired(); }
 
     @Override public boolean areSelected(SmartWebElement container, String... values) { return search(container, values).stream().allMatch(OrangeNavigationList::selected); }
-    @Override public boolean areSelected(By locator, String... values) { return areSelected(find(null, locator), values); }
+    @Override public boolean areSelected(By locator, String... values) { return areSelected(visibleList(locator), values); }
     @Override public boolean areSelected(String... values) { return areSelected((SmartWebElement) null, values); }
     @Override public boolean areSelected(By... locators) { return located(locators).stream().allMatch(OrangeNavigationList::selected); }
     @Override public boolean areEnabled(SmartWebElement container, String... values) { return search(container, values).stream().allMatch(SmartWebElement::isEnabled); }

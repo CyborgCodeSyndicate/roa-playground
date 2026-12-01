@@ -8,7 +8,7 @@ import org.openqa.selenium.By;
 public enum NavigationList implements ListUiElement {
     MAIN;
 
-    @Override public By locator() { return By.cssSelector(".oxd-main-menu"); }
+    @Override public By locator() { return By.cssSelector("aside ul.oxd-main-menu"); }
     @Override public Enum<?> enumImpl() { return this; }
 
     @Override

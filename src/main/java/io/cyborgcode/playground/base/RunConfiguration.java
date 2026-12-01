@@ -9,8 +9,6 @@ public final class RunConfiguration implements LauncherSessionListener {
     public void launcherSessionOpened(LauncherSession session) {
         System.getProperties().putIfAbsent("ui.base.url", Environment.baseUrl());
         System.getProperties().putIfAbsent("api.base.url", Environment.baseUrl() + "/api/v2");
-        copyEnv("ORANGEHRM_DB_USER", "db.default.username");
-        copyEnv("ORANGEHRM_DB_PASSWORD", "db.default.password");
         copyEnv("ORANGEHRM_DB_PORT", "db.default.port");
     }
 

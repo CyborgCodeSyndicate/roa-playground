@@ -53,9 +53,10 @@ class OrangeControlsTest extends BaseQuest {
                 .getRadioField().validateIsSelected(RadioFields.ENTITLEMENT_YES)
                 .getRadioField().validateIsNotSelected(RadioFields.ENTITLEMENT_NO)
                 .getButtonField().click(ButtonFields.CANCEL)
-                .getListField().select(NavigationList.MAIN, "Dashboard")
+                .awaitScreen(Screens.LEAVE_TYPES)
+                .getListField().select(NavigationList.MAIN, Screens.DASHBOARD.path())
                 .awaitScreen(Screens.DASHBOARD)
-                .getListField().validateIsSelected(NavigationList.MAIN, "Dashboard")
+                .getListField().validateIsSelected(NavigationList.MAIN, Screens.DASHBOARD.path())
                 .drop().complete();
     }
 

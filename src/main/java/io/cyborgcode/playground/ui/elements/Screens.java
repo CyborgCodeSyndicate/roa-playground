@@ -7,6 +7,7 @@ public enum Screens {
     ADD_SKILL("/admin/saveSkills"),
     ADD_EMPLOYEE("/pim/addEmployee"),
     ADD_LEAVE_TYPE("/leave/defineLeaveType"),
+    LEAVE_TYPES("/leave/leaveTypeList"),
     LOCATIONS("/admin/viewLocations"),
     ADD_LOCATION("/admin/saveLocation"),
     ADD_WORK_SHIFT("/admin/saveWorkShifts");

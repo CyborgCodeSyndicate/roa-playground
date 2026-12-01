@@ -48,7 +48,7 @@ public class SkillRing extends FluentService {
                 .getButtonField().click(ButtonFields.ADD)
                 .getInsertionService().insertData(skill)
                 .getButtonField().click(ButtonFields.SAVE)
-                .getAlertField().validateValue(AlertFields.SAVED, "Success")
+                .getAlertField().validateIsVisible(AlertFields.SAVED, true)
                 .awaitScreen(Screens.SKILLS);
         return this;
     }

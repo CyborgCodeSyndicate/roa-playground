@@ -45,11 +45,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @API
 @Tag("shared")
-@StaticTestData(SkillData.class)
 class SkillsApiTest extends BaseQuest {
     @Test
     @Smoke
     @Description("Create, retrieve, update and delete one skill owned by this test.")
+    @StaticTestData(SkillData.class)
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
     @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
     void skillLifecycle_updatesAndRemovesOwnedSkill(Quest quest,

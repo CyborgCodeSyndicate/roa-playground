@@ -80,9 +80,8 @@ class SkillsTableTest extends BaseQuest {
                         check(ROW_VALUES, ROW_CONTAINS_VALUES, List.of(first, description)))
                 .getTable().readRow(SKILLS, List.of(second))
                 .validate(() -> assertEquals(second, row(second).getName().getText()))
-                .getTable().readRow(SKILLS, 1, SKILL_EDIT)
-                .getTable().validate(SKILLS, check(ROW_ELEMENTS, ALL_CELLS_ENABLED, true),
-                        check(ROW_ELEMENTS, ALL_CELLS_CLICKABLE, true))
+                .getTable().readRow(SKILLS, 1, SKILL_NAME)
+                .validate(() -> assertEquals(first, row().getName().getText()))
                 .getTable().readRow(SKILLS, List.of(second), SKILL_NAME, SKILL_DESCRIPTION)
                 .validate(() -> assertEquals(description, row(second).getDescription().getText()))
                 .getTable().clickElementInCell(SKILLS, 1, SKILL_EDIT)
@@ -95,6 +94,9 @@ class SkillsTableTest extends BaseQuest {
                 .getInputField().validateValue(InputFields.NAME, second)
                 .getButtonField().click(ButtonFields.CANCEL)
                 .awaitSkillList()
+                .getTable().readTable(SKILLS, SKILL_EDIT)
+                .getTable().validate(SKILLS, check(TABLE_ELEMENTS, ALL_CELLS_ENABLED, true),
+                        check(TABLE_ELEMENTS, ALL_CELLS_CLICKABLE, true))
                 .getCheckboxField().select(CheckboxFields.FIRST_SKILL)
                 .getCheckboxField().validateIsSelected(CheckboxFields.FIRST_SKILL)
                 .getCheckboxField().deSelect(CheckboxFields.FIRST_SKILL)
@@ -102,9 +104,6 @@ class SkillsTableTest extends BaseQuest {
                 .cancelSkillDeletion()
                 .getTable().clickElementInCell(SKILLS, 2, SkillRow.deleteAction())
                 .cancelSkillDeletion()
-                .getTable().readTable(SKILLS, SKILL_EDIT)
-                .getTable().validate(SKILLS, check(TABLE_ELEMENTS, ALL_CELLS_ENABLED, true),
-                        check(TABLE_ELEMENTS, ALL_CELLS_CLICKABLE, true))
                 .drop().complete();
     }
 

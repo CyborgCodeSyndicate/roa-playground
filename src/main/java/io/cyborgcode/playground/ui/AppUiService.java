@@ -25,7 +25,9 @@ public final class AppUiService extends UiServiceFluent<AppUiService> {
     }
 
     public AppUiService open(Screens screen) {
-        return getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
+        getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
+        getDriver().manage().window().setSize(ChromeConfiguration.DESKTOP_SIZE);
+        return this;
     }
 
     public AppUiService awaitScreen(Screens screen) {
@@ -40,8 +42,7 @@ public final class AppUiService extends UiServiceFluent<AppUiService> {
     }
 
     public AppUiService awaitSkillName(String name) {
-        getDriver().getWait().until(ExpectedConditions.domPropertyToBe(
-                getDriver().findElement(InputFields.NAME.locator()), "value", name));
+        getDriver().getWait().until(ExpectedConditions.textToBePresentInElementValue(InputFields.NAME.locator(), name));
         return this;
     }
 

@@ -21,6 +21,7 @@ import java.net.URI;
 
 @Configuration
 public class ChromeConfiguration {
+    static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
     @Bean
     @Primary
     @Lazy
@@ -49,7 +50,7 @@ public class ChromeConfiguration {
     }
 
     private static SmartWebDriver wrap(WebDriver driver) {
-        driver.manage().window().setSize(new Dimension(1600, 1100));
+        driver.manage().window().setSize(DESKTOP_SIZE);
         // ROA 1.0.0-rc-3 expects an EventFiringDecorator when it unwraps drivers for CDP and reporting.
         return new SmartWebDriver(new EventFiringDecorator<>(new WebDriverListener() { }).decorate(driver));
     }

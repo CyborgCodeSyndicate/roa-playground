@@ -13,9 +13,11 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 
 @TableInfo(tableContainerLocator = @FindBy(css = ".oxd-table"),
-        rowsLocator = @FindBy(css = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border"),
+        rowsLocator = @FindBy(css = SkillRow.ROWS),
         headerRowLocator = @FindBy(css = ".oxd-table-header .oxd-table-row"))
 public class SkillRow {
+    public static final String ROWS = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
+
     @TableCellLocator(cellLocator = @FindBy(css = "[role=cell]:nth-child(2)"))
     private TableCell name;
 

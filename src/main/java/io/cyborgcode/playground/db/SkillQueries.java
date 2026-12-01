@@ -1,5 +1,7 @@
 package io.cyborgcode.playground.db;
 
+import io.cyborgcode.playground.data.test_data.Environment;
+import io.cyborgcode.roa.db.config.DatabaseConfiguration;
 import io.cyborgcode.roa.db.query.DbQuery;
 
 import java.nio.charset.StandardCharsets;
@@ -30,6 +32,14 @@ public enum SkillQueries implements DbQuery<SkillQueries> {
     @Override
     public SkillQueries enumImpl() {
         return this;
+    }
+
+    @Override
+    public DatabaseConfiguration config() {
+        DatabaseConfiguration database = DbQuery.super.config();
+        database.setDbUser(Environment.required("ORANGEHRM_DB_USER"));
+        database.setDbPassword(Environment.required("ORANGEHRM_DB_PASSWORD"));
+        return database;
     }
 
     // ROA replaces SQL placeholders as text. Hex encodes UTF-8 values before interpolation.
