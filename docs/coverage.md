@@ -47,3 +47,13 @@ The audit used the `main` branches of the [three example modules](https://github
 | OrangeHRM uses one relational backend | Multi-engine connectors and external test-management integrations require separate targets. |
 | The chosen OrangeHRM surfaces are regular DOM and Chrome runs are the selected browser boundary | Shadow-root search, automatic Selenium recovery policies, and other browser drivers remain unverified. Password entry stays outside generic form insertion because the released insertion service reports its input values. |
 | The PIM sort menu offers ascending and descending and the employee-ID filter accepts one value | The suite validates those operations. A no-sort menu action and multiple selected filter values have no counterpart in this widget. |
+
+Other public operations without end-to-end evidence include table cell value insertion, custom assertion registration, native browser prompt handling, and switching into embedded frames.
+
+## Verification
+
+| Target | Java | Result |
+| --- | --- | --- |
+| Existing isolated OrangeHRM 5.9.1 and MariaDB | Temurin 27.0.1.1 | 21 passed, with interception excluded |
+| Team deployment from the workstation | Temurin 27.0.1.1 | 9 UI and API tests passed |
+| Team deployment from GitHub Actions | Temurin 27.0.1.1 | [9 distinct tests passed across 3 runner jobs](https://github.com/CyborgCodeSyndicate/roa-playground/actions/runs/46699587524). The shared workflow generated the merged Allure report. |
