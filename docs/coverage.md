@@ -40,9 +40,9 @@ The audit used the `main` branches of the [three example modules](https://github
 | Boundary | Effect |
 | --- | --- |
 | The shared database requires an owner-authorized tunnel | Database scenarios use the isolated OrangeHRM 5.9.1 database. |
-| ROA rc-3 interception requires a local `ChromeDriver` and uses CDP 148 | Selenium Grid uses a `RemoteWebDriver`, so the shared workflow excludes this scenario. |
+| ROA rc-3 interception requires a local `ChromeDriver` and uses CDP 148 | The Grid run excludes this scenario. With compatible local Chrome, the normal OrangeHRM browser flow reproduced a `NullPointerException` while accessing the interception history. The scenario remains unverified. |
 | ROA rc-3 resolves `StaticTestData` and `Ripper` on test methods and feeds a flat list to row-element assertions | The suite uses method-level annotations and the whole-table target for enabled and clickable cell checks. |
-| The shared workflow calls `docker-compose`, which is absent on the GitHub runner. It also accepts Maven credentials only. | The caller delegates to the same workflow as the examples. A shared workflow change is required for this deployment because OrangeHRM credentials are stored in the protected `orangehrm-shared` environment. |
+| The published shared workflow calls the legacy `docker-compose` executable and only accepts Maven credentials. | The playground calls the shared workflow's `orangehrm-test-secrets` branch, which uses Compose v2 and expands selected GitHub Secrets into Maven arguments on the protected test runner. |
 | The test account has data access. | DB hooks seed and clean application rows. Schema migration requires an account with schema privileges. |
 | OrangeHRM uses one relational backend | Multi-engine connectors and external test-management integrations require separate targets. |
 | The chosen OrangeHRM surfaces are regular DOM and Chrome runs are the selected browser boundary | Shadow-root search, automatic Selenium recovery policies, and other browser drivers remain unverified. Password entry stays outside generic form insertion because the released insertion service reports its input values. |

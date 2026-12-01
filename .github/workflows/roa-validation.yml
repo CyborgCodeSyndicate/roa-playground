@@ -37,6 +37,4 @@ jobs:
       grid_node_image: selenium/node-chrome:4.44.0
       grid_node_max_sessions: 3
       pages_publish: false
-    secrets:
-      maven_user: ${{ secrets.GH_PACKAGES_USER }}
-      maven_token: ${{ secrets.GH_PACKAGES_PAT }}
+    secrets: inherit

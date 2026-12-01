@@ -36,6 +36,6 @@ The team deployment's database is private. The team guide describes its authoriz
 
 ## GitHub Actions
 
-The workflow is a direct call to the [shared ROA workflow](https://github.com/CyborgCodeSyndicate/roa-github-workflows/blob/v1.0.0-rc-3/.github/workflows/roa-tests.yml) used by the example projects. The shared workflow owns test discovery, fan-out, Grid, and Allure reporting. The workflow dispatch defaults to the `shared` tag.
+The workflow calls the [`orangehrm-test-secrets` branch of the shared ROA workflow](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets). The shared workflow owns test discovery, fan-out, Grid, and Allure reporting. The workflow dispatch defaults to the `shared` tag. The execution jobs load the four credentials from the protected `orangehrm-shared` environment and substitute them into the Maven test arguments on the runner.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
