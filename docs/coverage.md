@@ -42,3 +42,5 @@ Reference revisions are the example projects at `721eafa`, ROA source at `ea9ba1
 | The shared reusable workflow has no application-secret injection or target setup step | The repository workflow uses the upstream splitter and workflow structure with its own setup and protected credentials. |
 | Production-style schema privileges are unavailable to the test account | The DB hooks seed and clean real application rows. Schema migration belongs to the isolated application installer. |
 | OrangeHRM uses one relational backend | Multi-engine connectors and external test-management integrations require separate targets. |
+| The chosen OrangeHRM surfaces are regular DOM and Chrome runs are the selected browser boundary | Shadow-root search, automatic Selenium recovery policies, and other browser drivers remain unverified. Password entry stays outside generic form insertion because the released insertion service reports its input values. |
+| The PIM sort menu offers ascending and descending and the employee-ID filter accepts one value | The suite validates those operations. A no-sort menu action and multiple selected filter values have no counterpart in this widget. |

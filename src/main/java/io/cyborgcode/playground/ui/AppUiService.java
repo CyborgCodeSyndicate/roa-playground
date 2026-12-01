@@ -19,6 +19,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.Dimension;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.decorators.Decorated;
 
@@ -64,11 +65,11 @@ public final class AppUiService extends UiServiceFluent<AppUiService> {
 
     public AppUiService awaitEmployeeIds(List<String> expected, boolean exactResults) {
         By cells = By.cssSelector(Tables.CARD_ROWS + " > " + Tables.ID_CELL);
-        getDriver().getWait().until(driver -> {
+        getDriver().getWait().until(ExpectedConditions.refreshed(driver -> {
             var ids = driver.findElements(cells).stream().map(WebElement::getText)
                     .filter(id -> exactResults || expected.contains(id)).toList();
             return ids.equals(expected);
-        });
+        }));
         return this;
     }
 
@@ -92,8 +93,16 @@ public final class AppUiService extends UiServiceFluent<AppUiService> {
         chrome.executeCdpCommand("Network.setBlockedURLs", Map.of("urls", List.of("*favicon.ico")));
         for (String pair : session.getValue().split("; ")) {
             String[] parts = pair.split("=", 2);
-            chrome.executeCdpCommand("Network.setCookie", Map.of(
-                    "url", request.urlPrefix(), "path", "/", "name", parts[0], "value", parts[1]));
+            try {
+                var result = chrome.executeCdpCommand("Network.setCookie", Map.of(
+                        "url", request.urlPrefix(), "path", "/", "name", parts[0], "value", parts[1]));
+                if (Boolean.FALSE.equals(result.get("success"))) {
+                    throw new IllegalStateException("Chrome rejected the OrangeHRM session.");
+                }
+            } catch (WebDriverException ignored) {
+                // Selenium command diagnostics can contain the cookie value.
+                throw new IllegalStateException("Chrome could not initialize the OrangeHRM session.");
+            }
         }
         return getNavigation().navigate(request.urlPrefix());
     }

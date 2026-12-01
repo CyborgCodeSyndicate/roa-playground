@@ -32,9 +32,9 @@ jobs:
             -DtestSplitter.parallel.methods=true \
             -DtestSplitter.max.number.runners=4
           jq -ce '
-            map({id: .jobIndex, classes: [.classes[] | select(contains(".NativeInterceptionTest") | not)]})
-            | map(select(.classes | length > 0))
-            | select(length > 1)
+            select(length > 1 and all(.[]; ((.classes | length) > 0 and .totalMethods > 0)))
+            | select(all(.[].classes[]; contains(".NativeInterceptionTest") | not))
+            | map({id: .jobIndex, classes: .classes, expected: .totalMethods})
           ' grouped-tests.json > grid-matrix.json
           echo "matrix=$(cat grid-matrix.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
@@ -154,33 +154,17 @@ jobs:
     needs: [grid, native]
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: roa-split-plan
+          path: suite-plan
       - uses: actions/download-artifact@v4
         with:
           pattern: '*-results*'
           path: suite-results
       - name: Verify distinct, successful test identities
-        run: |
-          python - <<'PY'
-          from collections import Counter
-          from pathlib import Path
-          import os
-          import xml.etree.ElementTree as ET
-
-          cases = Counter()
-          active_shards = set()
-          for report in Path('suite-results').rglob('TEST-*.xml'):
-              active_shards.add(report.parts[1])
-              for case in ET.parse(report).getroot().findall('testcase'):
-                  if any(case.find(tag) is not None for tag in ('failure', 'error', 'skipped')):
-                      raise SystemExit('A reported isolated test did not pass.')
-                  cases[(case.attrib['classname'], case.attrib['name'])] += 1
-          if len(active_shards) < 3 or not cases or any(count != 1 for count in cases.values()):
-              raise SystemExit('Expected unique test identities from multiple Grid shards and native Chrome.')
-          summary = f'{len(cases)} distinct isolated tests passed across {len(active_shards)} jobs.'
-          print(summary)
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as target:
-              target.write(summary + '\n')
-          PY
+        run: python environment/verify-shards.py suite-plan/grid-matrix.json suite-results
       - name: Generate the merged Allure report
         run: |
           mkdir -p merged-allure
