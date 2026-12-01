@@ -20,11 +20,11 @@ import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @API
-@Tag("shared")
 @ApiHook(when = BEFORE, type = OrangeApiHooks.Data.CHECK_EMPLOYEE_SERVICE, arguments = OrangeApiHooks.BASELINE)
 @ApiHook(when = AFTER, type = OrangeApiHooks.Data.CHECK_EMPLOYEE_SERVICE, arguments = OrangeApiHooks.BASELINE)
 class ApiHooksTest extends BaseQuest {
     @Test
+    @Tag("shared")
     @Regression
     @Description("The API hook yields an employee count and explicit API authentication permits another count request.")
     void employeeCount_remainsAvailableAfterHook(Quest quest) {

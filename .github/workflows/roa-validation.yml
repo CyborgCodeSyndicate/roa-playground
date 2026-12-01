@@ -24,6 +24,7 @@ jobs:
       java_version: '27'
       tags_include: ${{ inputs.tagsInclude }}
       tags_exclude: ${{ inputs.tagsExclude }}
+      max_methods_per_job: 4
       grid_node_max_sessions: 3
       pages_publish: false
     secrets:

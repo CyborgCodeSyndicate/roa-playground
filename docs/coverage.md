@@ -33,7 +33,7 @@ The audit used the `main` branches of the [three example modules](https://github
 | Database engine, SQL parameters, result storage, typed projection, row count, row fields, column names, retry, DB journey, typed pre-arguments and soft assertions | UI complex and DB library | `SkillsDatabaseTest`, `SkillPersistenceTest` |
 | Before/after DB hooks, arguments, hook storage, DML row count | UI complex and DB library | `SkillDbHooks`, `SkillsDatabaseTest` |
 | UI-to-API-to-DB comparison in a single Quest | UI complex pattern | `SkillPersistenceTest` matches the ID, name and description |
-| Distributed JUnit method discovery, independent runners, Selenium remote | Shared workflows | `roa-validation.yml` |
+| Distributed JUnit method discovery, independent runners, Selenium remote | Shared workflows | `roa-validation.yml` delegates discovery and execution using method-level `shared` tags recognized by the splitter. |
 
 ## Environment and framework boundaries
 

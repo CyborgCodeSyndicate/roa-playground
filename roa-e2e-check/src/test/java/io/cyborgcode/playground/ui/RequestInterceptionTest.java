@@ -31,9 +31,9 @@ import static org.apache.http.HttpStatus.SC_OK;
 
 @UI
 @API
-@Tag("interception")
 class RequestInterceptionTest extends BaseQuest {
     @Test
+    @Tag("interception")
     @Regression
     @Description("Intercept an authenticated Chrome request to OrangeHRM and compare its count with the REST ring.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)

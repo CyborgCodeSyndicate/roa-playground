@@ -46,9 +46,9 @@ import static org.apache.http.HttpStatus.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @API
-@Tag("shared")
 class SkillsApiTest extends BaseQuest {
     @Test
+    @Tag("shared")
     @Smoke
     @Description("Create, retrieve, update and delete one skill owned by this test.")
     @StaticTestData(SkillData.class)
@@ -83,6 +83,7 @@ class SkillsApiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Regression
     @Description("An exact skill search returns the owned skill, and offset one retains the count with no remaining row.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
@@ -117,6 +118,7 @@ class SkillsApiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Regression
     @Description("OrangeHRM rejects a skill with a missing name and preserves the independently-created fixture.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class)
@@ -137,6 +139,7 @@ class SkillsApiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Regression
     @Description("ROA polls the original description, then polls again to observe an edit to the owned skill.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
@@ -149,6 +152,7 @@ class SkillsApiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Regression
     @Description("An omitted optional description is null for the owned skill in both item and list responses.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
@@ -169,6 +173,7 @@ class SkillsApiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Regression
     @Description("Poll OrangeHRM's password validation for a non-secret sample and compare the returned strength.")
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)

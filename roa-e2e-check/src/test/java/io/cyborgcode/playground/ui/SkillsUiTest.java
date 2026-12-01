@@ -38,9 +38,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @UI
 @API
-@Tag("shared")
 class SkillsUiTest extends BaseQuest {
     @Test
+    @Tag("shared")
     @Smoke
     @Description("A skill saved through OrangeHRM UI can be read from the API using the cached browser session.")
     @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class, cacheCredentials = true)
@@ -58,6 +58,7 @@ class SkillsUiTest extends BaseQuest {
     }
 
     @Test
+    @Tag("shared")
     @Smoke
     @Description("The unsaved skill form stores the entered name and reports a required-field error after clearing it.")
     @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class)
