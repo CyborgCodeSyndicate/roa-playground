@@ -1,0 +1,7 @@
+Processed Journey Data:
+-------------------
+Journey: SECOND_SKILL
+  {
+    "name" : "ROA-ea66c49b-7e31-447d-905b-296d718600e4",
+    "description" : "Created by one ROA Playground test."
+  }

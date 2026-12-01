@@ -1,0 +1,18 @@
+🤖 CYBORG 🤖 2026-12-01T17:54:48,692 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest: 'passwordValidation_canBePolledWithARequestBody(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-01T17:54:48,694 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:48,696 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:49,146 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:49,604 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:49,610 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Accept=[application/json], Accept-Language=[en-US, en;q=0.8]}
+🤖 CYBORG 🤖 2026-12-01T17:54:50,074 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:50,080 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Accept=[application/json], Accept-Language=[en-US, en;q=0.8]}
+🤖 CYBORG 🤖 2026-12-01T17:54:50,544 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:50,549 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Accept=[application/json], Accept-Language=[en-US, en;q=0.8]}
+🤖 CYBORG 🤖 2026-12-01T17:54:51,021 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:51,026 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Accept=[application/json], Accept-Language=[en-US, en;q=0.8]}
+🤖 CYBORG 🤖 2026-12-01T17:54:51,487 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-01T17:54:51,496 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-01T17:54:51,497 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-01T17:54:51,498 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-01T17:54:51,498 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-01T17:54:51,501 [scenario=SkillsApiTest.passwordValidation_canBePolledWithARequestBody] INFO  [QUEST] - The quest of 'passwordValidation_canBePolledWithARequestBody(Quest)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.

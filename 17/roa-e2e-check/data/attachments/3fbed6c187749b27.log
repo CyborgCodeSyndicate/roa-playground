@@ -1,0 +1,27 @@
+🤖 CYBORG 🤖 2026-12-01T17:54:39,359 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest: 'skillDescriptionRetry_observesChangeAcrossProbes(Quest, SkillDraft)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-01T17:54:39,522 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:40,892 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-01T17:54:40,925 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-01T17:54:40,931 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:42,156 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-01T17:54:42,165 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-01T17:54:42,395 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:42,409 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Prepared RequestSpecification with pathParams: {id=123}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-01T17:54:42,897 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Prepared RequestSpecification with pathParams: {id=123}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-01T17:54:43,566 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Prepared RequestSpecification with pathParams: {id=123}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-01T17:54:44,029 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [COMMON] - Condition satisfied on attempt #2, returning result.
+🤖 CYBORG 🤖 2026-12-01T17:54:44,032 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-01T17:54:44,034 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-01T17:54:44,039 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-01T17:54:44,059 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-01T17:54:44,062 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-01T17:54:44,068 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-17bab1ac-31b0-4f2d-816d-2bea709fe58e, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-01T17:54:44,525 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-01T17:54:44,529 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-01T17:54:45,047 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-01T17:54:45,049 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-01T17:54:45,054 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-17bab1ac-31b0-4f2d-816d-2bea709fe58e, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-01T17:54:45,510 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-01T17:54:45,513 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-01T17:54:45,525 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-01T17:54:45,533 [scenario=SkillsApiTest.skillDescriptionRetry_observesChangeAcrossProbes] INFO  [QUEST] - The quest of 'skillDescriptionRetry_observesChangeAcrossProbes(Quest, SkillDraft)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.
