@@ -13,6 +13,7 @@ import io.cyborgcode.roa.ui.components.modal.ModalComponentType;
 import io.cyborgcode.roa.ui.components.tab.TabComponentType;
 import io.cyborgcode.roa.ui.components.loader.LoaderComponentType;
 import io.cyborgcode.roa.ui.components.accordion.AccordionComponentType;
+import io.cyborgcode.roa.ui.components.table.base.TableComponentType;
 
 public final class OxdTypes {
     private OxdTypes() {
@@ -36,6 +37,7 @@ public final class OxdTypes {
         public static final String TAB = "OXD_TAB";
         public static final String LOADER = "OXD_LOADER";
         public static final String ACCORDION = "OXD_ACCORDION";
+        public static final String TABLE = "OXD_TABLE";
     }
 
     public enum InputType implements InputComponentType {
@@ -140,6 +142,15 @@ public final class OxdTypes {
 
     public enum LoaderType implements LoaderComponentType {
         OXD_LOADER;
+
+        @Override
+        public Enum<?> getType() {
+            return this;
+        }
+    }
+
+    public enum TableType implements TableComponentType {
+        OXD_TABLE;
 
         @Override
         public Enum<?> getType() {

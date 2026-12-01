@@ -14,7 +14,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 
 @TableInfo(tableContainerLocator = @FindBy(css = ".oxd-table"),
-        rowsLocator = @FindBy(css = Tables.SKILL_ROWS),
+        rowsLocator = @FindBy(css = Tables.CARD_ROWS),
         headerRowLocator = @FindBy(css = ".oxd-table-header .oxd-table-row"))
 public class SkillRow {
     @TableCellLocator(cellLocator = @FindBy(css = "[role=cell]:nth-child(2)"))

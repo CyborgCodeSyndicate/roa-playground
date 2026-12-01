@@ -1,6 +1,9 @@
 package io.cyborgcode.playground.ui.elements;
 
 import io.cyborgcode.playground.ui.model.SkillRow;
+import io.cyborgcode.playground.ui.model.EmployeeRow;
+import io.cyborgcode.playground.ui.types.OxdTypes;
+import io.cyborgcode.roa.ui.components.table.base.TableComponentType;
 import io.cyborgcode.roa.ui.components.table.base.TableField;
 import io.cyborgcode.roa.ui.service.tables.TableElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
@@ -10,24 +13,39 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.function.Consumer;
 
 public enum Tables implements TableElement<Tables> {
-    SKILLS;
+    SKILLS(SkillRow.class),
+    EMPLOYEES(EmployeeRow.class);
 
-    public static final String SKILL_ROWS = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
+    public static final String CARD_ROWS = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
+    public static final String ID_CELL = "[role=cell]:nth-child(2)";
     public static final TableField<SkillRow> SKILL_NAME = TableField.of(SkillRow::setName);
     public static final TableField<SkillRow> SKILL_DESCRIPTION = TableField.of(SkillRow::setDescription);
     public static final TableField<SkillRow> SKILL_EDIT = TableField.of(SkillRow::setEdit);
     public static final TableField<SkillRow> SKILL_DELETE = TableField.of(SkillRow::setDelete);
+    public static final TableField<EmployeeRow> EMPLOYEE_ID = TableField.of(EmployeeRow::setEmployeeId);
+
+    private final Class<?> rowType;
+
+    Tables(Class<?> rowType) {
+        this.rowType = rowType;
+    }
 
     @Override
     public Consumer<SmartWebDriver> before() {
         return driver -> driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector(SKILL_ROWS)));
+                By.cssSelector(CARD_ROWS)));
     }
 
     @Override
     @SuppressWarnings("unchecked")
     public <T> Class<T> rowsRepresentationClass() {
-        return (Class<T>) SkillRow.class;
+        return (Class<T>) rowType;
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public <T extends TableComponentType> T tableType() {
+        return this == EMPLOYEES ? (T) OxdTypes.TableType.OXD_TABLE : TableElement.super.tableType();
     }
 
     @Override

@@ -1,6 +1,7 @@
 package io.cyborgcode.playground.ui;
 
 import io.cyborgcode.playground.api.authentication.OrangeApiLogin;
+import io.cyborgcode.playground.api.authentication.BrowserSessionAuthentication;
 import io.cyborgcode.playground.api.dto.SkillDraft;
 import io.cyborgcode.playground.data.cleaner.DataCleaner;
 import io.cyborgcode.playground.data.creator.DataCreator;
@@ -40,14 +41,16 @@ import static org.apache.http.HttpStatus.SC_OK;
 class SkillsUiTest extends BaseQuest {
     @Test
     @Smoke
-    @Description("An administrator can save a skill through the OrangeHRM UI and retrieve that exact record via the API.")
+    @Description("A skill saved through OrangeHRM UI can be read from the API using the cached browser session.")
     @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class, cacheCredentials = true)
     @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
     @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
     void skillForm_savesBothFields(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
+        var credentials = new AdminCredentials();
         quest.use(RING_OF_SKILLS).createViaUi(skill).drop()
                 .use(RING_OF_UI).awaitScreen(Screens.SKILLS).drop()
-                .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
+                .use(RING_OF_API).authenticate(credentials.username(), credentials.password(), BrowserSessionAuthentication.class)
+                .requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
                         status(SC_OK), body(ITEM_NAMES, IS, List.of(skill.name())),
                         body(ITEM_DESCRIPTIONS, IS, List.of(skill.description())))
                 .drop().complete();
