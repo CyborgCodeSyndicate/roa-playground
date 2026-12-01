@@ -12,6 +12,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.HasAuthentication;
 import org.openqa.selenium.UsernameAndPassword;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.devtools.HasDevTools;
+import org.openqa.selenium.remote.Augmenter;
 import org.openqa.selenium.support.decorators.Decorated;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -27,11 +29,16 @@ public final class OrangeUiLogin extends BaseLoginClient {
     public void login(SuperUiServiceFluent<?> ui, String user, String password, boolean cache) {
         Environment.siteCredentials().ifPresent(credentials -> {
             WebDriver driver = undecorated(ui);
-            if (!(driver instanceof HasAuthentication auth)) {
+            var authentication = UsernameAndPassword.of(credentials.user(), credentials.password());
+            if (driver instanceof HasAuthentication auth) {
+                auth.register(Environment::isSharedOrigin, authentication);
+            } else if (new Augmenter().augment(driver) instanceof HasDevTools browser) {
+                var devTools = browser.getDevTools();
+                devTools.createSessionIfThereIsNotOne();
+                devTools.getDomains().network().addAuthHandler(Environment::isSharedOrigin, authentication);
+            } else {
                 throw new IllegalStateException("The browser session does not support HTTP authentication.");
             }
-            auth.register(Environment::isSharedOrigin,
-                    UsernameAndPassword.of(credentials.user(), credentials.password()));
         });
         super.login(ui, user, password, cache);
     }

@@ -9,6 +9,7 @@ import java.util.Map;
 public final class SkillData implements StaticDataProvider {
     public static final String DESCRIPTION = "skill.description";
     public static final String UPDATED_DESCRIPTION = "skill.updated.description";
+    public static final String REQUIRED_MESSAGE = "skill.required.message";
 
     @Config.LoadPolicy(Config.LoadType.MERGE)
     @Config.Sources({"system:properties", "classpath:${test.data.file}.properties"})
@@ -18,6 +19,9 @@ public final class SkillData implements StaticDataProvider {
 
         @Key(UPDATED_DESCRIPTION)
         String updatedDescription();
+
+        @Key(REQUIRED_MESSAGE)
+        String requiredMessage();
     }
 
     public static Properties config() {

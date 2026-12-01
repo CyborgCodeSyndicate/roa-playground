@@ -6,6 +6,7 @@ import io.cyborgcode.playground.api.dto.SkillDraft;
 import io.cyborgcode.playground.data.cleaner.DataCleaner;
 import io.cyborgcode.playground.data.creator.DataCreator;
 import io.cyborgcode.playground.data.test_data.AdminCredentials;
+import io.cyborgcode.playground.data.test_data.SkillData;
 import io.cyborgcode.playground.ui.authentication.OrangeUiLogin;
 import io.cyborgcode.playground.ui.elements.ButtonFields;
 import io.cyborgcode.playground.ui.elements.InputFields;
@@ -63,6 +64,7 @@ class SkillsUiTest extends BaseQuest {
     @Description("The unsaved skill form stores the entered name and reports a required-field error after clearing it.")
     @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class)
     void skillForm_canCancelBeforeCreating(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
+        String requiredMessage = SkillData.config().requiredMessage();
         quest.use(RING_OF_UI)
                 .getLinkField().click(LinkFields.ADMIN)
                 .open(Screens.SKILLS)
@@ -75,9 +77,9 @@ class SkillsUiTest extends BaseQuest {
                 .getInputField().clear(InputFields.NAME)
                 .getInputField().validateValue(InputFields.NAME, "")
                 .getButtonField().click(ButtonFields.SAVE)
-                .getInputField().validateErrorMessage(InputFields.NAME, "Required")
+                .getInputField().validateErrorMessage(InputFields.NAME, requiredMessage)
                 .getInputField().getErrorMessage(InputFields.NAME)
-                .validate(() -> assertEquals("Required", DefaultStorage.retrieve(InputFields.NAME, String.class)))
+                .validate(() -> assertEquals(requiredMessage, DefaultStorage.retrieve(InputFields.NAME, String.class)))
                 .getButtonField().click(ButtonFields.CANCEL)
                 .awaitSkillList()
                 .getButtonField().validateIsVisible(ButtonFields.ADD, true)
