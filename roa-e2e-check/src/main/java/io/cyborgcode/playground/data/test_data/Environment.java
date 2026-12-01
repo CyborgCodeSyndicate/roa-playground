@@ -1,14 +1,9 @@
 package io.cyborgcode.playground.data.test_data;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Base64;
 import java.util.Optional;
-import java.util.Properties;
 
 public final class Environment {
     public static final String SHARED_URL = "https://78-18-4-18.sslip.io/web/index.php";
@@ -28,30 +23,12 @@ public final class Environment {
 
     public static String required(String name) {
         return optional(name).orElseThrow(() ->
-                new IllegalStateException("Set " + name + " before running this suite."));
+                new IllegalStateException("Provide " + name + " as a Maven property or environment variable."));
     }
 
     public static Optional<String> optional(String name) {
-        String value = System.getenv(name);
-        return Optional.ofNullable(value == null ? Fixture.properties.getProperty(name) : value)
-                .filter(setting -> !setting.isBlank());
-    }
-
-    private static final class Fixture {
-        private static final Properties properties = load();
-
-        private static Properties load() {
-            Properties result = new Properties();
-            String config = System.getProperty("playground.fixture.config");
-            if (config != null) {
-                try (var reader = Files.newBufferedReader(Path.of(config))) {
-                    result.load(reader);
-                } catch (IOException exception) {
-                    throw new UncheckedIOException("Cannot read the isolated OrangeHRM fixture configuration.", exception);
-                }
-            }
-            return result;
-        }
+        return Optional.ofNullable(System.getProperty(name)).filter(setting -> !setting.isBlank())
+                .or(() -> Optional.ofNullable(System.getenv(name)).filter(setting -> !setting.isBlank()));
     }
 
     public static Optional<SiteCredentials> siteCredentials() {

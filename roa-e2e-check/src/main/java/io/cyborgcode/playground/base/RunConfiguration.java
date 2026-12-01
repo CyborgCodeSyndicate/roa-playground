@@ -10,7 +10,9 @@ public final class RunConfiguration implements LauncherSessionListener {
         String baseUrl = Environment.baseUrl();
         setApplicationUrl("ui.base.url", baseUrl);
         setApplicationUrl("api.base.url", baseUrl + "/api/v2");
+        copyEnv("ORANGEHRM_DB_HOST", "db.default.host");
         copyEnv("ORANGEHRM_DB_PORT", "db.default.port");
+        copyEnv("ORANGEHRM_DB_NAME", "db.default.name");
     }
 
     private static void setApplicationUrl(String property, String value) {

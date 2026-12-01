@@ -4,18 +4,24 @@ import io.cyborgcode.playground.api.dto.SkillDraft;
 import io.cyborgcode.playground.api.dto.EmployeePair;
 import io.cyborgcode.playground.data.creator.DataCreator;
 import io.cyborgcode.playground.data.creator.EmployeeFixture;
+import io.cyborgcode.roa.framework.parameters.Late;
 import io.cyborgcode.roa.framework.parameters.PreQuestJourney;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 
 import java.util.function.BiConsumer;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_SKILLS;
+import static io.cyborgcode.roa.framework.storage.StorageKeysTest.PRE_ARGUMENTS;
 
 public enum Preconditions implements PreQuestJourney<Preconditions> {
     CREATE_SKILL((quest, data) -> quest.use(RING_OF_SKILLS).create((SkillDraft) data[0])),
     CREATE_UNNAMED_FIXTURE((quest, data) -> quest.use(RING_OF_SKILLS).create(DataCreator.newSkill())),
     CREATE_EMPLOYEES((quest, data) -> EmployeeFixture.create(quest, (EmployeePair) data[0])),
-    PREPARE_DB_SKILL((quest, data) -> quest.use(RING_OF_SKILLS).prepareDbSkill((SkillDraft) data[0]));
+    PREPARE_DB_SKILL((quest, data) -> {
+        SkillDraft skill = (SkillDraft) ((Late<?>) data[0]).create();
+        quest.getStorage().sub(PRE_ARGUMENTS).put(DataCreator.SKILL, skill);
+        quest.use(RING_OF_SKILLS).prepareDbSkill(skill);
+    });
 
     public static final class Data {
         public static final String CREATE_SKILL = "CREATE_SKILL";

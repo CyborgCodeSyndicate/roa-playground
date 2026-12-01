@@ -58,6 +58,10 @@ class SkillsDatabaseTest extends BaseQuest {
                         Duration.ofSeconds(6), Duration.ofMillis(200))
                 .query(FIND.named(skill.name()), DESCRIPTION_PATH, String.class)
                 .validate(() -> assertEquals(updated, retrieve(StorageKeysDb.DB, FIND, String.class)))
+                .validate(soft -> {
+                    String stored = retrieve(StorageKeysDb.DB, FIND, String.class);
+                    soft.assertThat(stored).isEqualTo(updated).isNotEqualTo(skill.description());
+                })
                 .queryAndValidate(REMOVE.named(skill.name()), updated(1))
                 .queryAndValidate(FIND.named(skill.name()), rows(0))
                 .drop().complete();
@@ -66,7 +70,8 @@ class SkillsDatabaseTest extends BaseQuest {
     @Test
     @Regression
     @Description("The DB journey creates and validates an isolated skill and exposes the typed journey input.")
-    @Journey(value = Preconditions.Data.PREPARE_DB_SKILL, journeyData = @JourneyData(DataCreator.Data.SKILL))
+    @Journey(value = Preconditions.Data.PREPARE_DB_SKILL,
+            journeyData = @JourneyData(value = DataCreator.Data.SKILL, late = true))
     @Ripper(targets = DataCleaner.Data.OWNED_DB_SKILL)
     void databaseJourney_exposesItsPersistedInput(Quest quest) {
         SkillDraft skill = retrieve(PRE_ARGUMENTS, DataCreator.SKILL, SkillDraft.class);

@@ -70,6 +70,8 @@ class SkillsTableTest extends BaseQuest {
                 .getTable().readTable(SKILLS, SKILL_NAME, SKILL_DESCRIPTION)
                 .getTable().validate(SKILLS, check(TABLE_VALUES, TABLE_DATA_MATCHES_EXPECTED,
                         List.of(List.of(first, description), List.of(second, description))))
+                .validate(() -> assertEquals(second, retrieve(tableRowExtractor(SKILLS, 1), SkillRow.class)
+                        .getName().getText()))
                 .getTable().readTable(SKILLS, 2, 2)
                 .validate(() -> assertEquals(second, row().getName().getText()))
                 .getTable().readTable(SKILLS, 1, 1, SKILL_NAME)
@@ -104,6 +106,12 @@ class SkillsTableTest extends BaseQuest {
                 .cancelSkillDeletion()
                 .getTable().clickElementInCell(SKILLS, 2, SkillRow.deleteAction())
                 .cancelSkillDeletion()
+                .getTable().clickElementInCell(SKILLS, List.of(second), SKILL_DELETE, 1)
+                .cancelSkillDeletion()
+                .getTable().clickElementInCell(SKILLS, 2, SKILL_EDIT, 1)
+                .awaitSkillName(second)
+                .getButtonField().click(ButtonFields.CANCEL)
+                .awaitSkillList()
                 .drop().complete();
     }
 

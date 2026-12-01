@@ -1,10 +1,10 @@
 # Implementation plan
 
-1. Inventory the three example modules, published ROA libraries, OrangeHRM routes and schema, central AI rules, and the shared execution workflow.
-2. Establish one Maven module with ROA UI, API and database adapters, Spring discovery and per-run test data. Support the shared deployment and an isolated installation of OrangeHRM 5.9.1.
-3. Use Admin Skills for API lifecycle and consistent UI/API/database checks. Use test-owned employees for the work-shift picker and PIM table, and read-only Leave and Buzz pages for the other UI controls. Use the seed administrator for authentication only.
-4. Verify source contracts against live observations. Run feature methods individually while developing, then run the full suite against the isolated installation. Run shared UI/API coverage too. Confirm fixture cleanup through observable state.
-5. Generate distributed selectors with the shared ROA Maven splitter. Run Chrome Grid-compatible shards remotely and execute native Chrome interceptors in a separate job.
-6. Review all example calls and library capabilities against the coverage matrix, resolve findings, and record actual local and CI execution results.
+1. Review the three example modules and the ROA source, tests and documentation on their `main` branches. Record applicable API, UI, DB and core framework behavior in the [coverage matrix](coverage.md).
+2. Keep the tests and their fixtures in the Java 27 Maven module `roa-e2e-check`. Use the published ROA rc-3 adapters, configuration and JUnit entry points from the examples.
+3. Validate skill persistence through UI, REST and MariaDB. Exercise UI components against skills, employees, work shifts, locations, Leave, and Buzz. Restrict test changes to test-owned fixtures.
+4. Run the `shared` UI and API subset against the team deployment. Execute database and combined scenarios against an authorized OrangeHRM test database.
+5. Delegate GitHub execution to the shared ROA workflow. Confirm the splitter plan, Selenium Grid execution and Allure report in a successful run.
+6. Compare the executed scenarios with the three example modules and library references. Record unverified features and framework or environment dependencies.
 
-The shared deployment exposes HTTP. Its database requires an owner-enrolled SSH key. The owner is unavailable, so database and combined coverage will use the same OrangeHRM version in an isolated instance with its own database. That instance can also exercise DB setup hooks within its own schema.
+The shared database requires authorized access described in the team guide. The shared workflow run is tracked in the coverage matrix.

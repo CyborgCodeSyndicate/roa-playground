@@ -34,6 +34,7 @@ import static io.cyborgcode.playground.api.ResponsePaths.ITEM_NAMES;
 import static io.cyborgcode.playground.base.Rings.*;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @UI
 @API
@@ -58,15 +59,24 @@ class SkillsUiTest extends BaseQuest {
 
     @Test
     @Smoke
-    @Description("A signed-in administrator can navigate to the skill form, enter a unique name and cancel.")
+    @Description("The unsaved skill form stores the entered name and reports a required-field error after clearing it.")
     @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class)
     void skillForm_canCancelBeforeCreating(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
         quest.use(RING_OF_UI)
                 .getLinkField().click(LinkFields.ADMIN)
                 .open(Screens.SKILLS)
                 .getButtonField().click(ButtonFields.ADD)
+                .awaitScreen(Screens.ADD_SKILL)
+                .getInputField().validateIsEnabled(InputFields.NAME)
                 .getInputField().insert(InputFields.NAME, skill.name())
-                .getInputField().validateValue(InputFields.NAME, skill.name())
+                .getInputField().getValue(InputFields.NAME)
+                .validate(() -> assertEquals(skill.name(), DefaultStorage.retrieve(InputFields.NAME, String.class)))
+                .getInputField().clear(InputFields.NAME)
+                .getInputField().validateValue(InputFields.NAME, "")
+                .getButtonField().click(ButtonFields.SAVE)
+                .getInputField().validateErrorMessage(InputFields.NAME, "Required")
+                .getInputField().getErrorMessage(InputFields.NAME)
+                .validate(() -> assertEquals("Required", DefaultStorage.retrieve(InputFields.NAME, String.class)))
                 .getButtonField().click(ButtonFields.CANCEL)
                 .awaitSkillList()
                 .getButtonField().validateIsVisible(ButtonFields.ADD, true)

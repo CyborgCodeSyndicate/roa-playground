@@ -54,7 +54,8 @@ class SkillPersistenceTest extends BaseQuest {
                 .use(RING_OF_UI).getAlertField().validateValue(AlertFields.SAVED, "Success")
                 .awaitScreen(Screens.SKILLS)
                 .getTable().readTable(SKILLS, SKILL_NAME)
-                .getValidation().validateTextInField(HTML.Tag.DIV, skill.name())
+                .getValidation().validateTextInField(HTML.Tag.DIV, skill.name(), true)
+                .getValidation().validateTextInField(HTML.Tag.DIV, skill.description())
                 .drop()
                 .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
                         status(SC_OK), body(ITEM_NAMES, IS, List.of(skill.name())))

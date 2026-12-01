@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import static io.cyborgcode.playground.api.ApiAssertions.*;
 import static io.cyborgcode.playground.api.AppEndpoints.*;
@@ -67,8 +68,9 @@ class SkillsApiTest extends BaseQuest {
                             .isEqualTo(retrieve(staticTestData(SkillData.DESCRIPTION), String.class));
                 });
         String expectedDescription = description.create();
-        api.requestAndValidate(UPDATE_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
-                        skill.withDescription(expectedDescription),
+        api.request(UPDATE_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
+                        skill.withDescription(expectedDescription))
+                .validateResponse(retrieve(StorageKeysApi.API, UPDATE_SKILL, Response.class),
                         status(SC_OK), body(NAME, IS, skill.name()), body(DESCRIPTION, IS, expectedDescription))
                 .retryUntil(RetryConditionApi.responseFieldEqualsTo(
                                 GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)), DESCRIPTION.path(),
@@ -164,5 +166,26 @@ class SkillsApiTest extends BaseQuest {
 
     private String createdName(int index) {
         return retrieve(responseBodyExtraction(CREATE_SKILL, NAME.path()), index, String.class);
+    }
+
+    @Test
+    @Regression
+    @Description("Poll OrangeHRM's password validation for a non-secret sample and compare the returned strength.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
+    void passwordValidation_canBePolledWithARequestBody(Quest quest) {
+        var sample = Map.of("password", "a");
+        var endpoint = VALIDATE_PASSWORD.withHeader(ACCEPT_LANGUAGE, List.of("en-US", "en;q=0.8"));
+        var wait = Duration.ofSeconds(5);
+        var interval = Duration.ofMillis(250);
+        quest.use(RING_OF_API)
+                .retryUntil(RetryConditionApi.statusEquals(EMPLOYEE_COUNT, SC_OK), wait, interval)
+                .retryUntil(RetryConditionApi.responseFieldNonNull(EMPLOYEE_COUNT, "data"), wait, interval)
+                .retryUntil(RetryConditionApi.statusEquals(endpoint, sample, SC_OK), wait, interval)
+                .retryUntil(RetryConditionApi.responseFieldNonNull(endpoint, sample, "data.messages"), wait, interval)
+                .retryUntil(RetryConditionApi.responseFieldEqualsTo(endpoint, sample, "meta.strength", 0), wait, interval)
+                .request(endpoint, sample)
+                .validateResponse(retrieve(StorageKeysApi.API, VALIDATE_PASSWORD, Response.class), status(SC_OK),
+                        body(PASSWORD_STRENGTH, IS, 0))
+                .drop().complete();
     }
 }

@@ -22,7 +22,8 @@ public enum AppEndpoints implements Endpoint<AppEndpoints> {
     EMPLOYEE_COUNT(GET, "/pim/employees/count"),
     LIST_EMPLOYEES(GET, "/pim/employees"),
     CREATE_EMPLOYEE(POST, "/pim/employees"),
-    DELETE_EMPLOYEES(DELETE, "/pim/employees");
+    DELETE_EMPLOYEES(DELETE, "/pim/employees"),
+    VALIDATE_PASSWORD(POST, "/auth/public/validation/password");
 
     public static final String ID = "id";
     public static final String LIMIT = "limit";

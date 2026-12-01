@@ -10,6 +10,7 @@ public enum ResponsePaths {
     ITEM_DESCRIPTIONS("data.description"),
     ITEM_EMPLOYEE_NUMBERS("data.empNumber"),
     TOTAL("meta.total"),
+    PASSWORD_STRENGTH("meta.strength"),
     COUNT("data.count"),
     ERROR("error"),
     ERROR_MESSAGE("error.message"),

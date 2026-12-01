@@ -11,7 +11,8 @@ public enum SkillQueries implements DbQuery<SkillQueries> {
     FIND("SELECT id, name, description FROM ohrm_skill WHERE name = UNHEX('{name}')"),
     ADD("INSERT INTO ohrm_skill (name, description) VALUES (UNHEX('{name}'), UNHEX('{description}'))"),
     UPDATE("UPDATE ohrm_skill SET description = UNHEX('{description}') WHERE name = UNHEX('{name}')"),
-    REMOVE("DELETE FROM ohrm_skill WHERE name = UNHEX('{name}')");
+    REMOVE("DELETE FROM ohrm_skill WHERE name = UNHEX('{name}')"),
+    COUNTRY_COUNT("SELECT COUNT(*) AS country_count FROM hs_hr_country");
 
     public static final String NAME_PATH = "$[0].name";
     public static final String ID_PATH = "$[0].id";
