@@ -39,5 +39,5 @@ jobs:
       grid_hub_image: selenium/hub:4.44.0
       grid_node_image: selenium/node-chrome:4.44.0
       grid_node_max_sessions: 3
-      pages_publish: false
+      pages_publish: true
     secrets: inherit
