@@ -3,7 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 umask 077
-env_file=.env.playground
+env_file=${PLAYGROUND_ENV_FILE:-.env.playground}
 if [[ ! -f "$env_file" ]]; then
   {
     printf 'PLAYGROUND_DB_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 24)"
@@ -18,9 +18,9 @@ fi
 set -a
 source "$env_file"
 set +a
-export ORANGEHRM_BASE_URL="http://127.0.0.1:$PLAYGROUND_HTTP_PORT/web/index.php"
+export ORANGEHRM_BASE_URL="http://${PLAYGROUND_HTTP_BIND:-127.0.0.1}:$PLAYGROUND_HTTP_PORT/web/index.php"
 
-compose=(docker compose --env-file "$env_file" --project-name roa-playground)
+compose=(docker compose --env-file "$env_file" --project-name "${PLAYGROUND_COMPOSE_PROJECT:-roa-playground}")
 "${compose[@]}" up -d --wait
 "${compose[@]}" exec -T --user root app sh -ec '
   test -f /var/www/html/lib/confs/Conf.php && exit 0
@@ -40,7 +40,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON orangehrm.* TO '$ORANGEHRM_DB_USER'@'%';
 SQL
 
 curl --fail --silent --show-error --retry 10 --retry-connrefused "$ORANGEHRM_BASE_URL/auth/login" >/dev/null
-if [[ -n "${GITHUB_ENV:-}" ]]; then
+if [[ -n "${GITHUB_ENV:-}" && -z "${PLAYGROUND_ENV_FILE:-}" ]]; then
   for variable in ORANGEHRM_ADMIN_PASSWORD ORANGEHRM_DB_PASSWORD; do
     echo "::add-mask::${!variable}"
   done

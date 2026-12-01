@@ -15,6 +15,7 @@ import io.cyborgcode.roa.ui.annotations.InterceptRequests;
 import io.cyborgcode.roa.ui.annotations.UI;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.api.ApiAssertions.body;
@@ -28,6 +29,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 
 @UI
 @API
+@ExtendWith(NativeChrome.class)
 class NativeInterceptionTest extends BaseQuest {
     @Test
     @Tag("native-chrome")

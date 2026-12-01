@@ -1,5 +1,6 @@
 package io.cyborgcode.playground.ui;
 
+import io.cyborgcode.playground.data.test_data.Environment;
 import io.cyborgcode.roa.ui.config.UiConfigHolder;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -33,19 +34,13 @@ public class ChromeConfiguration {
         if (config.headless()) {
             options.addArguments("--headless=new");
         }
-        if (config.remoteDriverUrl() != null && !config.remoteDriverUrl().isBlank()) {
+        if (!NativeChrome.required() && config.remoteDriverUrl() != null && !config.remoteDriverUrl().isBlank()) {
             return wrap(new RemoteWebDriver(URI.create(config.remoteDriverUrl()).toURL(), options));
         }
 
-        String chrome = System.getenv("ORANGEHRM_CHROME_BINARY");
-        if (chrome != null && !chrome.isBlank()) {
-            options.setBinary(chrome);
-        }
+        Environment.optional("ORANGEHRM_CHROME_BINARY").ifPresent(options::setBinary);
         var service = new ChromeDriverService.Builder();
-        String chromedriver = System.getenv("ORANGEHRM_CHROMEDRIVER_BINARY");
-        if (chromedriver != null && !chromedriver.isBlank()) {
-            service.usingDriverExecutable(new File(chromedriver));
-        }
+        Environment.optional("ORANGEHRM_CHROMEDRIVER_BINARY").map(File::new).ifPresent(service::usingDriverExecutable);
         return wrap(new ChromeDriver(service.build(), options));
     }
 

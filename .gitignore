@@ -1,7 +1,9 @@
 /target/
+/roa-e2e-check/target/
+/roa-e2e-check/*.log
 /logs/
 /*.log
-/grouped-tests.json
+/grouped-tests*.json
 /.playwright-mcp/
 /.env
 /.env.*

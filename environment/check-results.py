@@ -7,7 +7,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 
-target = pathlib.Path("target")
+target = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else pathlib.Path("roa-e2e-check/target")
 reports = sorted((target / "surefire-reports").glob("TEST-*.xml"))
 allure = sorted(path for path in (target / "allure-results").glob("*") if path.is_file())
 totals = dict.fromkeys(("tests", "failures", "errors", "skipped"), 0)

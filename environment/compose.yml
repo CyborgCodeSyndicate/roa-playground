@@ -13,7 +13,7 @@ services:
   app:
     image: orangehrm/orangehrm:5.9.1@sha256:45a0f734673169ada3aba23463ed4213dddd9bd843bb45e0e9c1f7dc18e357b4
     ports:
-      - "127.0.0.1:${PLAYGROUND_HTTP_PORT:-8089}:80"
+      - "${PLAYGROUND_HTTP_BIND:-127.0.0.1}:${PLAYGROUND_HTTP_PORT:-8089}:80"
     volumes:
       - ./install.php:/tmp/roa-playground-install.php:ro
     depends_on:

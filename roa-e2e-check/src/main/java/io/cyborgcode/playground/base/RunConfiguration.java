@@ -22,9 +22,6 @@ public final class RunConfiguration implements LauncherSessionListener {
     }
 
     private static void copyEnv(String variable, String property) {
-        String value = System.getenv(variable);
-        if (value != null) {
-            System.getProperties().putIfAbsent(property, value);
-        }
+        Environment.optional(variable).ifPresent(value -> System.getProperties().putIfAbsent(property, value));
     }
 }

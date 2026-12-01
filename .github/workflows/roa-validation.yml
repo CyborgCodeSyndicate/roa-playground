@@ -9,117 +9,26 @@ permissions:
   contents: read
 
 jobs:
-  discovery:
-    runs-on: ubuntu-latest
-    outputs:
-      matrix: ${{ steps.split.outputs.matrix }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - id: split
-        name: Discover and group Grid-compatible tests using the ROA splitter
-        run: |
-          mvn -B -ntp -Pexecution-setup test-compile \
-            -DtestSplitter.enabled=true \
-            -DtestSplitter.junit.tags.exclude=native-chrome \
-            -DtestSplitter.maxMethods=4 \
-            -DtestSplitter.test.engine=junit \
-            -DtestSplitter.json.output=grouped-tests \
-            -DtestSplitter.parallel.methods=true \
-            -DtestSplitter.max.number.runners=4
-          jq -ce '
-            select(length > 1 and all(.[]; ((.classes | length) > 0 and .totalMethods > 0)))
-            | select(all(.[].classes[]; contains(".NativeInterceptionTest") | not))
-            | map({id: .jobIndex, classes: .classes, expected: .totalMethods})
-          ' grouped-tests.json > grid-matrix.json
-          echo "matrix=$(cat grid-matrix.json)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: roa-split-plan
-          path: |
-            grouped-tests.json
-            grid-matrix.json
-
-  grid:
-    name: Grid shard ${{ matrix.shard.id }}
-    needs: discovery
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        shard: ${{ fromJSON(needs.discovery.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - name: Start isolated OrangeHRM and MariaDB
-        run: COMPOSE_PROGRESS=plain bash environment/start.sh
-      - name: Start Selenium Grid
-        run: |
-          docker run -d --name orangehrm-grid --network host --shm-size=2g \
-            -e SE_NODE_MAX_SESSIONS=4 -e SE_NODE_OVERRIDE_MAX_SESSIONS=true \
-            selenium/standalone-chrome:4.44.0@sha256:b4d4e3f64280c4cd69198c8eb2c1daa74b3d206ff87a647728fc070affee94b0
-          for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:4444/status | jq -e '.value.ready' >/dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          docker logs orangehrm-grid
-          exit 1
-      - name: Execute Grid shard
-        env:
-          SELECTORS: ${{ join(matrix.shard.classes, ',') }}
-        run: mvn -B -ntp -Pe2e test "-Dtest=$SELECTORS" -Dexclude.tags=native-chrome -Dremote.driver.url=http://127.0.0.1:4444
-      - name: Verify report contents
-        id: reports
-        if: always()
-        run: python environment/check-results.py
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.reports.outputs.safe == 'true' }}
-        with:
-          name: grid-results-${{ matrix.shard.id }}
-          path: |
-            target/surefire-reports/TEST-*.xml
-            target/allure-results/
-
-  native:
-    name: Native Chrome interception
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-          cache: maven
-      - name: Set up Chrome for Testing with CDP 148
-        run: bash environment/chrome-linux.sh
-      - name: Start isolated OrangeHRM and MariaDB
-        run: COMPOSE_PROGRESS=plain bash environment/start.sh
-      - name: Execute native Chrome scenarios
-        run: mvn -B -ntp -Pe2e test -Dinclude.tags=native-chrome
-      - name: Verify report contents
-        id: reports
-        if: always()
-        run: python environment/check-results.py
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() && steps.reports.outputs.safe == 'true' }}
-        with:
-          name: native-results
-          path: |
-            target/surefire-reports/TEST-*.xml
-            target/allure-results/
+  isolated:
+    name: OrangeHRM framework suite
+    permissions:
+      contents: write
+    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@v1.0.0-rc-3
+    with:
+      java_version: '27'
+      kind: ui
+      project_module: roa-e2e-check
+      test_profiles: e2e,ci-isolated
+      max_methods_per_job: 6
+      max_runners: 4
+      junit_threads_per_job: 4
+      grid_hub_image: selenium/hub:4.44.0
+      grid_node_image: selenium/node-chrome:4.44.0
+      grid_node_max_sessions: 4
+      pages_publish: false
+    secrets:
+      maven_user: ${{ secrets.GH_PACKAGES_USER }}
+      maven_token: ${{ secrets.GH_PACKAGES_PAT }}
 
   deployed:
     name: Deployed OrangeHRM UI and API
@@ -135,7 +44,7 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '27'
           cache: maven
       - name: Set up Chrome for Testing
         run: bash environment/chrome-linux.sh
@@ -146,33 +55,21 @@ jobs:
           ORANGEHRM_ADMIN_USER: ${{ secrets.ORANGEHRM_ADMIN_USER }}
           ORANGEHRM_ADMIN_PASSWORD: ${{ secrets.ORANGEHRM_ADMIN_PASSWORD }}
         run: |
-          mvn -B -ntp -Pe2e test -Dinclude.tags=shared
-          python environment/check-results.py
+          mvn -B -ntp -pl roa-e2e-check -Pe2e test -Dinclude.tags=shared
+          python environment/check-results.py roa-e2e-check/target
 
-  report:
-    name: Verify and merge the isolated suite reports
-    needs: [grid, native]
+  verify:
+    name: Verify the shared workflow test results
+    needs: isolated
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: roa-split-plan
+          name: grouped-tests-roa-e2e-check
           path: suite-plan
       - uses: actions/download-artifact@v4
         with:
-          pattern: '*-results*'
+          pattern: allure-results-roa-e2e-check-*
           path: suite-results
-      - name: Verify distinct, successful test identities
-        run: python environment/verify-shards.py suite-plan/grid-matrix.json suite-results
-      - name: Generate the merged Allure report
-        run: |
-          mkdir -p merged-allure
-          find suite-results -path '*/allure-results/*' -type f -exec cp -n {} merged-allure/ \;
-          test -n "$(find merged-allure -name '*-result.json' -print -quit)"
-          curl -fsSL --retry 3 https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz | tar xz -C "$RUNNER_TEMP"
-          "$RUNNER_TEMP/allure-2.29.0/bin/allure" generate merged-allure --output allure-report
-      - uses: actions/upload-artifact@v4
-        with:
-          name: merged-allure-report
-          path: allure-report
+      - run: python environment/verify-shards.py suite-plan/grouped-tests-roa-e2e-check.json suite-results

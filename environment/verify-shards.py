@@ -1,36 +1,35 @@
-"""Verify that every planned ROA shard ran its assigned Surefire tests once."""
+"""Check that the shared workflow executed each splitter assignment exactly once."""
 
 import json
 import os
 from collections import Counter
 from pathlib import Path
 import sys
-import xml.etree.ElementTree as ET
 
 
 plan, reports = map(Path, sys.argv[1:])
 shards = {
-    f"grid-results-{shard['id']}": (shard["classes"], shard["expected"])
+    f"allure-results-roa-e2e-check-{shard['jobIndex']}": (shard["classes"], shard["totalMethods"])
     for shard in json.loads(plan.read_text(encoding="utf-8"))
 }
-shards["native-results"] = (["io.cyborgcode.playground.ui.NativeInterceptionTest"], 1)
-if len(shards) < 3 or {folder.name for folder in reports.iterdir()} != set(shards):
-    sys.exit("The report artifacts differ from the plan and native Chrome assignment.")
+if len(shards) < 2 or {folder.name for folder in reports.iterdir()} != set(shards):
+    sys.exit("The shared workflow's result artifacts differ from the splitter plan.")
 
 
 def matches(selector, case):
     class_name, _, methods = selector.partition("#")
-    return class_name == case[0] and (not methods or case[1] in methods.split("+"))
+    case_class, _, method = case.rpartition(".")
+    return class_name == case_class and (not methods or method in methods.split("+"))
 
 
 executed = Counter()
 for shard_name, (selectors, expected) in shards.items():
     cases = []
-    for report in (reports / shard_name).rglob("TEST-*.xml"):
-        for case in ET.parse(report).getroot().findall("testcase"):
-            if any(case.find(result) is not None for result in ("error", "failure", "skipped")):
-                sys.exit(f"A test in {shard_name} did not pass.")
-            cases.append((case.attrib["classname"], case.attrib["name"].split("(")[0]))
+    for report in (reports / shard_name).glob("*-result.json"):
+        result = json.loads(report.read_text(encoding="utf-8"))
+        if result["status"] != "passed":
+            sys.exit(f"{result['fullName']} did not pass in {shard_name}.")
+        cases.append(result["fullName"].split("(")[0])
     if len(cases) != expected:
         sys.exit(f"{shard_name} expected {expected} tests and ran {len(cases)}.")
     covered = {selector for selector in selectors if any(matches(selector, case) for case in cases)}
