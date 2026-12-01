@@ -1,0 +1,114 @@
+# ai-config.yaml — per-repository configuration for the Cyborg Code Syndicate AI plugins.
+#
+# WHERE THIS LIVES: the root of the repository you are configuring, NOT this
+# marketplace. `ccs-base` setup writes this file from the bundled template when
+# it is missing, then reads it on every subsequent run.
+#
+# WHAT USES IT:
+#   mcp.*     -> setup turns it into your assistant's native MCP configuration
+#                and names the file it wrote in its report; you never
+#                hand-write that file.
+#   <section>.* -> a plugin's hooks read its own section on every run, on top
+#                of the plugin's defaults. Change a setting here, commit it,
+#                and it applies to everyone at once, with no plugin release.
+#
+# This file is the same for every assistant. Which files it produces, and which
+# sections apply, depend on the one you configured — setup says which in its
+# report, and PROVIDERS.md in the distribution lists the differences.
+#
+# SECRETS: never put a secret value in this file. Reference the NAME of an
+# environment variable instead; the value stays in your shell, your secret
+# manager, or your CI provider. Setup refuses to write anything that looks like
+# a real credential into generated configuration.
+#
+# COMMIT THIS FILE. It holds no secrets, and your teammates need the same MCP
+# servers configured the same way.
+#
+# SUPPORTED YAML: a deliberately small subset, so a target repository needs no
+# dependencies — nested maps, lists of scalars, lists of maps, strings,
+# integers, floats, booleans, null, and `#` comments. Not supported: anchors
+# and aliases, tags, multi-line scalars (`|`, `>`), flow mappings (`{a: 1}`),
+# and multiple documents. Anything unsupported is rejected with a line number
+# rather than silently mis-parsed.
+
+version: 1
+
+# ---------------------------------------------------------------------------
+# Plugin features
+# ---------------------------------------------------------------------------
+# A plugin that covers several technologies installs only the parts this
+# repository uses: their rules, folder guides, MCP servers and instructions.
+# Setup finds them from the repository's files; to choose them yourself, list
+# them per plugin (setup prints each plugin's features with --show-profile):
+#
+# features:
+#   <plugin>: [<feature>, <feature>]
+
+# ---------------------------------------------------------------------------
+# MCP servers
+# ---------------------------------------------------------------------------
+# Each key under `servers` must match a server name in a bundled MCP catalog.
+# A server absent from this file, or with `enabled: false`, is skipped and
+# reported in the setup summary — nothing is generated for it.
+#
+# The fields each server accepts come from the plugin that declares it:
+#   every plugin -> github, atlassian
+#   roa -> chrome-devtools, openapi
+mcp:
+  defaults:
+    # Applies to servers that do not set `enabled` themselves. A server still
+    # has to be enabled by default in its catalog to be picked up.
+    enabled: true
+
+  servers:
+    # -- GitHub ---------------------------------------------------------------
+    # Repositories, issues, pull requests and GitHub Actions runs and job logs, through GitHub's official remote MCP server.
+    # Every plugin brings it.
+    github:
+      enabled: true
+
+    # -- Atlassian Jira / Rovo ------------------------------------------------
+    # Optional official Atlassian remote MCP access for Main to retrieve Jira requirements and linked specifications with the user's existing permissions.
+    # Every plugin brings it.
+    atlassian:
+      enabled: false
+
+    # -- Chrome DevTools MCP --------------------------------------------------
+    # Explore the application under test in a headless Chrome: accessibility snapshots, network requests with bodies and console messages, through Google's Chrome DevTools MCP server.
+    # Brought by the roa plugin.
+    chrome-devtools:
+      enabled: true
+
+    # -- OpenAPI (Swagger) schema explorer ------------------------------------
+    # Read the API's OpenAPI or Swagger contract piece by piece - operations, parameters, schemas, responses - through the MCP OpenAPI Schema Explorer, without loading the whole spec.
+    # Brought by the roa plugin.
+    openapi:
+      enabled: false
+      # Required.
+
+# ---------------------------------------------------------------------------
+# Code host and branching (every plugin)
+# ---------------------------------------------------------------------------
+# Every key has a default; set one only to change it. `scripts/repo-host.mjs
+# status` prints the policy in effect and where each part came from.
+# git:
+#   host: auto                 # auto (from the remote URL) | github | azure-devops | gitlab | bitbucket | other
+#   remote: origin             # the remote pull requests go to
+#   base: auto                 # auto (the remote's default branch) or a branch, e.g. develop
+#   branchName: "{type}/{ticket}-{slug}"   # {ticket} is dropped when there is none
+#   ticketRequired: false
+#   workOnBase: false          # true for trunk-based teams that commit to the base
+#   sharedBranches: []         # long-lived branches people commit to directly, e.g. feature/payments
+#   publish: auto              # auto (the host's tool when signed in) | handoff
+#   protectedBranches: [main]  # never committed or pushed to directly
+
+# ---------------------------------------------------------------------------
+# roa plugin settings
+# ---------------------------------------------------------------------------
+# Every setting has a default in the plugin; set one here only to change it
+# for this repository. Leave the section out to keep every default.
+# roa:
+#   protectedBranches:
+#     - main
+#   turnEnd:
+#     enabled: false

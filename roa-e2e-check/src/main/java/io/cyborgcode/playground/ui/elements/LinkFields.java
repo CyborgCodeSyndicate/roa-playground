@@ -1,34 +1,34 @@
 package io.cyborgcode.playground.ui.elements;
 
-import io.cyborgcode.playground.ui.types.OxdTypes;
+import io.cyborgcode.playground.ui.types.LinkType;
 import io.cyborgcode.roa.ui.components.base.ComponentType;
 import io.cyborgcode.roa.ui.selenium.LinkUiElement;
 import org.openqa.selenium.By;
 
 public enum LinkFields implements LinkUiElement {
-    ADMIN(By.cssSelector("aside a[href$='/admin/viewAdminModule']")),
-    PIM(By.cssSelector("aside a[href$='/pim/viewPimModule']")),
-    DASHBOARD(By.cssSelector("aside a[href$='/dashboard/index']"));
+   ADMIN(By.cssSelector("aside a[href$='/admin/viewAdminModule']")),
+   PIM(By.cssSelector("aside a[href$='/pim/viewPimModule']")),
+   DASHBOARD(By.cssSelector("aside a[href$='/dashboard/index']"));
 
-    private final By locator;
+   private final By locator;
 
-    LinkFields(By locator) {
-        this.locator = locator;
-    }
+   LinkFields(By locator) {
+      this.locator = locator;
+   }
 
-    @Override
-    public By locator() {
-        return locator;
-    }
+   @Override
+   public By locator() {
+      return locator;
+   }
 
-    @Override
-    @SuppressWarnings("unchecked")
-    public <T extends ComponentType> T componentType() {
-        return (T) OxdTypes.LinkType.OXD_LINK;
-    }
+   @Override
+   @SuppressWarnings("unchecked")
+   public <T extends ComponentType> T componentType() {
+      return (T) LinkType.OXD_LINK;
+   }
 
-    @Override
-    public Enum<?> enumImpl() {
-        return this;
-    }
+   @Override
+   public Enum<?> enumImpl() {
+      return this;
+   }
 }

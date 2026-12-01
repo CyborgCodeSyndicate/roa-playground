@@ -10,3 +10,9 @@
 /environment/.env.*
 /.idea/
 *.iml
+
+# AI workflow run folders: working files of one session
+/.ccs-ai/runs/
+
+# Maven build output, in every module
+target/

@@ -1,75 +1,138 @@
 package io.cyborgcode.playground.ui;
 
 import io.cyborgcode.playground.ui.elements.Screens;
-import io.cyborgcode.playground.ui.elements.ButtonFields;
-import io.cyborgcode.playground.ui.elements.InputFields;
-import io.cyborgcode.playground.ui.elements.SkillDialog;
-import io.cyborgcode.playground.ui.elements.Tables;
+import io.cyborgcode.playground.ui.functions.SharedUiFunctions;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
+import io.cyborgcode.roa.ui.service.fluent.AccordionServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.AlertServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.ButtonServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.CheckboxServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.InputServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.InsertionServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.InterceptorServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.LinkServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.ListServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.LoaderServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.ModalServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.NavigationServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.RadioServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.SelectServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.TabServiceFluent;
+import io.cyborgcode.roa.ui.service.fluent.ToggleServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.Dimension;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-
+import io.cyborgcode.roa.ui.service.fluent.ValidationServiceFluent;
+import io.cyborgcode.roa.ui.service.tables.TableServiceFluent;
 import java.util.List;
+import org.openqa.selenium.Dimension;
 
-import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
+/** Application UI facade exposing the ROA component services. */
+public class AppUiService extends UiServiceFluent<AppUiService> {
+   public static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
 
-public final class AppUiService extends UiServiceFluent<AppUiService> {
-    public static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
+   public AppUiService(SmartWebDriver driver, SuperQuest quest) {
+      super(driver);
+      this.quest = quest;
+      postQuestSetupInitialization();
+   }
 
-    public AppUiService(SmartWebDriver driver, SuperQuest quest) {
-        super(driver);
-        this.quest = quest;
-        postQuestSetupInitialization();
-    }
+   public AppUiService open(Screens screen) {
+      return SharedUiFunctions.open(this, getDriver(), screen);
+   }
 
-    public AppUiService open(Screens screen) {
-        getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
-        getDriver().manage().window().setSize(DESKTOP_SIZE);
-        return this;
-    }
+   public AppUiService openMobile(Screens screen) {
+      return SharedUiFunctions.openMobile(this, getDriver(), screen);
+   }
 
-    public AppUiService openMobile(Screens screen) {
-        open(screen);
-        getDriver().manage().window().setSize(new Dimension(515, 900));
-        return getNavigation().refresh();
-    }
+   public AppUiService awaitScreen(Screens screen) {
+      return SharedUiFunctions.awaitScreen(this, getDriver(), screen);
+   }
 
-    public AppUiService awaitScreen(Screens screen) {
-        getDriver().getWait().until(ExpectedConditions.urlContains(screen.path()));
-        return this;
-    }
+   public AppUiService awaitSkillList() {
+      return SharedUiFunctions.awaitSkillList(this, getDriver());
+   }
 
-    public AppUiService awaitSkillList() {
-        awaitScreen(Screens.SKILLS);
-        getDriver().getWait().until(ExpectedConditions.visibilityOfElementLocated(ButtonFields.ADD.locator()));
-        return this;
-    }
+   public AppUiService awaitSkillName(String name) {
+      return SharedUiFunctions.awaitSkillName(this, getDriver(), name);
+   }
 
-    public AppUiService awaitSkillName(String name) {
-        getDriver().getWait().until(ExpectedConditions.textToBePresentInElementValue(InputFields.NAME.locator(), name));
-        return this;
-    }
+   public AppUiService awaitEmployeeIds(List<String> expected, boolean exactResults) {
+      return SharedUiFunctions.awaitEmployeeIds(this, getDriver(), expected, exactResults);
+   }
 
-    public AppUiService awaitEmployeeIds(List<String> expected, boolean exactResults) {
-        By cells = By.cssSelector(Tables.CARD_ROWS + " > " + Tables.ID_CELL);
-        getDriver().getWait().until(ExpectedConditions.refreshed(driver -> {
-            var ids = driver.findElements(cells).stream().map(WebElement::getText)
-                    .filter(id -> exactResults || expected.contains(id)).toList();
-            return ids.equals(expected);
-        }));
-        return this;
-    }
+   public AppUiService cancelSkillDeletion() {
+      return SharedUiFunctions.cancelSkillDeletion(this, getDriver());
+   }
 
-    public AppUiService cancelSkillDeletion() {
-        getDriver().getWait().until(ExpectedConditions.elementToBeClickable(SkillDialog.CANCEL));
-        getModalField().validateIsOpened(SkillDialog.DELETE_CONFIRMATION)
-                .getModalField().close(SkillDialog.DELETE_CONFIRMATION);
-        getDriver().getWait().until(ExpectedConditions.invisibilityOfElementLocated(SkillDialog.DIALOG));
-        return getModalField().validateIsClosed(SkillDialog.DELETE_CONFIRMATION);
-    }
+   public InputServiceFluent<AppUiService> input() {
+      return getInputField();
+   }
 
+   public ButtonServiceFluent<AppUiService> button() {
+      return getButtonField();
+   }
+
+   public SelectServiceFluent<AppUiService> select() {
+      return getSelectField();
+   }
+
+   public CheckboxServiceFluent<AppUiService> checkbox() {
+      return getCheckboxField();
+   }
+
+   public RadioServiceFluent<AppUiService> radio() {
+      return getRadioField();
+   }
+
+   public LinkServiceFluent<AppUiService> link() {
+      return getLinkField();
+   }
+
+   public ListServiceFluent<AppUiService> list() {
+      return getListField();
+   }
+
+   public AlertServiceFluent<AppUiService> alert() {
+      return getAlertField();
+   }
+
+   public TabServiceFluent<AppUiService> tab() {
+      return getTabField();
+   }
+
+   public ToggleServiceFluent<AppUiService> toggle() {
+      return getToggleField();
+   }
+
+   public ModalServiceFluent<AppUiService> modal() {
+      return getModalField();
+   }
+
+   public LoaderServiceFluent<AppUiService> loader() {
+      return getLoaderField();
+   }
+
+   public AccordionServiceFluent<AppUiService> accordion() {
+      return getAccordionField();
+   }
+
+   public NavigationServiceFluent<AppUiService> browser() {
+      return getNavigation();
+   }
+
+   public InsertionServiceFluent<AppUiService> insertion() {
+      return getInsertionService();
+   }
+
+   public InterceptorServiceFluent<AppUiService> interceptor() {
+      return getInterceptor();
+   }
+
+   public ValidationServiceFluent<AppUiService> validate() {
+      return getValidation();
+   }
+
+   public TableServiceFluent<AppUiService> table() {
+      return getTable();
+   }
 }

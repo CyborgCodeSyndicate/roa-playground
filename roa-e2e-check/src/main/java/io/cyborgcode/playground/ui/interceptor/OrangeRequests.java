@@ -1,38 +1,37 @@
 package io.cyborgcode.playground.ui.interceptor;
 
-import io.cyborgcode.roa.ui.parameters.DataIntercept;
-
 import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
 
+import io.cyborgcode.roa.ui.parameters.DataIntercept;
+
 public enum OrangeRequests implements DataIntercept<OrangeRequests> {
-    SKILLS("/api/v2/admin/skills");
+   SKILLS("/api/v2/admin/skills");
 
-    public static final class Data {
-        public static final String SKILLS = "SKILLS";
+   public static final class Data {
+      public static final String SKILLS = "SKILLS";
 
-        private Data() {
-        }
-    }
+      private Data() {}
+   }
 
-    public static final String TOTAL_PATH = "$.meta.total";
+   public static final String TOTAL_PATH = "$.meta.total";
 
-    private final String path;
+   private final String path;
 
-    OrangeRequests(String path) {
-        this.path = path;
-    }
+   OrangeRequests(String path) {
+      this.path = path;
+   }
 
-    @Override
-    public String getEndpointSubString() {
-        return path;
-    }
+   @Override
+   public String getEndpointSubString() {
+      return path;
+   }
 
-    public String urlPrefix() {
-        return getUiConfig().baseUrl() + path;
-    }
+   public String urlPrefix() {
+      return getUiConfig().baseUrl() + path;
+   }
 
-    @Override
-    public OrangeRequests enumImpl() {
-        return this;
-    }
+   @Override
+   public OrangeRequests enumImpl() {
+      return this;
+   }
 }

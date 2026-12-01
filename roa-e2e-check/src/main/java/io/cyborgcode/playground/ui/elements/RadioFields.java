@@ -1,26 +1,33 @@
 package io.cyborgcode.playground.ui.elements;
 
-import io.cyborgcode.playground.ui.types.OxdTypes;
+import io.cyborgcode.playground.ui.types.RadioType;
 import io.cyborgcode.roa.ui.components.base.ComponentType;
 import io.cyborgcode.roa.ui.selenium.RadioUiElement;
 import org.openqa.selenium.By;
 
 public enum RadioFields implements RadioUiElement {
-    ENTITLEMENT_YES(By.cssSelector(".oxd-radio-wrapper input[type=radio][value=true]")),
-    ENTITLEMENT_NO(By.cssSelector(".oxd-radio-wrapper input[type=radio][value=false]"));
+   ENTITLEMENT_YES(By.cssSelector(".oxd-radio-wrapper input[type=radio][value=true]")),
+   ENTITLEMENT_NO(By.cssSelector(".oxd-radio-wrapper input[type=radio][value=false]"));
 
-    private final By locator;
+   private final By locator;
 
-    RadioFields(By locator) {
-        this.locator = locator;
-    }
+   RadioFields(By locator) {
+      this.locator = locator;
+   }
 
-    @Override public By locator() { return locator; }
-    @Override public Enum<?> enumImpl() { return this; }
+   @Override
+   public By locator() {
+      return locator;
+   }
 
-    @Override
-    @SuppressWarnings("unchecked")
-    public <T extends ComponentType> T componentType() {
-        return (T) OxdTypes.RadioType.OXD_RADIO;
-    }
+   @Override
+   public Enum<?> enumImpl() {
+      return this;
+   }
+
+   @Override
+   @SuppressWarnings("unchecked")
+   public <T extends ComponentType> T componentType() {
+      return (T) RadioType.OXD_RADIO;
+   }
 }
