@@ -1,0 +1,10 @@
+/target/
+/logs/
+/*.log
+/grouped-tests.json
+/.playwright-mcp/
+/.env
+/.env.*
+/environment/.env.*
+/.idea/
+*.iml

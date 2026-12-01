@@ -1,0 +1,138 @@
+package io.cyborgcode.playground.api;
+
+import io.cyborgcode.playground.api.authentication.OrangeApiLogin;
+import io.cyborgcode.playground.api.dto.SkillDraft;
+import io.cyborgcode.playground.api.dto.SkillIds;
+import io.cyborgcode.playground.api.dto.SkillResponse;
+import io.cyborgcode.playground.data.cleaner.DataCleaner;
+import io.cyborgcode.playground.data.creator.DataCreator;
+import io.cyborgcode.playground.data.test_data.AdminCredentials;
+import io.cyborgcode.playground.data.test_data.SkillData;
+import io.cyborgcode.playground.preconditions.Preconditions;
+import io.cyborgcode.roa.api.annotations.API;
+import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
+import io.cyborgcode.roa.api.retry.RetryConditionApi;
+import io.cyborgcode.roa.api.storage.StorageKeysApi;
+import io.cyborgcode.roa.framework.annotation.Craft;
+import io.cyborgcode.roa.framework.annotation.Journey;
+import io.cyborgcode.roa.framework.annotation.JourneyData;
+import io.cyborgcode.roa.framework.annotation.Regression;
+import io.cyborgcode.roa.framework.annotation.Ripper;
+import io.cyborgcode.roa.framework.annotation.Smoke;
+import io.cyborgcode.roa.framework.annotation.StaticTestData;
+import io.cyborgcode.roa.framework.base.BaseQuest;
+import io.cyborgcode.roa.framework.parameters.Late;
+import io.cyborgcode.roa.framework.quest.Quest;
+import io.qameta.allure.Description;
+import io.restassured.response.Response;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Locale;
+
+import static io.cyborgcode.playground.api.ApiAssertions.*;
+import static io.cyborgcode.playground.api.AppEndpoints.*;
+import static io.cyborgcode.playground.api.ResponsePaths.*;
+import static io.cyborgcode.playground.base.Rings.*;
+import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtraction;
+import static io.cyborgcode.roa.api.storage.DataExtractorsApi.statusExtraction;
+import static io.cyborgcode.roa.framework.storage.DataExtractorsTest.staticTestData;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.*;
+import static org.apache.http.HttpStatus.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+@API
+@Tag("shared")
+@StaticTestData(SkillData.class)
+class SkillsApiTest extends BaseQuest {
+    @Test
+    @Smoke
+    @Description("Create, retrieve, update and delete one skill owned by this test.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
+    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
+    void skillLifecycle_updatesAndRemovesOwnedSkill(Quest quest,
+            @Craft(model = DataCreator.Data.SKILL) SkillDraft skill,
+            @Craft(model = DataCreator.Data.LATE_SKILL_DESCRIPTION) Late<String> description) {
+        quest.use(RING_OF_SKILLS).create(skill).drop()
+                .use(RING_OF_API)
+                .request(GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)))
+                .validate(() -> assertEquals(SC_OK, retrieve(statusExtraction(GET_SKILL), Integer.class)))
+                .validate(soft -> {
+                    var response = retrieve(StorageKeysApi.API, GET_SKILL, Response.class).as(SkillResponse.class);
+                    soft.assertThat(response.data().name()).isEqualTo(skill.name());
+                    soft.assertThat(response.data().description())
+                            .isEqualTo(retrieve(staticTestData(SkillData.DESCRIPTION), String.class));
+                })
+                .requestAndValidate(UPDATE_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
+                        skill.withDescription(description.create()),
+                        status(SC_OK), body(NAME, IS, skill.name()))
+                .retryUntil(RetryConditionApi.responseFieldEqualsTo(
+                                GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)), DESCRIPTION.path(),
+                                retrieve(responseBodyExtraction(UPDATE_SKILL, DESCRIPTION.path()), String.class)),
+                        Duration.ofSeconds(8), Duration.ofMillis(250))
+                .requestAndValidate(DELETE_SKILLS, new SkillIds(createdId(1)), status(SC_OK))
+                .requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
+                        status(SC_OK), body(ITEMS, EMPTY, true), body(TOTAL, IS, 0))
+                .drop().complete();
+    }
+
+    @Test
+    @Regression
+    @Description("An exact skill search returns the owned skill, and offset one retains the count with no remaining row.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
+    @Journey(value = Preconditions.Data.CREATE_SKILL, journeyData = @JourneyData(DataCreator.Data.SKILL), order = 1)
+    @Journey(value = Preconditions.Data.CREATE_SKILL, journeyData = @JourneyData(DataCreator.Data.SECOND_SKILL), order = 2)
+    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
+    void skillSearch_respectsFiltersPaginationAndResponseHistory(Quest quest) {
+        String first = createdName(2);
+        String second = createdName(1);
+        quest.use(RING_OF_API)
+                .requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, first)
+                                .withQueryParam(LIMIT, 1).withQueryParam(OFFSET, 0)
+                                .withHeader(ACCEPT_LANGUAGE, "en"),
+                        status(SC_OK), header(CONTENT_TYPE, CONTAINS, "application/json"),
+                        body(TOTAL, NOT, 0), body(TOTAL, GREATER_THAN, 0), body(TOTAL, LESS_THAN, 2),
+                        body(ITEM_IDS, ALL_NOT_NULL, true), body(ITEMS, NOT_EMPTY, true),
+                        body(ITEMS, LENGTH, 1), body(ITEM_NAMES, CONTAINS_ALL, List.of(first)),
+                        body(ITEM_NAMES, CONTAINS_ANY, List.of(first, second)))
+                .requestAndValidate(GET_SKILL.withPathParam(AppEndpoints.ID, createdId(2)),
+                        status(SC_OK), body(NAME, STARTS_WITH, "ROA-"),
+                        body(NAME, ENDS_WITH, first.substring(28)),
+                        body(NAME, MATCHES_REGEX, "ROA-[0-9a-f-]{36}"),
+                        body(NAME, EQUALS_IGNORE_CASE, first.toUpperCase(Locale.ROOT)),
+                        body(NAME, LENGTH, 40), body(ResponsePaths.ID, NOT_NULL, true),
+                        body(ResponsePaths.ID, BETWEEN, List.of(createdId(2) - 1, createdId(2) + 1)))
+                .requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, first)
+                                .withQueryParam(LIMIT, 1).withQueryParam(OFFSET, 1),
+                        status(SC_OK), body(ITEMS, EMPTY, true), body(TOTAL, IS, 1))
+                .validate(() -> assertEquals(List.of(first), retrieve(
+                        responseBodyExtraction(LIST_SKILLS, ITEM_NAMES.path()), 2, List.class)))
+                .drop().complete();
+    }
+
+    @Test
+    @Regression
+    @Description("OrangeHRM rejects a skill with a missing name and preserves the independently-created fixture.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class)
+    @Journey(Preconditions.Data.CREATE_UNNAMED_FIXTURE)
+    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
+    void skillValidation_rejectsMissingName(Quest quest) {
+        int fixture = createdId(1);
+        quest.use(RING_OF_API)
+                .requestAndValidate(CREATE_SKILL, new SkillDraft("", SkillData.config().description()),
+                        status(SC_UNPROCESSABLE_ENTITY), body(ERROR_MESSAGE, CONTAINS, "Invalid Parameter"))
+                .requestAndValidate(GET_SKILL.withPathParam(AppEndpoints.ID, fixture),
+                        status(SC_OK), body(ResponsePaths.ID, IS, fixture))
+                .drop().complete();
+    }
+
+    private int createdId(int index) {
+        return retrieve(responseBodyExtraction(CREATE_SKILL, ResponsePaths.ID.path()), index, Integer.class);
+    }
+
+    private String createdName(int index) {
+        return retrieve(responseBodyExtraction(CREATE_SKILL, NAME.path()), index, String.class);
+    }
+}

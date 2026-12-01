@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.cyborgcode.roa</groupId>
+        <artifactId>roa-parent</artifactId>
+        <version>1.0.0-rc-3</version>
+    </parent>
+    <groupId>io.cyborgcode.roa.usage</groupId>
+    <artifactId>roa-playground</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>ROA Playground</name>
+    <properties>
+        <ui.config.file>config-stage</ui.config.file>
+        <api.config.file>config-stage</api.config.file>
+        <db.config.file>config-stage</db.config.file>
+        <framework.config.file>config-stage</framework.config.file>
+        <test.data.file>test_data-stage</test.data.file>
+        <surefire.forkCount>1</surefire.forkCount>
+    </properties>
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <enablePropertiesElement>false</enablePropertiesElement>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.cyborgcode.roa</groupId>
+            <artifactId>ui-interactor-test-framework-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.cyborgcode.roa</groupId>
+            <artifactId>api-interactor-test-framework-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.cyborgcode.roa</groupId>
+            <artifactId>db-interactor-test-framework-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <version>3.5.7</version>
+        </dependency>
+    </dependencies>
+</project>

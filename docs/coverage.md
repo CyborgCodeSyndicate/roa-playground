@@ -1,0 +1,39 @@
+# ROA feature coverage
+
+Reference revisions are the example projects at `721eafa`, ROA source at `ea9ba1f`, central AI marketplace at `fa1b011`, shared workflows at `30b7eba`, and OrangeHRM at its `v5.9.1` tag. The implementation uses the published ROA `1.0.0-rc-3` artifacts.
+
+| Capability | Reference | OrangeHRM evidence |
+| --- | --- | --- |
+| Quest lifecycle, adapters, chained rings, `drop`, `complete`, project ring | All three modules | `SkillsApiTest`, `SkillPersistenceTest`, `SkillRing` |
+| Smoke and regression tags, Allure descriptions, artifacts and failure screenshots | All three modules | Tagged scenarios, ROA reporting, CI artifacts |
+| Eager `Craft`, deferred `Craft`, static data, test and substorage | All three modules | `SkillsApiTest` and `NativeInterceptionTest` |
+| Repeatable ordered journeys with typed data, journey without parameters | API and UI complex | `SkillsApiTest` and `SkillsTableTest` |
+| Ripper cleanup after the test, API and database cleaners, hard cleanup verification | API and UI complex | `SkillRing.cleanOwnedSkills`, `cleanOwnedDbSkills` |
+| API login annotation, cache, explicit login, UI cookie replay | API and UI complex | `SkillsApiTest`, `ApiHooksTest`, `NativeInterceptionTest` |
+| Endpoint declarations and defaults, path/query/header modifiers, request/response DTOs | API and UI complex | Skill CRUD, field and pagination assertions |
+| Request plus validation, separate request plus extraction, repeat response history | API | Skill creation, filtered list, page offset, indexed response extractors |
+| Status, header and body targets, hard and soft assertion callbacks | API | `SkillsApiTest` |
+| IS, NOT, CONTAINS, GREATER_THAN, LESS_THAN, STARTS_WITH, ENDS_WITH, NOT_NULL, ALL_NOT_NULL, NOT_EMPTY, LENGTH, MATCHES_REGEX, EQUALS_IGNORE_CASE, BETWEEN, CONTAINS_ALL, CONTAINS_ANY, EMPTY | API and core library | `SkillsApiTest` |
+| Positive and negative API contracts, before/after API hooks and hook storage | API | Invalid skill validation and `ApiHooksTest` |
+| API retry helpers | API | Read-after-update in `SkillsApiTest` |
+| UI login, cached session restoration, navigation, app-specific components and readiness hooks | UI simple and complex | `SkillsUiTest`, `OrangeControlsTest`, `SkillPersistenceTest` |
+| Input, button, link, list, alert, select, radio and checkbox | UI examples | `SkillsUiTest`, `SkillsTableTest`, `OrangeControlsTest`, skill submission toast |
+| Modal and toggle | UI library | Skill delete confirmation and employee create-login toggle |
+| Insertion model and ordered fields | Both UI modules | `SkillDraft` fills the skill form |
+| Table model, complete and ranged reads with optional projected columns, single-row reads by index or criteria with optional projection | UI simple | `SkillsTableTest` |
+| Table and row extractors, exact dataset, element and value assertions, action cell lookup by index or criteria using a field or model | UI simple | `SkillsTableTest` |
+| Request interception status/body, intercepted data consumed by a deferred creator | UI complex | `NativeInterceptionTest` |
+| Database engine, SQL parameters, result storage, typed projection, row count, row fields and retry | UI complex and DB library | `SkillsDatabaseTest`, `SkillPersistenceTest` |
+| Before/after DB hooks, arguments, hook storage, DML row count | UI complex and DB library | `SkillDbHooks`, `SkillsDatabaseTest` |
+| UI-to-API-to-DB comparison in a single Quest | UI complex pattern | `SkillPersistenceTest` matches the ID, name and description |
+| Distributed JUnit method discovery, independent runners, Selenium remote | Shared workflows | `roa-validation.yml` |
+
+## Environment and framework boundaries
+
+| Boundary | Effect |
+| --- | --- |
+| The shared database requires an owner-authorized tunnel | Database scenarios use the isolated OrangeHRM 5.9.1 database. |
+| ROA interception checks for native `ChromeDriver` and uses CDP 148 | The interception scenario runs in a dedicated job. |
+| The shared reusable workflow has no application-secret injection or target setup step | The repository workflow uses the upstream splitter and workflow structure with its own setup and protected credentials. |
+| Production-style schema privileges are unavailable to the test account | The DB hooks seed and clean real application rows. Schema migration belongs to the isolated application installer. |
+| OrangeHRM uses one relational backend | Multi-engine connectors and external test-management integrations require separate targets. |
