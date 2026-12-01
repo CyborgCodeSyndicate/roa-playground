@@ -56,7 +56,9 @@ public final class OrangeEmployeeSelect extends OxdElements implements Select {
     }
 
     private void type(SmartWebElement container, String value) {
-        find(container, INPUT).sendKeys(Keys.CONTROL, "a", Keys.NULL, value);
+        driver.getWait().until(ignored -> findAll(container, INPUT).stream()
+                .filter(SmartWebElement::isDisplayed).findFirst().orElse(null))
+                .sendKeys(Keys.CONTROL, "a", Keys.NULL, value);
     }
 
     private static String label(SmartWebElement element) {

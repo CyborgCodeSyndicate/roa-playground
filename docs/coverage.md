@@ -13,17 +13,18 @@ Reference revisions are the example projects at `721eafa`, ROA source at `ea9ba1
 | Endpoint declarations and defaults, path/query/header modifiers, request/response DTOs | API and UI complex | Skill CRUD, field and pagination assertions |
 | Request plus validation, separate request plus extraction, repeat response history | API | Skill creation, filtered list, page offset, indexed response extractors |
 | Status, header and body targets, hard and soft assertion callbacks | API | `SkillsApiTest` |
-| IS, NOT, CONTAINS, GREATER_THAN, LESS_THAN, STARTS_WITH, ENDS_WITH, NOT_NULL, ALL_NOT_NULL, NOT_EMPTY, LENGTH, MATCHES_REGEX, EQUALS_IGNORE_CASE, BETWEEN, CONTAINS_ALL, CONTAINS_ANY, EMPTY | API and core library | `SkillsApiTest` |
+| Every built-in assertion type, including EMPTY, ALL_NULL, and IS_NULL | API examples and core library | `SkillsApiTest` exercises scalar null via the registered predicate because the REST adapter rejects a null JSON path result before validation. |
 | Positive and negative API contracts, before/after API hooks and hook storage | API | Invalid skill validation and `ApiHooksTest` |
 | API retry helpers and a custom retry condition with repeated polls | API | Read-after-update and an edit between observation attempts in `SkillsApiTest` |
 | Independent Quest and sequential class-service lifecycle | Core library | `SequentialApiTest` |
 | UI login with and without caching, cached session restoration, navigation, app-specific components and readiness hooks | UI simple and complex | `SkillsUiTest`, `OrangeControlsTest`, `SkillPersistenceTest` |
 | Input, button, link, list, alert, select, radio and checkbox | UI examples | `SkillsUiTest`, `SkillsTableTest`, `OrangeControlsTest`, skill submission toast |
-| Modal and toggle | UI library | Skill delete confirmation and employee create-login toggle |
+| Modal, toggle, accordion, loader, and tab | UI library | Skill delete confirmation, employee create-login toggle, Leave filter and mobile Buzz |
+| Generic DOM text assertion | UI simple | `SkillPersistenceTest` finds the unique persisted name in visible UI text. |
 | Explicit multi-option selection | UI complex | `WorkShiftSelectTest` selects two test-owned employees and checks both chips. |
 | Insertion model and ordered fields | Both UI modules | `SkillDraft` fills the skill form |
 | Table model, complete and ranged reads with optional projected columns, single-row reads by index or criteria with optional projection | UI simple | `SkillsTableTest` |
-| Table and row extractors, exact dataset, element and value assertions, action cell lookup by index or criteria using a field or model | UI simple | `SkillsTableTest` |
+| Table and row extractors, exact dataset, element and value assertions, action cell lookup by index or criteria using a field or model | UI simple | `SkillsTableTest` dispatches the navigational editor action through the link component and the delete action through a custom cell function. |
 | Request interception status/body, intercepted data consumed by a deferred creator | UI complex | `NativeInterceptionTest` |
 | Database engine, SQL parameters, result storage, typed projection, row count, row fields, column names, retry, DB journey and typed pre-arguments | UI complex and DB library | `SkillsDatabaseTest`, `SkillPersistenceTest` |
 | Before/after DB hooks, arguments, hook storage, DML row count | UI complex and DB library | `SkillDbHooks`, `SkillsDatabaseTest` |

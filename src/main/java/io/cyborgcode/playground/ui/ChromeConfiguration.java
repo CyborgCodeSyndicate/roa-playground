@@ -21,7 +21,7 @@ import java.net.URI;
 
 @Configuration
 public class ChromeConfiguration {
-    static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
+    public static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
     @Bean
     @Primary
     @Lazy

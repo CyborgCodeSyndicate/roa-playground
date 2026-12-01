@@ -32,6 +32,8 @@ import static io.cyborgcode.playground.api.ResponsePaths.ITEM_NAMES;
 import static io.cyborgcode.playground.base.Rings.*;
 import static io.cyborgcode.playground.db.DbAssertions.rows;
 import static io.cyborgcode.playground.db.DbAssertions.value;
+import static io.cyborgcode.playground.ui.elements.Tables.SKILLS;
+import static io.cyborgcode.playground.ui.elements.Tables.SKILL_NAME;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtraction;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -51,8 +53,7 @@ class SkillPersistenceTest extends BaseQuest {
         quest.use(RING_OF_SKILLS).createViaUi(skill).drop()
                 .use(RING_OF_UI).getAlertField().validateValue(AlertFields.SAVED, "Success")
                 .awaitScreen(Screens.SKILLS)
-                .getTable().readTable(io.cyborgcode.playground.ui.elements.Tables.SKILLS,
-                        io.cyborgcode.playground.ui.elements.Tables.SKILL_NAME)
+                .getTable().readTable(SKILLS, SKILL_NAME)
                 .getValidation().validateTextInField(HTML.Tag.DIV, skill.name())
                 .drop()
                 .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),

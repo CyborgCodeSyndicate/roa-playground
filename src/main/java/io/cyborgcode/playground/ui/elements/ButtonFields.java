@@ -14,7 +14,8 @@ public enum ButtonFields implements ButtonUiElement {
     ADD(By.cssSelector(".orangehrm-header-container button")),
     ROW_EDIT(By.cssSelector(".oxd-table-card button:has(.bi-pencil-fill)")),
     ROW_DELETE(By.cssSelector(".oxd-table-card button:has(.bi-trash)")),
-    CONFIRM_DELETE(By.cssSelector(".orangehrm-dialog-popup button.oxd-button--label-danger"));
+    CONFIRM_DELETE(By.cssSelector(".orangehrm-dialog-popup button.oxd-button--label-danger")),
+    LEAVE_SEARCH(By.cssSelector(".oxd-table-filter-area button[type=submit]"));
 
     private final By locator;
 

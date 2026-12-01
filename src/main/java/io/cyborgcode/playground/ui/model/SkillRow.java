@@ -2,7 +2,7 @@ package io.cyborgcode.playground.ui.model;
 
 import io.cyborgcode.playground.ui.types.OxdTypes;
 import io.cyborgcode.playground.ui.elements.Tables;
-import io.cyborgcode.roa.ui.components.button.ButtonComponentType;
+import io.cyborgcode.roa.ui.components.link.LinkComponentType;
 import io.cyborgcode.roa.ui.components.table.annotations.CellInsertion;
 import io.cyborgcode.roa.ui.components.table.annotations.CustomCellInsertion;
 import io.cyborgcode.roa.ui.components.table.annotations.TableCellLocator;
@@ -23,7 +23,7 @@ public class SkillRow {
     @TableCellLocator(cellLocator = @FindBy(css = "[role=cell]:nth-child(3)"))
     private TableCell description;
 
-    @CellInsertion(type = ButtonComponentType.class, componentType = OxdTypes.Data.BUTTON)
+    @CellInsertion(type = LinkComponentType.class, componentType = OxdTypes.Data.LINK)
     @TableCellLocator(cellLocator = @FindBy(css = "[role=cell]:nth-child(4) button:has(.bi-pencil-fill)"))
     private TableCell edit;
 

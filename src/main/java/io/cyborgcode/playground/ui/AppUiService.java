@@ -12,6 +12,7 @@ import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
 import io.cyborgcode.roa.ui.storage.StorageKeysUi;
 import org.springframework.core.ParameterizedTypeReference;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.Dimension;
 
 import java.util.List;
 
@@ -28,6 +29,12 @@ public final class AppUiService extends UiServiceFluent<AppUiService> {
         getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
         getDriver().manage().window().setSize(ChromeConfiguration.DESKTOP_SIZE);
         return this;
+    }
+
+    public AppUiService openMobile(Screens screen) {
+        open(screen);
+        getDriver().manage().window().setSize(new Dimension(515, 900));
+        return getNavigation().refresh();
     }
 
     public AppUiService awaitScreen(Screens screen) {

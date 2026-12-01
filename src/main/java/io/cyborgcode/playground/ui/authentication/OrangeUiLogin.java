@@ -1,6 +1,7 @@
 package io.cyborgcode.playground.ui.authentication;
 
 import io.cyborgcode.playground.data.test_data.Environment;
+import io.cyborgcode.playground.ui.ChromeConfiguration;
 import io.cyborgcode.playground.ui.elements.ButtonFields;
 import io.cyborgcode.playground.ui.elements.InputFields;
 import io.cyborgcode.playground.ui.elements.Screens;
@@ -39,6 +40,7 @@ public final class OrangeUiLogin extends BaseLoginClient {
     protected <T extends UiServiceFluent<?>> void loginImpl(T ui, String username, String password) {
         ui.getNavigation().navigate(getUiConfig().baseUrl() + Screens.LOGIN.path());
         WebDriver driver = undecorated((SuperUiServiceFluent<?>) ui);
+        driver.manage().window().setSize(ChromeConfiguration.DESKTOP_SIZE);
         new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOfElementLocated(InputFields.USERNAME.locator()))
                 .sendKeys(username);

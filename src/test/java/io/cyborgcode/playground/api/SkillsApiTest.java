@@ -40,6 +40,7 @@ import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtrac
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.statusExtraction;
 import static io.cyborgcode.roa.framework.storage.DataExtractorsTest.staticTestData;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.*;
+import static io.cyborgcode.roa.validator.registry.AssertionRegistry.getValidator;
 import static org.apache.http.HttpStatus.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -142,6 +143,22 @@ class SkillsApiTest extends BaseQuest {
             @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
         quest.use(RING_OF_SKILLS).create(skill)
                 .waitForDescriptionEdit(createdId(1), skill, SkillData.config().updatedDescription())
+                .drop().complete();
+    }
+
+    @Test
+    @Regression
+    @Description("An omitted optional description is null for the owned skill in both item and list responses.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
+    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
+    void skillDescription_canBeAbsent(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
+        quest.use(RING_OF_SKILLS).create(skill.withDescription(null)).drop()
+                .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
+                        status(SC_OK), body(TOTAL, IS, 1), body(ITEM_DESCRIPTIONS, ALL_NULL, true))
+                .requestAndValidate(GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
+                        status(SC_OK), body(NAME, IS, skill.name()))
+                .validate(() -> assertTrue(getValidator(IS_NULL).test(
+                        retrieve(responseBodyExtraction(GET_SKILL, DESCRIPTION.path()), String.class), true)))
                 .drop().complete();
     }
 

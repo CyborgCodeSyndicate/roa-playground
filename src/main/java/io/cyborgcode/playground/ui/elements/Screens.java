@@ -8,6 +8,8 @@ public enum Screens {
     ADD_EMPLOYEE("/pim/addEmployee"),
     ADD_LEAVE_TYPE("/leave/defineLeaveType"),
     LEAVE_TYPES("/leave/leaveTypeList"),
+    LEAVE_LIST("/leave/viewLeaveList"),
+    BUZZ("/buzz/viewBuzz"),
     LOCATIONS("/admin/viewLocations"),
     ADD_LOCATION("/admin/saveLocation"),
     ADD_WORK_SHIFT("/admin/saveWorkShifts");

@@ -185,6 +185,7 @@ jobs:
         run: |
           mkdir -p merged-allure
           find suite-results -path '*/allure-results/*' -type f -exec cp -n {} merged-allure/ \;
+          test -n "$(find merged-allure -name '*-result.json' -print -quit)"
           curl -fsSL --retry 3 https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz | tar xz -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/allure-2.29.0/bin/allure" generate merged-allure --output allure-report
       - uses: actions/upload-artifact@v4

@@ -3,7 +3,11 @@ package io.cyborgcode.playground.ui.elements;
 import io.cyborgcode.playground.ui.types.OxdTypes;
 import io.cyborgcode.roa.ui.components.base.ComponentType;
 import io.cyborgcode.roa.ui.selenium.SelectUiElement;
+import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.util.function.Consumer;
 
 public enum SelectFields implements SelectUiElement {
     COUNTRY(By.cssSelector(".oxd-form .oxd-select-wrapper"), OxdTypes.SelectType.OXD_SELECT),
@@ -24,5 +28,10 @@ public enum SelectFields implements SelectUiElement {
     @SuppressWarnings("unchecked")
     public <T extends ComponentType> T componentType() {
         return (T) type;
+    }
+
+    @Override
+    public Consumer<SmartWebDriver> before() {
+        return driver -> driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 }
