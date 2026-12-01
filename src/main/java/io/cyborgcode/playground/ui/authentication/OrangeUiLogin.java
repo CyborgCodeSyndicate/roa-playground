@@ -15,7 +15,6 @@ import org.openqa.selenium.support.decorators.Decorated;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-import java.net.URI;
 import java.time.Duration;
 
 import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
@@ -30,8 +29,7 @@ public final class OrangeUiLogin extends BaseLoginClient {
             if (!(driver instanceof HasAuthentication auth)) {
                 throw new IllegalStateException("The shared deployment needs native Chrome HTTP authentication.");
             }
-            URI site = URI.create(getUiConfig().baseUrl());
-            auth.register(uri -> site.getHost().equals(uri.getHost()),
+            auth.register(Environment::isSharedOrigin,
                     UsernameAndPassword.of(credentials.user(), credentials.password()));
         });
         super.login(ui, user, password, cache);

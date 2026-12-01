@@ -19,11 +19,15 @@ public enum AppEndpoints implements Endpoint<AppEndpoints> {
     GET_SKILL(GET, "/admin/skills/{id}"),
     UPDATE_SKILL(PUT, "/admin/skills/{id}"),
     DELETE_SKILLS(DELETE, "/admin/skills"),
-    EMPLOYEE_COUNT(GET, "/pim/employees/count");
+    EMPLOYEE_COUNT(GET, "/pim/employees/count"),
+    LIST_EMPLOYEES(GET, "/pim/employees"),
+    CREATE_EMPLOYEE(POST, "/pim/employees"),
+    DELETE_EMPLOYEES(DELETE, "/pim/employees");
 
     public static final String ID = "id";
     public static final String LIMIT = "limit";
     public static final String OFFSET = "offset";
+    public static final String EMPLOYEE_ID = "employeeId";
     public static final String NAME_FILTER = "name";
     public static final String CONTENT_TYPE = "Content-Type";
     public static final String ACCEPT_LANGUAGE = "Accept-Language";

@@ -3,6 +3,7 @@ package io.cyborgcode.playground.data.creator;
 import io.cyborgcode.playground.api.AppEndpoints;
 import io.cyborgcode.playground.api.ResponsePaths;
 import io.cyborgcode.playground.api.dto.SkillDraft;
+import io.cyborgcode.playground.api.dto.EmployeePair;
 import io.cyborgcode.playground.data.test_data.SkillData;
 import io.cyborgcode.playground.ui.interceptor.OrangeRequests;
 import io.cyborgcode.roa.api.storage.DataExtractorsApi;
@@ -17,13 +18,15 @@ public enum DataCreator implements DataForge<DataCreator> {
     SKILL(DataCreator::newSkill),
     SECOND_SKILL(DataCreator::newSkill),
     LATE_SKILL_DESCRIPTION(DataCreator::lateDescription),
-    INTERCEPTED_TOTAL(DataCreator::interceptedTotal);
+    INTERCEPTED_TOTAL(DataCreator::interceptedTotal),
+    EMPLOYEES(EmployeePair::unique);
 
     public static final class Data {
         public static final String SKILL = "SKILL";
         public static final String SECOND_SKILL = "SECOND_SKILL";
         public static final String LATE_SKILL_DESCRIPTION = "LATE_SKILL_DESCRIPTION";
         public static final String INTERCEPTED_TOTAL = "INTERCEPTED_TOTAL";
+        public static final String EMPLOYEES = "EMPLOYEES";
 
         private Data() {
         }

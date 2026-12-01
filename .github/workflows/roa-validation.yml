@@ -148,3 +148,46 @@ jobs:
         run: |
           mvn -B -ntp -Pe2e test -Dinclude.tags=shared
           python environment/check-results.py
+
+  report:
+    name: Verify and merge the isolated suite reports
+    needs: [grid, native]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '*-results*'
+          path: suite-results
+      - name: Verify distinct, successful test identities
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import os
+          import xml.etree.ElementTree as ET
+
+          cases = Counter()
+          active_shards = set()
+          for report in Path('suite-results').rglob('TEST-*.xml'):
+              active_shards.add(report.parts[1])
+              for case in ET.parse(report).getroot().findall('testcase'):
+                  if any(case.find(tag) is not None for tag in ('failure', 'error', 'skipped')):
+                      raise SystemExit('A reported isolated test did not pass.')
+                  cases[(case.attrib['classname'], case.attrib['name'])] += 1
+          if len(active_shards) < 3 or not cases or any(count != 1 for count in cases.values()):
+              raise SystemExit('Expected unique test identities from multiple Grid shards and native Chrome.')
+          summary = f'{len(cases)} distinct isolated tests passed across {len(active_shards)} jobs.'
+          print(summary)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as target:
+              target.write(summary + '\n')
+          PY
+      - name: Generate the merged Allure report
+        run: |
+          mkdir -p merged-allure
+          find suite-results -path '*/allure-results/*' -type f -exec cp -n {} merged-allure/ \;
+          curl -fsSL --retry 3 https://github.com/allure-framework/allure2/releases/download/2.29.0/allure-2.29.0.tgz | tar xz -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/allure-2.29.0/bin/allure" generate merged-allure --output allure-report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merged-allure-report
+          path: allure-report

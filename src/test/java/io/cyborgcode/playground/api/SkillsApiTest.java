@@ -55,7 +55,7 @@ class SkillsApiTest extends BaseQuest {
     void skillLifecycle_updatesAndRemovesOwnedSkill(Quest quest,
             @Craft(model = DataCreator.Data.SKILL) SkillDraft skill,
             @Craft(model = DataCreator.Data.LATE_SKILL_DESCRIPTION) Late<String> description) {
-        quest.use(RING_OF_SKILLS).create(skill).drop()
+        var api = quest.use(RING_OF_SKILLS).create(skill).drop()
                 .use(RING_OF_API)
                 .request(GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)))
                 .validate(() -> assertEquals(SC_OK, retrieve(statusExtraction(GET_SKILL), Integer.class)))
@@ -64,13 +64,14 @@ class SkillsApiTest extends BaseQuest {
                     soft.assertThat(response.data().name()).isEqualTo(skill.name());
                     soft.assertThat(response.data().description())
                             .isEqualTo(retrieve(staticTestData(SkillData.DESCRIPTION), String.class));
-                })
-                .requestAndValidate(UPDATE_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
-                        skill.withDescription(description.create()),
-                        status(SC_OK), body(NAME, IS, skill.name()))
+                });
+        String expectedDescription = description.create();
+        api.requestAndValidate(UPDATE_SKILL.withPathParam(AppEndpoints.ID, createdId(1)),
+                        skill.withDescription(expectedDescription),
+                        status(SC_OK), body(NAME, IS, skill.name()), body(DESCRIPTION, IS, expectedDescription))
                 .retryUntil(RetryConditionApi.responseFieldEqualsTo(
                                 GET_SKILL.withPathParam(AppEndpoints.ID, createdId(1)), DESCRIPTION.path(),
-                                retrieve(responseBodyExtraction(UPDATE_SKILL, DESCRIPTION.path()), String.class)),
+                                expectedDescription),
                         Duration.ofSeconds(8), Duration.ofMillis(250))
                 .requestAndValidate(DELETE_SKILLS, new SkillIds(createdId(1)), status(SC_OK))
                 .requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
@@ -130,6 +131,18 @@ class SkillsApiTest extends BaseQuest {
 
     private int createdId(int index) {
         return retrieve(responseBodyExtraction(CREATE_SKILL, ResponsePaths.ID.path()), index, Integer.class);
+    }
+
+    @Test
+    @Regression
+    @Description("ROA polls the original description, then polls again to observe an edit to the owned skill.")
+    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class, cacheCredentials = true)
+    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
+    void skillDescriptionRetry_observesChangeAcrossProbes(Quest quest,
+            @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
+        quest.use(RING_OF_SKILLS).create(skill)
+                .waitForDescriptionEdit(createdId(1), skill, SkillData.config().updatedDescription())
+                .drop().complete();
     }
 
     private String createdName(int index) {

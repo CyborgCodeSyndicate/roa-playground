@@ -12,7 +12,13 @@ public final class Environment {
     }
 
     public static String baseUrl() {
-        return System.getenv().getOrDefault("ORANGEHRM_BASE_URL", SHARED_URL);
+        String value = System.getenv().getOrDefault("ORANGEHRM_BASE_URL", SHARED_URL);
+        URI uri = URI.create(value);
+        if (uri.getHost() == null || uri.getRawUserInfo() != null || uri.getRawQuery() != null
+                || uri.getRawFragment() != null || !("https".equals(uri.getScheme()) || "http".equals(uri.getScheme()))) {
+            throw new IllegalStateException("ORANGEHRM_BASE_URL must be an HTTP(S) application URL without credentials.");
+        }
+        return value.endsWith("/") ? value.substring(0, value.length() - 1) : value;
     }
 
     public static String required(String name) {
@@ -24,11 +30,17 @@ public final class Environment {
     }
 
     public static Optional<SiteCredentials> siteCredentials() {
-        if (!URI.create(baseUrl()).getHost().equals(URI.create(SHARED_URL).getHost())) {
+        if (!isSharedOrigin(URI.create(baseUrl()))) {
             return Optional.empty();
         }
         return Optional.of(new SiteCredentials(required("ORANGEHRM_SITE_USER"),
                 required("ORANGEHRM_SITE_PASSWORD")));
+    }
+
+    public static boolean isSharedOrigin(URI uri) {
+        return "https".equalsIgnoreCase(uri.getScheme())
+                && URI.create(SHARED_URL).getHost().equalsIgnoreCase(uri.getHost())
+                && (uri.getPort() == -1 || uri.getPort() == 443);
     }
 
     public record SiteCredentials(String user, String password) {

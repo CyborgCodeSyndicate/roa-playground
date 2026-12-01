@@ -46,6 +46,7 @@ class SkillsUiTest extends BaseQuest {
     @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
     void skillForm_savesBothFields(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
         quest.use(RING_OF_SKILLS).createViaUi(skill).drop()
+                .use(RING_OF_UI).awaitScreen(Screens.SKILLS).drop()
                 .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
                         status(SC_OK), body(ITEM_NAMES, IS, List.of(skill.name())),
                         body(ITEM_DESCRIPTIONS, IS, List.of(skill.description())))
@@ -55,7 +56,7 @@ class SkillsUiTest extends BaseQuest {
     @Test
     @Smoke
     @Description("A signed-in administrator can navigate to the skill form, enter a unique name and cancel.")
-    @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class, cacheCredentials = true)
+    @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class)
     void skillForm_canCancelBeforeCreating(Quest quest, @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
         quest.use(RING_OF_UI)
                 .getLinkField().click(LinkFields.ADMIN)

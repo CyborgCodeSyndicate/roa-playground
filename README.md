@@ -53,4 +53,4 @@ The deployment database is private. This project runs DB and UI/API/DB validatio
 
 GitHub Actions uses the same ROA splitter and Surefire selector format as the [shared workflow](https://github.com/CyborgCodeSyndicate/roa-github-workflows/blob/v1.0.0-rc-3/.github/workflows/roa-tests.yml). Each Grid shard starts its own application and DB. The native Chrome job runs the `native-chrome` tag because ROA's interceptor requires a `ChromeDriver` instance. The optional deployed job reads credentials from the restricted `orangehrm-shared` GitHub environment and runs serially against the team application.
 
-Local reports are under `target/surefire-reports` and `target/allure-results`. CI checks that tests executed before publishing reports and scans artifacts for credentials.
+Local reports are under `target/surefire-reports` and `target/allure-results`. CI scans reports for credentials, checks for duplicate test identities across shards, and publishes a merged Allure report.

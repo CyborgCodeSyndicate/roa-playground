@@ -29,6 +29,7 @@ public final class OxdTypes {
         public static final String CHECKBOX = "OXD_CHECKBOX";
         public static final String RADIO = "OXD_RADIO";
         public static final String SELECT = "OXD_SELECT";
+        public static final String EMPLOYEE_SELECT = "OXD_EMPLOYEE_SELECT";
         public static final String LIST = "OXD_LIST";
         public static final String TOGGLE = "OXD_TOGGLE";
         public static final String MODAL = "OXD_MODAL";
@@ -92,7 +93,8 @@ public final class OxdTypes {
     }
 
     public enum SelectType implements SelectComponentType {
-        OXD_SELECT;
+        OXD_SELECT,
+        OXD_EMPLOYEE_SELECT;
 
         @Override
         public Enum<?> getType() {

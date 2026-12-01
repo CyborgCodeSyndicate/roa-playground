@@ -8,6 +8,7 @@ public enum ResponsePaths {
     ITEM_IDS("data.id"),
     ITEM_NAMES("data.name"),
     ITEM_DESCRIPTIONS("data.description"),
+    ITEM_EMPLOYEE_NUMBERS("data.empNumber"),
     TOTAL("meta.total"),
     COUNT("data.count"),
     ERROR("error"),

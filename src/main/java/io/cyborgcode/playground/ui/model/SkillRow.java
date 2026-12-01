@@ -1,6 +1,7 @@
 package io.cyborgcode.playground.ui.model;
 
 import io.cyborgcode.playground.ui.types.OxdTypes;
+import io.cyborgcode.playground.ui.elements.Tables;
 import io.cyborgcode.roa.ui.components.button.ButtonComponentType;
 import io.cyborgcode.roa.ui.components.table.annotations.CellInsertion;
 import io.cyborgcode.roa.ui.components.table.annotations.CustomCellInsertion;
@@ -13,11 +14,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 
 @TableInfo(tableContainerLocator = @FindBy(css = ".oxd-table"),
-        rowsLocator = @FindBy(css = SkillRow.ROWS),
+        rowsLocator = @FindBy(css = Tables.SKILL_ROWS),
         headerRowLocator = @FindBy(css = ".oxd-table-header .oxd-table-row"))
 public class SkillRow {
-    public static final String ROWS = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
-
     @TableCellLocator(cellLocator = @FindBy(css = "[role=cell]:nth-child(2)"))
     private TableCell name;
 

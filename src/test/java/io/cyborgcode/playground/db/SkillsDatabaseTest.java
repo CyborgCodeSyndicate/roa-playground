@@ -5,12 +5,15 @@ import io.cyborgcode.playground.data.cleaner.DataCleaner;
 import io.cyborgcode.playground.data.creator.DataCreator;
 import io.cyborgcode.playground.data.test_data.SkillData;
 import io.cyborgcode.playground.db.hooks.SkillDbHooks;
+import io.cyborgcode.playground.preconditions.Preconditions;
 import io.cyborgcode.roa.db.annotations.DB;
 import io.cyborgcode.roa.db.annotations.DbHook;
 import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.db.retry.RetryConditionDb;
 import io.cyborgcode.roa.db.storage.StorageKeysDb;
 import io.cyborgcode.roa.framework.annotation.Craft;
+import io.cyborgcode.roa.framework.annotation.Journey;
+import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
 import io.cyborgcode.roa.framework.base.BaseQuest;
@@ -25,6 +28,7 @@ import static io.cyborgcode.playground.base.Rings.*;
 import static io.cyborgcode.playground.db.DbAssertions.*;
 import static io.cyborgcode.playground.db.SkillQueries.*;
 import static io.cyborgcode.roa.framework.hooks.HookExecution.*;
+import static io.cyborgcode.roa.framework.storage.StorageKeysTest.PRE_ARGUMENTS;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.CONTAINS_ALL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -56,6 +60,18 @@ class SkillsDatabaseTest extends BaseQuest {
                 .validate(() -> assertEquals(updated, retrieve(StorageKeysDb.DB, FIND, String.class)))
                 .queryAndValidate(REMOVE.named(skill.name()), updated(1))
                 .queryAndValidate(FIND.named(skill.name()), rows(0))
+                .drop().complete();
+    }
+
+    @Test
+    @Regression
+    @Description("The DB journey creates and validates an isolated skill and exposes the typed journey input.")
+    @Journey(value = Preconditions.Data.PREPARE_DB_SKILL, journeyData = @JourneyData(DataCreator.Data.SKILL))
+    @Ripper(targets = DataCleaner.Data.OWNED_DB_SKILL)
+    void databaseJourney_exposesItsPersistedInput(Quest quest) {
+        SkillDraft skill = retrieve(PRE_ARGUMENTS, DataCreator.SKILL, SkillDraft.class);
+        quest.use(RING_OF_DB)
+                .queryAndValidate(FIND.named(skill.name()), rows(1), value(DESCRIPTION_PATH, skill.description()))
                 .drop().complete();
     }
 }

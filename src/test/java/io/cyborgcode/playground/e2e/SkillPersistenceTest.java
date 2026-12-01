@@ -7,6 +7,8 @@ import io.cyborgcode.playground.data.creator.DataCreator;
 import io.cyborgcode.playground.data.test_data.AdminCredentials;
 import io.cyborgcode.playground.db.SkillQueries;
 import io.cyborgcode.playground.ui.authentication.OrangeUiLogin;
+import io.cyborgcode.playground.ui.elements.AlertFields;
+import io.cyborgcode.playground.ui.elements.Screens;
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
 import io.cyborgcode.roa.db.annotations.DB;
@@ -21,6 +23,7 @@ import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import javax.swing.text.html.HTML;
 
 import static io.cyborgcode.playground.api.ApiAssertions.*;
 import static io.cyborgcode.playground.api.AppEndpoints.*;
@@ -46,6 +49,12 @@ class SkillPersistenceTest extends BaseQuest {
     void skillSubmittedInBrowser_matchesApiAndDatabase(Quest quest,
             @Craft(model = DataCreator.Data.SKILL) SkillDraft skill) {
         quest.use(RING_OF_SKILLS).createViaUi(skill).drop()
+                .use(RING_OF_UI).getAlertField().validateValue(AlertFields.SAVED, "Success")
+                .awaitScreen(Screens.SKILLS)
+                .getTable().readTable(io.cyborgcode.playground.ui.elements.Tables.SKILLS,
+                        io.cyborgcode.playground.ui.elements.Tables.SKILL_NAME)
+                .getValidation().validateTextInField(HTML.Tag.DIV, skill.name())
+                .drop()
                 .use(RING_OF_API).requestAndValidate(LIST_SKILLS.withQueryParam(NAME_FILTER, skill.name()),
                         status(SC_OK), body(ITEM_NAMES, IS, List.of(skill.name())))
                 .drop()

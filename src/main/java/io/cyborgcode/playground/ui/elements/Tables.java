@@ -12,6 +12,7 @@ import java.util.function.Consumer;
 public enum Tables implements TableElement<Tables> {
     SKILLS;
 
+    public static final String SKILL_ROWS = ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
     public static final TableField<SkillRow> SKILL_NAME = TableField.of(SkillRow::setName);
     public static final TableField<SkillRow> SKILL_DESCRIPTION = TableField.of(SkillRow::setDescription);
     public static final TableField<SkillRow> SKILL_EDIT = TableField.of(SkillRow::setEdit);
@@ -20,7 +21,7 @@ public enum Tables implements TableElement<Tables> {
     @Override
     public Consumer<SmartWebDriver> before() {
         return driver -> driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(
-                By.cssSelector(SkillRow.ROWS)));
+                By.cssSelector(SKILL_ROWS)));
     }
 
     @Override
