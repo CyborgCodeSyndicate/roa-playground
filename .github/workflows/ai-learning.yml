@@ -1,0 +1,66 @@
+name: AI learning
+
+# Twice a month, and on demand: learn from the AI sessions behind the commits
+# that reached the default branch since the last run. CyborgCodeSyndicate/ccs-ai-central opens a
+# pull request with what its plugins should say, and this repository gets one
+# with what its own AI configuration should say. Nothing is merged or
+# released without review.
+#
+# Copy this file to .github/workflows/ai-learning.yml and list, in MODULES,
+# the module folders that learn, each with its own AI configuration (empty
+# for the whole repository). It calls the workflow at @main on purpose: the
+# learning loop changes with the configuration, and this repository should
+# not have to follow it. Linters that want a pinned reference (zizmor's
+# unpinned-uses, CodeQL's actions/unpinned-tag) need an exception for that line.
+
+on:
+  schedule:
+    # The 1st and the 15th of every month, 05:00 UTC.
+    - cron: '0 5 1,15 * *'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Learn from the commits after this commit (a sha) or this date (YYYY-MM-DD); empty for since the last run
+        required: false
+        default: ''
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ready: ${{ steps.secrets.outputs.ready }}
+    steps:
+      - name: Skip when the learning secrets are not set
+        id: secrets
+        env:
+          HAS_CREDENTIAL: ${{ secrets.AI_LEARNING_APP_ID != '' || secrets.AI_LEARNING_TOKEN != '' }}
+          HAS_ENGINE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.OPENAI_API_KEY != '' }}
+        run: |
+          if [ "$HAS_CREDENTIAL" = true ] && [ "$HAS_ENGINE" = true ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::AI learning skipped: set AI_LEARNING_APP_ID and AI_LEARNING_APP_PRIVATE_KEY (or AI_LEARNING_TOKEN), and CLAUDE_CODE_OAUTH_TOKEN or OPENAI_API_KEY."
+          fi
+
+  learn:
+    needs: check
+    if: needs.check.outputs.ready == 'true'
+    permissions:
+      contents: read
+    uses: CyborgCodeSyndicate/ccs-ai-central/.github/workflows/learn-from-sessions.yml@main
+    with:
+      repository: ${{ github.repository }}
+      base-branch: ${{ github.event.repository.default_branch || github.ref_name }}
+      # The module folders that learn, comma-separated; empty for the whole repository.
+      modules: 'orange-ui-tests,orange-hybrid-tests,orange-api-test'
+      since: ${{ inputs.since || '' }}
+    secrets:
+      AI_LEARNING_APP_ID: ${{ secrets.AI_LEARNING_APP_ID }}
+      AI_LEARNING_APP_PRIVATE_KEY: ${{ secrets.AI_LEARNING_APP_PRIVATE_KEY }}
+      AI_LEARNING_TOKEN: ${{ secrets.AI_LEARNING_TOKEN }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
