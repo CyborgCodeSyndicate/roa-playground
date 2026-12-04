@@ -94,6 +94,16 @@ skill for endpoints, request and response models, JSON paths, API
 authentication, hooks and polling; the OpenAPI document is the authority for
 the contract.
 
+## Database checks
+
+This project checks stored state through the DB ring. Use the `roa-db` skill
+for query enums, database types, DB hooks and cleanup; never run SQL by hand
+against a shared environment.
+
+## Folder guides
+
+Folders with their own `AGENTS.md` say how the files in them are written; it loads when you work there. Follow it.
+
 ## AI tool setup
 
 If `AI-SETUP.md` exists at the repository root, it lists the one-time steps every developer takes for this repository's MCP servers: environment variables, sign-ins, personal files and access requests. When an MCP server fails to start, connect or authenticate, read it and tell the developer exactly which step is missing. Never ask for a secret value.
