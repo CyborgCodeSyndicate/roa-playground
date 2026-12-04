@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "github": {
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_PAT}",
+        "X-MCP-Toolsets": "repos,issues,pull_requests,actions"
+      },
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    }
+  }
+}
