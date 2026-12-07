@@ -1,7 +1,7 @@
 # OrangeHRM UI Tests
 
 End-to-end tests of OrangeHRM through its web UI, written with the open-source Ring of
-Automation (ROA) framework (UI).
+Automation (ROA) framework (UI and database).
 
 This module is a project of its own: open Claude Code or Codex **in this
 folder**. Its AI configuration (the `roa` plugin from

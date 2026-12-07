@@ -87,6 +87,12 @@ and interception, and summon `app-explorer` for facts about a screen before
 modelling it. The browser MCP server explores only the application under
 test.
 
+## Database checks
+
+This project checks stored state through the DB ring. Use the `roa-db` skill
+for query enums, database types, DB hooks and cleanup; never run SQL by hand
+against a shared environment.
+
 ## Rules for every change
 
 ### AI session trailer
@@ -213,10 +219,33 @@ Hard rules. Why, and the options: the `roa-core` skill.
 Before you work on a file, read every rule below whose scope covers it.
 
 - [java](.codex/rules/roa/java.md) - Java rules for ROA test projects - Java 17 idiom, naming, Lombok, imports, errors and logging - on top of the shared engineering rules. Applies to `**/*.java`.
+- [roa-db](.codex/rules/roa/roa-db.md) - Hard rules for ROA database checks - query enums, parameters, assertions, hooks and the rows tests own. Applies to `**/src/main/java/**/db/**`, `**/src/main/java/**/cleaner/**`, `**/src/test/java/**`.
 - [roa-security](.codex/rules/roa/roa-security.md) - Security for end-to-end test projects - test accounts and secrets, environments, report attachments, personal data and the browser tools - on top of the shared security baseline. Applies to `**/src/**`, `**/*.properties`, `**/pom.xml`, `**/.github/**`.
 - [roa-tests](.codex/rules/roa/roa-tests.md) - Hard rules for ROA test classes - base class, adapter annotations, the quest chain, assertions, tags and names. Applies to `**/src/test/java/**`.
 - [roa-ui](.codex/rules/roa/roa-ui.md) - Hard rules for ROA UI automation - element enums, component types and implementations, synchronisation, insertion, tables, UI login and interception. Applies to `**/src/main/java/**/ui/**`, `**/src/test/java/**`.
 - [test-automation](.codex/rules/roa/test-automation.md) - Test automation practice for ROA projects - the right layer, traceability, independence, flakiness, known bugs and run time - on top of the ROA test rules. Applies to `**/src/test/java/**`.
+
+## Folder guides
+
+Before you change a file in one of these folders, read the `AGENTS.md` in that folder: it says how the files there are written.
+
+- `src/main/java/io/cyborgcode/roa/usage/common/base/` - The Rings registry - the one place each ring a test can use is named.
+- `src/main/java/io/cyborgcode/roa/usage/common/data/cleaner/` - Cleaners - the registry of cleanups tests register with @Ripper.
+- `src/main/java/io/cyborgcode/roa/usage/common/data/creator/` - Data creators - the registry of test data models tests receive with @Craft.
+- `src/main/java/io/cyborgcode/roa/usage/common/data/test_data/` - Test data access - the typed interface over test_data-<env>.properties.
+- `src/main/java/io/cyborgcode/roa/usage/common/preconditions/` - Journeys - reusable preconditions tests declare with @Journey.
+- `src/main/java/io/cyborgcode/roa/usage/common/service/` - Custom rings - domain flows several tests repeat, built on the UI, API and DB rings.
+- `src/main/java/io/cyborgcode/roa/usage/db/` - The database layer - the database type enum, DB hook flows and the result path registry.
+- `src/main/java/io/cyborgcode/roa/usage/db/queries/` - Query enums - every SQL statement the tests, journeys and cleaners run.
+- `src/main/java/io/cyborgcode/roa/usage/ui/` - The UI layer - the AppUiService ring and the folders that model the application's pages.
+- `src/main/java/io/cyborgcode/roa/usage/ui/authentication/` - UI login - the credentials and the login client @AuthenticateViaUi uses.
+- `src/main/java/io/cyborgcode/roa/usage/ui/components/` - Component implementations - how each widget technology is driven and read, one class per type and family.
+- `src/main/java/io/cyborgcode/roa/usage/ui/elements/` - Element enums - every control the tests use, with its locator, component type and readiness hooks.
+- `src/main/java/io/cyborgcode/roa/usage/ui/interceptor/` - Interceptor enums - the request URLs @InterceptRequests records, by name.
+- `src/main/java/io/cyborgcode/roa/usage/ui/model/` - UI models - insertion models for forms and row models for tables.
+- `src/main/java/io/cyborgcode/roa/usage/ui/types/` - Component type enums - one constant per widget technology (UI kit) of a family.
+- `src/main/resources/` - ROA configuration - system.properties, config-<env>.properties and test_data-<env>.properties.
+- `src/test/java/` - ROA test classes - one class per feature, one method per behaviour, each a quest chain that ends with complete().
 
 ## AI tool setup
 

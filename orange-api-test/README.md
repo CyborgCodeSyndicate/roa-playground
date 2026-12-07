@@ -1,7 +1,7 @@
 # OrangeHRM API Tests
 
 End-to-end tests of OrangeHRM through its REST API, written with the open-source Ring of
-Automation (ROA) framework (REST API).
+Automation (ROA) framework (REST API and database).
 
 This module is a project of its own: open Claude Code or Codex **in this
 folder**. Its AI configuration (the `roa` plugin from

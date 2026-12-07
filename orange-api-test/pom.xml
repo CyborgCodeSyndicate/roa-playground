@@ -1,86 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <parent>
         <groupId>io.cyborgcode.roa</groupId>
         <artifactId>roa-parent</artifactId>
         <version>1.0.0-rc-3</version>
-        <relativePath/>
     </parent>
+
     <groupId>io.cyborgcode.roa.usage</groupId>
     <artifactId>orange-api-test</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
-    <name>OrangeHRM API Tests</name>
+    <version>1.0-SNAPSHOT</version>
     <properties>
-        <java.version>25</java.version>
-        <playground.environment>staging</playground.environment>
-        <api.config.file>config-${playground.environment}</api.config.file>
-        <framework.config.file>config-${playground.environment}</framework.config.file>
-        <test.data.file>test_data-${playground.environment}</test.data.file>
-        <surefire.forkCount>1</surefire.forkCount>
+        <api.config.file>config-staging</api.config.file>
+        <db.config.file>config-staging</db.config.file>
+        <test.data.file>test_data-staging</test.data.file>
+        <framework.config.file>config-staging</framework.config.file>
+        <include.tags></include.tags>
+        <exclude.tags></exclude.tags>
+        <test.env></test.env>
+        <logFileName>logs/log.log</logFileName>
+        <extended.logging>false</extended.logging>
     </properties>
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <configuration>
-                    <proc>full</proc>
-                </configuration>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <enablePropertiesElement>false</enablePropertiesElement>
-                    <systemPropertyVariables>
-                        <playground.environment>${playground.environment}</playground.environment>
-                    </systemPropertyVariables>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
     <dependencies>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.48</version>
-            <scope>provided</scope>
-        </dependency>
         <dependency>
             <groupId>io.cyborgcode.roa</groupId>
             <artifactId>api-interactor-test-framework-adapter</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.cyborgcode.roa</groupId>
+            <artifactId>db-interactor-test-framework-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+        </dependency>
     </dependencies>
-
-    <repositories>
-        <repository>
-            <id>github-roa-libraries</id>
-            <name>GitHub Packages for ROA Libraries</name>
-            <url>https://maven.pkg.github.com/CyborgCodeSyndicate/roa-libraries</url>
-            <releases>
-                <enabled>true</enabled>
-            </releases>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
 
     <profiles>
         <profile>
-            <id>dev</id>
-            <properties>
-                <playground.environment>dev</playground.environment>
-            </properties>
-        </profile>
-        <profile>
             <id>staging</id>
             <properties>
-                <playground.environment>staging</playground.environment>
+                <ui.config.file>config-staging</ui.config.file>
+                <api.config.file>config-staging</api.config.file>
+                <db.config.file>config-staging</db.config.file>
+                <framework.config.file>config-staging</framework.config.file>
+                <test.data.file>test_data-staging</test.data.file>
             </properties>
         </profile>
     </profiles>

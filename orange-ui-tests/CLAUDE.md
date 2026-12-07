@@ -87,6 +87,12 @@ and interception, and summon `app-explorer` for facts about a screen before
 modelling it. The browser MCP server explores only the application under
 test.
 
+## Database checks
+
+This project checks stored state through the DB ring. Use the `roa-db` skill
+for query enums, database types, DB hooks and cleanup; never run SQL by hand
+against a shared environment.
+
 ## AI tool setup
 
 If `AI-SETUP.md` exists at the repository root, it lists the one-time steps every developer takes for this repository's MCP servers: environment variables, sign-ins, personal files and access requests. When an MCP server fails to start, connect or authenticate, read it and tell the developer exactly which step is missing. Never ask for a secret value.
