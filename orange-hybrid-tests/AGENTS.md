@@ -22,7 +22,7 @@
 
 # ROA Test Automation
 
-ROA automation through ccs-ai/roa v0.0.1.
+ROA automation through ccs-ai/roa v0.0.2.
 
 ## Route by intent
 
@@ -101,6 +101,11 @@ for query enums, database types, DB hooks and cleanup; never run SQL by hand
 against a shared environment.
 
 ## Rules for every change
+
+### AI session trailer
+
+- Every commit you write ends its message with the line `AI-Session: <assistant>/<this session's id>`, beside the co-author line. The session start gives you the exact line; a commit without it is blocked.
+- Never write another session's trailer, and never drop one from a commit you amend or rebase.
 
 ### Engineering principles
 

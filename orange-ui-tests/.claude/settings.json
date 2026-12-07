@@ -12,6 +12,7 @@
     "ccs-ai": {
       "source": {
         "path": "dist/claude/.claude-plugin/marketplace.json",
+        "ref": "v0.0.2",
         "repo": "CyborgCodeSyndicate/ccs-ai-central",
         "source": "github"
       }

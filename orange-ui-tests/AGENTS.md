@@ -22,7 +22,7 @@
 
 # ROA Test Automation
 
-ROA automation through ccs-ai/roa v0.0.1.
+ROA automation through ccs-ai/roa v0.0.2.
 
 ## Route by intent
 

@@ -22,7 +22,7 @@
 
 # ROA Test Automation
 
-ROA automation through ccs-ai/roa v0.0.1.
+ROA automation through ccs-ai/roa v0.0.2.
 
 ## Route by intent
 
@@ -92,6 +92,10 @@ test.
 This project checks stored state through the DB ring. Use the `roa-db` skill
 for query enums, database types, DB hooks and cleanup; never run SQL by hand
 against a shared environment.
+
+## Folder guides
+
+Folders with their own `AGENTS.md` say how the files in them are written; it loads when you work there. Follow it.
 
 ## AI tool setup
 
