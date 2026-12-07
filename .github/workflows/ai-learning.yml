@@ -6,12 +6,18 @@ name: AI learning
 # with what its own AI configuration should say. Nothing is merged or
 # released without review.
 #
-# Copy this file to .github/workflows/ai-learning.yml and list, in MODULES,
+# Copy this file to .github/workflows/ai-learning.yml and list, in `modules`,
 # the module folders that learn, each with its own AI configuration (empty
 # for the whole repository). It calls the workflow at @main on purpose: the
 # learning loop changes with the configuration, and this repository should
 # not have to follow it. Linters that want a pinned reference (zizmor's
 # unpinned-uses, CodeQL's actions/unpinned-tag) need an exception for that line.
+#
+# To test a branch of CyborgCodeSyndicate/ccs-ai-central before it is merged, change both `@main`
+# and `central-ref` to that branch, and run this workflow by hand on a branch
+# of this repository: gh workflow run ai-learning.yml --ref <branch> -f since=<sha>.
+# `since` makes the run read the same sessions again; it still moves the
+# marker tag when it succeeds.
 
 on:
   schedule:
@@ -58,6 +64,8 @@ jobs:
       # The module folders that learn, comma-separated; empty for the whole repository.
       modules: 'orange-ui-tests,orange-hybrid-tests,orange-api-test'
       since: ${{ inputs.since || '' }}
+      # The same ref as in `uses:` above.
+      central-ref: main
     secrets:
       AI_LEARNING_APP_ID: ${{ secrets.AI_LEARNING_APP_ID }}
       AI_LEARNING_APP_PRIVATE_KEY: ${{ secrets.AI_LEARNING_APP_PRIVATE_KEY }}
