@@ -2,10 +2,9 @@ package io.cyborgcode.roa.usage.db;
 
 import io.cyborgcode.roa.db.config.DbType;
 import java.sql.Driver;
-import java.sql.SQLException;
 
 public enum Databases implements DbType<Databases> {
-
+    MARIADB(new org.mariadb.jdbc.Driver(), "jdbc:mariadb")
     ;
 
     private final Driver driver;
