@@ -1,0 +1,106 @@
+# Written by the AI CONFIG setup skill and merged with what the repository had; your own entries are kept.
+# Keep personal settings in ~/.codex/config.toml, which setup never touches.
+
+# Codex settings every repository gets, merged into .codex/config.toml by
+# setup. Codex reads them only once the developer trusts the project.
+#
+# The repository runs without approval prompts: no sandbox, and Codex asks only
+# when a "prompt" rule in .codex/rules/ matches (or for a command Codex itself
+# treats as dangerous, such as a forced delete). "forbidden" rules always block.
+# The app's "Full access" mode (approval "never") would turn every prompt rule
+# into a refusal instead, so the repository sets "on-request".
+# Claude Code equivalent: settings.claude.json.
+approval_policy = "on-request"
+sandbox_mode = "danger-full-access"
+
+# Codex's own memory across sessions, kept in each developer's ~/.codex/memories/.
+# Team rules belong in the rules and AGENTS.md, not in memories.
+[features]
+memories = true
+
+# Enable ROA Test Automation.
+[plugins."roa@ccs-ai"]
+enabled = true
+
+# Google's Chrome DevTools MCP server (chrome-devtools-mcp), started with npx in a headless Chrome with a temporary profile.
+[mcp_servers.chrome-devtools]
+command = "npx"
+args = ["-y", "chrome-devtools-mcp@latest", "--headless=true", "--isolated=true", "--no-usage-statistics", "--no-performance-crux"]
+startup_timeout_sec = 20
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.chrome-devtools.tools.take_snapshot]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.list_pages]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.list_network_requests]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.get_network_request]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.list_console_messages]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.get_console_message]
+approval_mode = "approve"
+
+[mcp_servers.chrome-devtools.tools.get_css_styles]
+approval_mode = "approve"
+
+# GitHub's remote MCP server (github/github-mcp-server) with the repos, issues, pull_requests and actions toolsets.
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+bearer_token_env_var = "GITHUB_PAT"
+http_headers = { X-MCP-Toolsets = "repos,issues,pull_requests,actions" }
+default_tools_approval_mode = "prompt"
+
+[mcp_servers.github.tools.actions_get]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.actions_list]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.get_job_logs]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.get_file_contents]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.get_commit]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.list_commits]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.list_branches]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.search_code]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.issue_read]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.list_issues]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.search_issues]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.pull_request_read]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.list_pull_requests]
+approval_mode = "approve"
+
+[mcp_servers.github.tools.search_pull_requests]
+approval_mode = "approve"
+
+# Marketplace registration for ccs-ai.
+[marketplaces.ccs-ai]
+source_type = "git"
+source = "https://github.com/CyborgCodeSyndicate/ccs-ai-central.git"
+ref = "v0.0.2"

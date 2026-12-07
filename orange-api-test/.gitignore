@@ -1,0 +1,6 @@
+
+# AI workflow run folders: working files of one session
+/.ccs-ai/runs/
+
+# Test run logs (the ROA log file)
+/logs/

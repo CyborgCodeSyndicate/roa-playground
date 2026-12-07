@@ -10,5 +10,8 @@
 
     <modules>
         <module>roa-e2e-check</module>
+        <module>orange-ui-tests</module>
+        <module>orange-hybrid-tests</module>
+        <module>orange-api-test</module>
     </modules>
 </project>

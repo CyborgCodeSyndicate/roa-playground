@@ -1,0 +1,260 @@
+# Managed by the AI CONFIG setup skill. Regenerated in full on every run.
+
+# From shared/settings/permissions.codex.rules
+# Codex command policy every repository gets, written by setup to
+# .codex/rules/<plugin>.rules. The repository config (config.codex.toml) runs
+# commands without asking; these rules are the exceptions. "prompt" asks first,
+# "forbidden" blocks; the most restrictive matching rule wins. A pattern matches
+# the start of a command, word by word, on every operating system. Claude Code
+# equivalent: settings.claude.json.
+#
+# TODO: Review with the developers who work in the configured repositories,
+# then remove this note: which "prompt" commands get in the way and should
+# just run, what is missing, and whether anything "forbidden" is needed in
+# daily work. Keep the lists in step with settings.claude.json.
+
+# Read-only inspection runs without asking, even in a stricter sandbox mode.
+prefix_rule(
+    pattern = ["git", "status"],
+    decision = "allow",
+    justification = "Read-only inspection of the working tree.",
+)
+
+prefix_rule(
+    pattern = ["git", "diff"],
+    decision = "allow",
+    justification = "Read-only inspection of pending changes.",
+)
+
+prefix_rule(
+    pattern = ["git", "log"],
+    decision = "allow",
+    justification = "Read-only inspection of history.",
+)
+
+# Never: these destroy work others depend on, or are human decisions.
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "Force-pushing can destroy work that is not recoverable from the remote.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force-with-lease"],
+    decision = "forbidden",
+    justification = "Force-pushing rewrites the remote branch.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "-f"],
+    decision = "forbidden",
+    justification = "Force-pushing can destroy work that is not recoverable from the remote.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--mirror"],
+    decision = "forbidden",
+    justification = "Mirroring overwrites and deletes remote branches.",
+)
+
+# Ask first: work that cannot be recovered, releases, and shared environments.
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "prompt",
+    justification = "Discards uncommitted work.",
+)
+
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "prompt",
+    justification = "Deletes untracked files.",
+)
+
+prefix_rule(
+    pattern = ["git", "stash", "drop"],
+    decision = "prompt",
+    justification = "Deletes stashed work.",
+)
+
+prefix_rule(
+    pattern = ["git", "stash", "clear"],
+    decision = "prompt",
+    justification = "Deletes all stashed work.",
+)
+
+prefix_rule(
+    pattern = ["git", "rebase"],
+    decision = "prompt",
+    justification = "Rewrites history.",
+)
+
+prefix_rule(
+    pattern = ["git", "commit", "--amend"],
+    decision = "prompt",
+    justification = "Rewrites the last commit.",
+)
+
+prefix_rule(
+    pattern = ["git", "filter-branch"],
+    decision = "prompt",
+    justification = "Rewrites history.",
+)
+
+prefix_rule(
+    pattern = ["git", "filter-repo"],
+    decision = "prompt",
+    justification = "Rewrites history.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--tags"],
+    decision = "prompt",
+    justification = "Publishes release tags.",
+)
+
+prefix_rule(
+    pattern = ["ssh"],
+    decision = "prompt",
+    justification = "Reaches a remote machine.",
+)
+
+prefix_rule(
+    pattern = ["scp"],
+    decision = "prompt",
+    justification = "Copies to or from a remote machine.",
+)
+
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "prompt",
+    justification = "Runs with elevated rights.",
+)
+
+# Code hosts (GitHub gh, Azure DevOps az, GitLab glab): publishing asks first;
+# merging, approving and deleting branches stay with humans.
+prefix_rule(
+    pattern = ["gh", "pr", "create"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "edit"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "comment"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "ready"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "review"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["az", "repos", "pr", "create"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["az", "repos", "pr", "update"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["glab", "mr", "create"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["glab", "mr", "update"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["glab", "mr", "note"],
+    decision = "prompt",
+    justification = "Publishes to the code host.",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", "merge"],
+    decision = "forbidden",
+    justification = "Merging, approving and deleting branches stay with humans.",
+)
+
+prefix_rule(
+    pattern = ["az", "repos", "pr", "set-vote"],
+    decision = "forbidden",
+    justification = "Merging, approving and deleting branches stay with humans.",
+)
+
+prefix_rule(
+    pattern = ["az", "repos", "ref", "delete"],
+    decision = "forbidden",
+    justification = "Merging, approving and deleting branches stay with humans.",
+)
+
+prefix_rule(
+    pattern = ["glab", "mr", "merge"],
+    decision = "forbidden",
+    justification = "Merging, approving and deleting branches stay with humans.",
+)
+
+prefix_rule(
+    pattern = ["glab", "mr", "approve"],
+    decision = "forbidden",
+    justification = "Merging, approving and deleting branches stay with humans.",
+)
+
+# From plugins/roa/setup/permissions.codex.rules
+# The roa plugin's Codex command policy, written by setup to .codex/rules/roa.rules.
+# Tests and builds run without asking; publishing an artifact or cutting a
+# release stays with people. Skipping or ignoring tests is blocked by the
+# roa-test-integrity check, because a flag can sit anywhere in a Maven command
+# and these rules match its start. Claude Code equivalent: settings.claude.json.
+
+prefix_rule(
+    pattern = ["mvn", "deploy"],
+    decision = "forbidden",
+    justification = "Publishing an artifact is a release step for people.",
+)
+
+prefix_rule(
+    pattern = ["./mvnw", "deploy"],
+    decision = "forbidden",
+    justification = "Publishing an artifact is a release step for people.",
+)
+
+prefix_rule(
+    pattern = ["mvnw.cmd", "deploy"],
+    decision = "forbidden",
+    justification = "Publishing an artifact is a release step for people.",
+)
+
+prefix_rule(
+    pattern = ["mvn", "release:prepare"],
+    decision = "forbidden",
+    justification = "Cutting a release is for people.",
+)
+
+prefix_rule(
+    pattern = ["mvn", "release:perform"],
+    decision = "forbidden",
+    justification = "Cutting a release is for people.",
+)
