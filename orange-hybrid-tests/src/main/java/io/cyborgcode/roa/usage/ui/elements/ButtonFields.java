@@ -5,11 +5,16 @@ import io.cyborgcode.roa.ui.selenium.ButtonUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.usage.ui.types.ButtonFieldTypes;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.function.Consumer;
 
 public enum ButtonFields implements ButtonUiElement {
 
-    ;
+    LOGIN(By.cssSelector("button[type=submit]"), ButtonFieldTypes.OXD_BUTTON),
+    ADD_SKILL(By.cssSelector(".orangehrm-header-container button"), ButtonFieldTypes.OXD_BUTTON),
+    SAVE_SKILL(By.cssSelector("button[type=submit]"), ButtonFieldTypes.OXD_BUTTON,
+            driver -> {},
+            driver -> driver.getWait().until(ExpectedConditions.urlContains(Screens.SKILLS.path())));
 
     private final By locator;
     private final ButtonFieldTypes componentType;

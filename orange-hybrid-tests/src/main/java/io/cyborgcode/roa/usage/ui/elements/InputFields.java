@@ -5,11 +5,27 @@ import io.cyborgcode.roa.ui.selenium.InputUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.usage.ui.types.InputFieldTypes;
 import org.openqa.selenium.By;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import java.util.function.Consumer;
 
 public enum InputFields implements InputUiElement {
 
-    ;
+    USERNAME(By.cssSelector("input[name=username]"), InputFieldTypes.OXD_INPUT),
+    PASSWORD(By.cssSelector("input[name=password]"), InputFieldTypes.OXD_INPUT),
+    SKILL_NAME(By.cssSelector(".oxd-form .oxd-input-group input"), InputFieldTypes.OXD_INPUT,
+            driver -> driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(
+                    By.cssSelector(".oxd-form .oxd-input-group input"))),
+            driver -> {}),
+    SKILL_DESCRIPTION(By.cssSelector(".oxd-form textarea"), InputFieldTypes.OXD_INPUT);
+
+    public static final class Data {
+
+        public static final String SKILL_NAME = "SKILL_NAME";
+        public static final String SKILL_DESCRIPTION = "SKILL_DESCRIPTION";
+
+        private Data() {
+        }
+    }
 
     private final By locator;
     private final InputFieldTypes componentType;
