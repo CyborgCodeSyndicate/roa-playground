@@ -22,7 +22,7 @@
 
 # ROA Test Automation
 
-ROA automation through ccs-ai/roa v0.0.2.
+ROA automation through ccs-ai/roa v0.0.3.
 
 ## Route by intent
 
@@ -252,3 +252,13 @@ Before you change a file in one of these folders, read the `AGENTS.md` in that f
 If `AI-SETUP.md` exists at the repository root, it lists the one-time steps every developer takes for this repository's MCP servers: environment variables, sign-ins, personal files and access requests. When an MCP server fails to start, connect or authenticate, read it and tell the developer exactly which step is missing. Never ask for a secret value.
 
 <!-- END AI CONFIG: roa -->
+
+<!-- BEGIN AI CONFIG: repo-memory -->
+
+## Module context
+
+- `orange-ui-tests` tests OrangeHRM through its web UI and database using ROA. Start the assistant in this folder; each sibling module has its own AI configuration.
+- `pom.xml` defines the `staging` profile, selecting `config-staging` and `test_data-staging`. Confirm the authorized environment before running tests.
+- ROA dependencies come from GitHub Packages; Maven authentication belongs in the developer's `settings.xml`, as described in `README.md`.
+
+<!-- END AI CONFIG: repo-memory -->
