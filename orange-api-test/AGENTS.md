@@ -249,3 +249,7 @@ If `AI-SETUP.md` exists at the repository root, it lists the one-time steps ever
 - ROA dependencies come from GitHub Packages; Maven authentication belongs in the developer's `settings.xml`, as described in `README.md`.
 
 <!-- END AI CONFIG: repo-memory -->
+
+## OrangeHRM application reference
+
+For OrangeHRM test design, implementation, review, or failure investigation, open [APP-KNOWLEDGE.md](./APP-KNOWLEDGE.md) before planning. Read Start here and the sections relevant to the requested behavior and test layer. Use the ticket for expected outcomes and the linked OpenAPI, database schema, or rendered UI to verify details. Include the relevant section and exact source paths in specialist handoffs.
