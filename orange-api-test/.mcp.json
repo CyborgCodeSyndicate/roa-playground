@@ -7,6 +7,15 @@
       },
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "orangehrm-db": {
+      "type": "stdio",
+      "command": "toolbox",
+      "args": [
+        "--prebuilt=mysql/data",
+        "--stdio",
+        "--disable-version-check"
+      ]
     }
   }
 }

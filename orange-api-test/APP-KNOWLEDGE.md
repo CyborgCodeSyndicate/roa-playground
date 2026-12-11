@@ -39,7 +39,7 @@ The shared environment has two independent authentication layers: site HTTP Basi
 
 - **API login**: send site Basic Auth on every hosted request, including login. GET `/auth/login` under the UI base to obtain the CSRF token and cookie context. POST form data with `_token`, `username`, and `password` to `/auth/validate` in the same cookie context. Verify a successful dashboard redirect and authenticated access. API calls use the `orangehrm` session cookie, which is scoped under `/web`. Keep one independent cookie context per actor. The OAuth2 flow in Swagger is a browser consent flow for mobile clients. Use the verified session flow for these tests.
 - **Browser login**: establish site authentication using the browser or driver’s credential mechanism, then submit the normal OrangeHRM login form. Verify how the selected driver handles the site challenge before implementing the test. Automated browser authentication was not verified by the SCRUM-1 API run.
-- **Database login**: the SSH account opens the transport. MariaDB separately authenticates `qa_tests` using the password supplied through `OHRM_DB_PASSWORD` or the repository’s approved secret wiring.
+- **Database login**: the SSH account opens the transport. MariaDB authenticates separately using `MYSQL_USER` and `MYSQL_PASSWORD`. The shared test account is `qa_tests`.
 
 ## Business behavior by area
 
@@ -94,7 +94,7 @@ OrangeHRM uses custom Vue dropdowns, autocomplete fields, date pickers, and filt
 
 ## Database and hybrid checks
 
-For IDE browsing with a built-in SSH tunnel, point MariaDB at remote loopback `127.0.0.1:3306` through `tunnel@78.18.4.18:22`. For Maven tests, open the separate local forward `127.0.0.1:3307` to the same destination. Supply the database password through local secret wiring for `db.default.password`. `OHRM_DB_PASSWORD` is the team’s environment-variable convention, so verify the test launcher maps it to the ROA setting. The documented account supports DML and lacks schema-change rights. Prefer read-only checks and create test fixtures through the application. Confirm that the target environment and tunnel are available before running DB-dependent tests.
+For DBeaver with a built-in tunnel, connect to remote loopback `127.0.0.1:3306` via `tunnel@78.18.4.18:22`. For the MCP and Maven tests, use the local SSH forward described below. The shared test account has `SELECT`, `INSERT`, `UPDATE`, and `DELETE` on the application schema. It cannot change the schema.
 
 | Table | Important identity and semantics |
 | --- | --- |
@@ -106,6 +106,30 @@ For IDE browsing with a built-in SSH tunnel, point MariaDB at remote loopback `1
 | `ohrm_work_week` | Calendar day values `0` full working day, `4` half working day, and `8` non-working. |
 
 In hybrid tests, correlate every assertion to the same owned identity. For example, provision the data via API, apply through the UI when the story is about the user journey, confirm the visible result, then query only the corresponding request-day rows if persistence is in scope. Bind parameters in ROA query enums, project only necessary columns, and account for soft deletion or intentional cancellation in the assertion.
+
+### Database access for agents and tests
+
+Use the `orangehrm-db` MCP when a task needs live schema facts, actual rows, or joins. Use `list_tables` or run `SHOW FULL TABLES`, `SHOW COLUMNS`, and targeted `SELECT` statements through `execute_sql`. To verify a foreign key, inspect `information_schema.KEY_COLUMN_USAGE` or the table definition. Give a specialist the exact schema or data question and share only the findings needed for the test. Skip live DB calls when the task can be completed from the API contract or the documented schema.
+
+Use read-only SQL for discovery. Execute `INSERT`, `UPDATE`, or `DELETE` only when the requested testing task calls for it and the affected rows belong to that test. Identify the rows by their owned keys and account for cleanup. Keep repeatable database assertions and fixture operations in ROA via JDBC, using the repository's fixture and cleanup conventions. If MCP access is unavailable, use the relevant documentation or application source and report any essential facts that remain unverified.
+
+Open the SSH forward in a separate terminal and leave it running.
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\orangehrm_db" -o ExitOnForwardFailure=yes -N -L 127.0.0.1:3307:127.0.0.1:3306 tunnel@78.18.4.18
+```
+
+Set the following environment variables for the MCP. The ROA tests use `MYSQL_USER` and `MYSQL_PASSWORD` for authentication.
+
+| Variable | Local value for the shared staging server |
+| --- | --- |
+| `MYSQL_HOST` | `127.0.0.1` |
+| `MYSQL_PORT` | `3307` |
+| `MYSQL_DATABASE` | `orangehrm` |
+| `MYSQL_USER` | `qa_tests` |
+| `MYSQL_PASSWORD` | Supply through your local secret setup. If you already set `OHRM_DB_PASSWORD` in this terminal, use `$env:MYSQL_PASSWORD = $env:OHRM_DB_PASSWORD`. |
+
+For agents, launch Codex or Claude Code from `orange-api-test` with [MCP Toolbox v1.18.0](https://github.com/googleapis/mcp-toolbox/releases/tag/v1.18.0) on your PATH. The native provider configs launch the built-in `mysql/data` toolset. Approve `orangehrm-db` if Claude Code prompts you. For test runs, ROA reads the JDBC URL from `config-staging.properties`. The MariaDB driver reads `MYSQL_USER` and `MYSQL_PASSWORD` directly from the environment. Set those variables on your IntelliJ run configuration or in the shell that launches Maven. To point ROA tests at a different endpoint, override `db.default.host`, `db.default.port`, or `db.default.name` with JVM properties. In GitHub Actions, supply the credentials through secrets and provide a route to the database, such as an SSH forward.
 
 ## Shared data and safe cleanup
 

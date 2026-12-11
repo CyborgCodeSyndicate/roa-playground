@@ -76,3 +76,9 @@ approval_mode = "approve"
 source_type = "git"
 source = "https://github.com/CyborgCodeSyndicate/ccs-ai-central.git"
 ref = "v0.0.3"
+
+[mcp_servers.orangehrm-db]
+command = "toolbox"
+args = ["--prebuilt=mysql/data", "--stdio", "--disable-version-check"]
+env_vars = ["MYSQL_HOST", "MYSQL_PORT", "MYSQL_DATABASE", "MYSQL_USER", "MYSQL_PASSWORD"]
+required = false
