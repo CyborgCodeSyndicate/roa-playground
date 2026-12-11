@@ -71,7 +71,7 @@ mcp:
     # Optional official Atlassian remote MCP access for Main to retrieve Jira requirements and linked specifications with the user's existing permissions.
     # Every plugin brings it.
     atlassian:
-      enabled: false
+      enabled: true
 
     # -- Chrome DevTools MCP --------------------------------------------------
     # Explore the application under test in a headless Chrome: accessibility snapshots, network requests with bodies and console messages, through Google's Chrome DevTools MCP server.

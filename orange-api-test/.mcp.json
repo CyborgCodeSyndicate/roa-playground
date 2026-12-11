@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
     "github": {
       "headers": {
         "Authorization": "Bearer ${GITHUB_PAT}",

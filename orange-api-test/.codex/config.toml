@@ -82,3 +82,7 @@ command = "toolbox"
 args = ["--prebuilt=mysql/data", "--stdio", "--disable-version-check"]
 env_vars = ["MYSQL_HOST", "MYSQL_PORT", "MYSQL_DATABASE", "MYSQL_USER", "MYSQL_PASSWORD"]
 required = false
+
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v2/mcp"
+default_tools_approval_mode = "prompt"
