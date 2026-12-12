@@ -1,34 +1,80 @@
 package io.cyborgcode.playground.db.hooks;
 
-import io.cyborgcode.playground.data.creator.DataCreatorFunctions;
-import io.cyborgcode.playground.db.queries.SkillQueries;
+import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.db.service.DatabaseService;
+import io.cyborgcode.roa.validator.core.Assertion;
+import io.cyborgcode.roa.validator.core.AssertionResult;
+import io.cyborgcode.playground.data.test_data.Data;
+
+import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-/** Fixture ownership shared by the before and after database hooks. */
+import static io.cyborgcode.playground.data.constants.AssertionMessages.seedUserNotActive;
+import static io.cyborgcode.playground.data.constants.TestConstants.Db.ID_COLUMN;
+import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER_OF_ROWS;
+import static io.cyborgcode.playground.db.queries.AppQueries.Params.USERNAME;
+import static io.cyborgcode.playground.db.queries.AppQueries.Params.TABLE;
+import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_ACTIVE_USER_WITH_EMPLOYEE;
+import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_LATEST_ID;
+import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
+
+/**
+ * Implementation functions for the database hooks in {@link DbHookFlows}.
+ *
+ * <p>Hooks run once per test class, outside any test, so they work with the plain
+ * {@link DatabaseService} and hand their results to the tests through the hook storage.
+ *
+ * @author Cyborg Code Syndicate 💍👨💻
+ */
 public final class DbHookFunctions {
-   private DbHookFunctions() {}
 
-   private static final Map<DatabaseService, String> OWNED = new ConcurrentHashMap<>();
-
-   public static void create(DatabaseService db, Map<Object, Object> hookData, String[] args) {
-      String name = DataCreatorFunctions.newSkill().getName();
-      OWNED.put(db, name);
-      db.query(SkillQueries.ADD.namedWithDescription(name, SkillDbHooks.FIXTURE_DESCRIPTION));
-      if (db.query(SkillQueries.FIND.named(name)).getRows().size() != 1) {
-         throw new IllegalStateException("The DB hook could not create its fixture.");
-      }
-      hookData.put(args[0], name);
+   private DbHookFunctions() {
    }
 
-   public static void remove(DatabaseService db, Map<Object, Object> hookData, String[] args) {
-      String name = OWNED.remove(db);
-      if (name != null) {
-         db.query(SkillQueries.REMOVE.named(name));
-         if (!db.query(SkillQueries.FIND.named(name)).getRows().isEmpty()) {
-            throw new IllegalStateException("The DB hook fixture survived cleanup.");
-         }
-      }
+   /**
+    * Loads the seeded ESS user ({@code seed.user.username}) together with its employee's names and
+    * stores the {@link QueryResponse} under {@link DbHookFlows.Data#SEED_USER_KEY}.
+    *
+    * @param service the database service of the hook
+    * @param storage the hook storage shared with the test class
+    */
+   public static void loadSeedUser(DatabaseService service, Map<Object, Object> storage) {
+      QueryResponse seedUser = service.query(
+            QUERY_ACTIVE_USER_WITH_EMPLOYEE.withParam(USERNAME, Data.testData().seedUserUsername()));
+      storage.put(DbHookFlows.Data.SEED_USER_KEY, seedUser);
    }
+
+   /**
+    * Checks, after all tests of a class, that the seeded user is still active and linked to an employee.
+    *
+    * @param service the database service of the hook
+    * @throws IllegalStateException if the seeded user is not found exactly once
+    */
+   public static void verifySeedUserActive(DatabaseService service) {
+      QueryResponse seedUser = service.query(
+            QUERY_ACTIVE_USER_WITH_EMPLOYEE.withParam(USERNAME, Data.testData().seedUserUsername()));
+      List<AssertionResult<Object>> results = service.validate(seedUser,
+            Assertion.builder().target(NUMBER_ROWS).key(NUMBER_OF_ROWS.getJsonPath()).type(IS).expected(1).build());
+      results.stream()
+            .filter(result -> !result.isPassed())
+            .findFirst()
+            .ifPresent(result -> {
+               throw new IllegalStateException(seedUserNotActive(result.toString()));
+            });
+   }
+
+   /**
+    * Stores the highest {@code id} of a table under the table's name, or 0 when the table is empty.
+    * A row inserted later in the test class gets a higher {@code id}.
+    *
+    * @param service the database service of the hook
+    * @param storage the hook storage shared with the test class
+    * @param table   the table name, given as the hook's argument
+    */
+   public static void loadLatestId(DatabaseService service, Map<Object, Object> storage, String table) {
+      List<Map<String, Object>> rows = service.query(QUERY_LATEST_ID.withParam(TABLE, table)).getRows();
+      storage.put(table, rows.isEmpty() ? 0 : rows.get(0).get(ID_COLUMN));
+   }
+
 }

@@ -1,6 +1,7 @@
 /target/
 /roa-e2e-check/target/
 /roa-e2e-check/*.log
+/roa-e2e-check/logs/
 /logs/
 /*.log
 /grouped-tests*.json

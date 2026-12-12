@@ -1,7 +1,5 @@
 package io.cyborgcode.playground.ui;
 
-import io.cyborgcode.playground.ui.elements.Screens;
-import io.cyborgcode.playground.ui.functions.SharedUiFunctions;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.service.fluent.AccordionServiceFluent;
@@ -23,45 +21,43 @@ import io.cyborgcode.roa.ui.service.fluent.ToggleServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.ValidationServiceFluent;
 import io.cyborgcode.roa.ui.service.tables.TableServiceFluent;
-import java.util.List;
-import org.openqa.selenium.Dimension;
 
-/** Application UI facade exposing the ROA component services. */
+/**
+ * Application-specific UI service facade for OrangeHRM.
+ *
+ * <p>This class extends {@link UiServiceFluent} to provide a type-safe, fluent API for interacting
+ * with UI elements via Selenium. It acts as the "UI ring" in the ROA framework and is accessed via
+ * {@code quest.use(Rings.RING_OF_UI)}.
+ *
+ * <ul>
+ *   <li>{@link #input()} — text input operations
+ *   <li>{@link #button()} — button operations
+ *   <li>{@link #link()} — link operations
+ *   <li>{@link #alert()} — inline alerts and toasts
+ *   <li>{@link #select()} — oxd dropdowns
+ *   <li>{@link #toggle()} — oxd switches
+ *   <li>{@link #radio()} — oxd radio buttons
+ *   <li>{@link #checkbox()} — oxd checkboxes
+ *   <li>{@link #tab()} — tabs of an employee's details
+ *   <li>{@link #list()} — the side menu
+ *   <li>{@link #loader()} — table and form loaders
+ *   <li>{@link #accordion()} — collapsible filter panels
+ *   <li>{@link #modal()} — confirmation dialogs
+ *   <li>{@link #table()} — div-based OrangeHRM tables
+ *   <li>{@link #interceptor()} — browser REST calls captured with {@code @InterceptRequests}
+ *   <li>{@link #browser()} — navigation and page-level operations
+ *   <li>{@link #insertion()} — automatic form filling from domain objects
+ *   <li>{@link #validate()} — text-in-page validation
+ * </ul>
+ *
+ * @author Cyborg Code Syndicate 💍👨💻
+ */
 public class AppUiService extends UiServiceFluent<AppUiService> {
-   public static final Dimension DESKTOP_SIZE = new Dimension(1600, 1100);
 
    public AppUiService(SmartWebDriver driver, SuperQuest quest) {
       super(driver);
       this.quest = quest;
       postQuestSetupInitialization();
-   }
-
-   public AppUiService open(Screens screen) {
-      return SharedUiFunctions.open(this, getDriver(), screen);
-   }
-
-   public AppUiService openMobile(Screens screen) {
-      return SharedUiFunctions.openMobile(this, getDriver(), screen);
-   }
-
-   public AppUiService awaitScreen(Screens screen) {
-      return SharedUiFunctions.awaitScreen(this, getDriver(), screen);
-   }
-
-   public AppUiService awaitSkillList() {
-      return SharedUiFunctions.awaitSkillList(this, getDriver());
-   }
-
-   public AppUiService awaitSkillName(String name) {
-      return SharedUiFunctions.awaitSkillName(this, getDriver(), name);
-   }
-
-   public AppUiService awaitEmployeeIds(List<String> expected, boolean exactResults) {
-      return SharedUiFunctions.awaitEmployeeIds(this, getDriver(), expected, exactResults);
-   }
-
-   public AppUiService cancelSkillDeletion() {
-      return SharedUiFunctions.cancelSkillDeletion(this, getDriver());
    }
 
    public InputServiceFluent<AppUiService> input() {
@@ -72,40 +68,36 @@ public class AppUiService extends UiServiceFluent<AppUiService> {
       return getButtonField();
    }
 
-   public SelectServiceFluent<AppUiService> select() {
-      return getSelectField();
-   }
-
-   public CheckboxServiceFluent<AppUiService> checkbox() {
-      return getCheckboxField();
-   }
-
-   public RadioServiceFluent<AppUiService> radio() {
-      return getRadioField();
-   }
-
    public LinkServiceFluent<AppUiService> link() {
       return getLinkField();
-   }
-
-   public ListServiceFluent<AppUiService> list() {
-      return getListField();
    }
 
    public AlertServiceFluent<AppUiService> alert() {
       return getAlertField();
    }
 
-   public TabServiceFluent<AppUiService> tab() {
-      return getTabField();
+   public SelectServiceFluent<AppUiService> select() {
+      return getSelectField();
    }
 
    public ToggleServiceFluent<AppUiService> toggle() {
       return getToggleField();
    }
 
-   public ModalServiceFluent<AppUiService> modal() {
-      return getModalField();
+   public RadioServiceFluent<AppUiService> radio() {
+      return getRadioField();
+   }
+
+   public CheckboxServiceFluent<AppUiService> checkbox() {
+      return getCheckboxField();
+   }
+
+   public TabServiceFluent<AppUiService> tab() {
+      return getTabField();
+   }
+
+   public ListServiceFluent<AppUiService> list() {
+      return getListField();
    }
 
    public LoaderServiceFluent<AppUiService> loader() {
@@ -116,23 +108,28 @@ public class AppUiService extends UiServiceFluent<AppUiService> {
       return getAccordionField();
    }
 
-   public NavigationServiceFluent<AppUiService> browser() {
-      return getNavigation();
+   public ModalServiceFluent<AppUiService> modal() {
+      return getModalField();
    }
 
-   public InsertionServiceFluent<AppUiService> insertion() {
-      return getInsertionService();
+   public TableServiceFluent<AppUiService> table() {
+      return getTable();
    }
 
    public InterceptorServiceFluent<AppUiService> interceptor() {
       return getInterceptor();
    }
 
+   public InsertionServiceFluent<AppUiService> insertion() {
+      return getInsertionService();
+   }
+
+   public NavigationServiceFluent<AppUiService> browser() {
+      return getNavigation();
+   }
+
    public ValidationServiceFluent<AppUiService> validate() {
       return getValidation();
    }
 
-   public TableServiceFluent<AppUiService> table() {
-      return getTable();
-   }
 }

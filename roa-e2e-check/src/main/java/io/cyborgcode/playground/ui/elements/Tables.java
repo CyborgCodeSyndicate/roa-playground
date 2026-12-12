@@ -1,59 +1,91 @@
 package io.cyborgcode.playground.ui.elements;
 
-import io.cyborgcode.playground.ui.model.tables.EmployeeRow;
-import io.cyborgcode.playground.ui.model.tables.SkillRow;
-import io.cyborgcode.playground.ui.types.TableType;
 import io.cyborgcode.roa.ui.components.table.base.TableComponentType;
-import io.cyborgcode.roa.ui.components.table.base.TableField;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
+import io.cyborgcode.roa.ui.service.tables.DefaultTableTypes;
 import io.cyborgcode.roa.ui.service.tables.TableElement;
+import io.cyborgcode.playground.ui.functions.SharedUi;
+import io.cyborgcode.playground.ui.model.tables.EmployeeEntry;
+import io.cyborgcode.playground.ui.model.tables.JobTitleEntry;
+import io.cyborgcode.playground.ui.model.tables.SystemUserEntry;
+import io.cyborgcode.playground.ui.types.TableTypes;
+
 import java.util.function.Consumer;
-import org.openqa.selenium.By;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 
+/**
+ * Registry of table UI elements for the OrangeHRM application.
+ *
+ * <p>Each enum constant defines a specific table by its row projection class (see
+ * {@link #rowsRepresentationClass()}), a {@link TableComponentType} and before/after
+ * synchronization hooks. Tables use {@link TableTypes#OXD_TABLE_TYPE}, which adds OrangeHRM column
+ * sorting to ROA's table support; without a type ROA falls back to {@link DefaultTableTypes#DEFAULT}.
+ *
+ * <p>Every table waits for OrangeHRM's table loader to disappear before it is read, so the rows of
+ * the last completed load are returned.
+ *
+ * @author Cyborg Code Syndicate 💍👨💻
+ */
 public enum Tables implements TableElement<Tables> {
-   SKILLS(SkillRow.class),
-   EMPLOYEES(EmployeeRow.class);
 
-   public static final String CARD_ROWS =
-         ".oxd-table-body .oxd-table-card > .oxd-table-row--with-border";
-   public static final String ID_CELL = "[role=cell]:nth-child(2)";
-   public static final TableField<SkillRow> SKILL_NAME = TableField.of(SkillRow::setName);
-   public static final TableField<SkillRow> SKILL_DESCRIPTION =
-         TableField.of(SkillRow::setDescription);
-   public static final TableField<SkillRow> SKILL_EDIT = TableField.of(SkillRow::setEdit);
-   public static final TableField<SkillRow> SKILL_DELETE = TableField.of(SkillRow::setDelete);
-   public static final TableField<EmployeeRow> EMPLOYEE_ID =
-         TableField.of(EmployeeRow::setEmployeeId);
+   EMPLOYEES(EmployeeEntry.class),
+   SYSTEM_USERS(SystemUserEntry.class),
+   JOB_TITLES(JobTitleEntry.class);
 
-   private final Class<?> rowType;
+   public static final class Data {
 
-   Tables(Class<?> rowType) {
-      this.rowType = rowType;
+      public static final String EMPLOYEES = "EMPLOYEES";
+      public static final String SYSTEM_USERS = "SYSTEM_USERS";
+      public static final String JOB_TITLES = "JOB_TITLES";
+
+      private Data() {
+      }
+
+   }
+
+   private final Class<?> rowRepresentationClass;
+   private final TableComponentType tableType;
+   private final Consumer<SmartWebDriver> before;
+   private final Consumer<SmartWebDriver> after;
+
+   <T> Tables(final Class<T> rowRepresentationClass) {
+      this(rowRepresentationClass, TableTypes.OXD_TABLE_TYPE, SharedUi.WAIT_FOR_TABLE_LOADED, smartWebDriver -> {
+      });
+   }
+
+   <T> Tables(final Class<T> rowRepresentationClass, TableComponentType tableType,
+              Consumer<SmartWebDriver> before, Consumer<SmartWebDriver> after) {
+      this.rowRepresentationClass = rowRepresentationClass;
+      this.tableType = tableType;
+      this.before = before;
+      this.after = after;
    }
 
    @Override
-   public Consumer<SmartWebDriver> before() {
-      return driver ->
-            driver
-                  .getWait()
-                  .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(CARD_ROWS)));
-   }
-
-   @Override
-   @SuppressWarnings("unchecked")
-   public <T> Class<T> rowsRepresentationClass() {
-      return (Class<T>) rowType;
-   }
-
-   @Override
-   @SuppressWarnings("unchecked")
    public <T extends TableComponentType> T tableType() {
-      return this == EMPLOYEES ? (T) TableType.OXD_TABLE : TableElement.super.tableType();
+      if (tableType != null) {
+         return (T) tableType;
+      }
+      return TableElement.super.tableType();
+   }
+
+   @Override
+   public <T> Class<T> rowsRepresentationClass() {
+      return (Class<T>) rowRepresentationClass;
    }
 
    @Override
    public Tables enumImpl() {
       return this;
    }
+
+   @Override
+   public Consumer<SmartWebDriver> before() {
+      return before;
+   }
+
+   @Override
+   public Consumer<SmartWebDriver> after() {
+      return after;
+   }
+
 }
