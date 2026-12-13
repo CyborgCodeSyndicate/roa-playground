@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
     "chrome-devtools": {
       "args": [
         "-y",
@@ -19,6 +23,21 @@
       },
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "orangehrm-db": {
+      "args": [
+        "-NoLogo",
+        "-NoProfile",
+        "-File",
+        "mcp/start-toolbox.ps1"
+      ],
+      "command": "powershell.exe",
+      "env": {
+        "LOCALAPPDATA": "${LOCALAPPDATA}",
+        "ORANGEHRM_DB_PASSWORD": "${ORANGEHRM_DB_PASSWORD}",
+        "ORANGEHRM_DB_USER": "${ORANGEHRM_DB_USER}"
+      },
+      "type": "stdio"
     }
   }
 }

@@ -1,0 +1,55 @@
+# Custom tools only: no prebuilt toolsets, SQL input, templates or business rows.
+kind: source
+name: orangehrm
+type: mysql
+host: 127.0.0.1
+port: 3307
+database: orangehrm
+user: ${ORANGEHRM_DB_USER}
+password: ${ORANGEHRM_DB_PASSWORD}
+queryTimeout: 5s
+---
+kind: tool
+name: orangehrm_connection_check
+type: mysql-sql
+source: orangehrm
+description: Check connectivity and the selected OrangeHRM database without reading application rows.
+statement: SELECT 1 AS connected, DATABASE() AS database_name
+---
+kind: tool
+name: orangehrm_schema
+type: mysql-sql
+source: orangehrm
+description: Read the character set and collation of the connected OrangeHRM schema only.
+statement: >-
+  SELECT SCHEMA_NAME, DEFAULT_CHARACTER_SET_NAME, DEFAULT_COLLATION_NAME
+  FROM information_schema.SCHEMATA
+  WHERE SCHEMA_NAME = DATABASE()
+---
+kind: tool
+name: orangehrm_list_tables
+type: mysql-sql
+source: orangehrm
+description: List at most 500 table/view names and types in OrangeHRM, without row counts or application data.
+statement: >-
+  SELECT TABLE_NAME, TABLE_TYPE, ENGINE
+  FROM information_schema.TABLES
+  WHERE TABLE_SCHEMA = DATABASE()
+  ORDER BY TABLE_NAME
+  LIMIT 500
+---
+kind: tool
+name: orangehrm_table_columns
+type: mysql-sql
+source: orangehrm
+description: Read at most 500 column definitions for one named OrangeHRM table, without defaults or application data.
+parameters:
+  - name: table_name
+    type: string
+    description: Exact table name obtained from orangehrm_list_tables.
+statement: >-
+  SELECT COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, COLUMN_KEY, ORDINAL_POSITION
+  FROM information_schema.COLUMNS
+  WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?
+  ORDER BY ORDINAL_POSITION
+  LIMIT 500

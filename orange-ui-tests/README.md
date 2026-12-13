@@ -13,13 +13,53 @@ as pull requests.
 
 ## Build and test
 
+From this module:
+
 ```bash
-mvn -q -B -f orange-ui-tests/pom.xml test-compile
-mvn -B -f orange-ui-tests/pom.xml test -Pstaging
+mvn -q -B test-compile
+mvn -B test -Pe2e,staging
 ```
 
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.
+
+## OrangeHRM credentials and local runners
+
+Read [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md) before OrangeHRM work. Its credential table
+defines the twelve canonical `ORANGEHRM_*` environment inputs. Set them through
+your private local environment or CI secret store; never paste their values into
+tracked files, command arguments, logs or reports.
+
+`Data.testData()` exposes typed site, Admin, supervisor and employee credentials.
+OWNER merges JVM properties, environment and the selected test-data resource.
+The test-classpath `DatabaseCredentialsListener` runs automatically before JUnit
+discovery in Maven and IntelliJ. It supplies absent `system.properties` defaults
+and bridges the selected DB resource's canonical environment placeholders into
+JVM properties for ROA. Explicit JVM properties win; direct DB property/resource
+overrides do not require unused canonical inputs. Missing or blank required DB
+inputs fail with names only. This runs for all JUnit selections in this module;
+it does not create a database connection.
+
+In IntelliJ, reload the Maven project and run with the module's test classpath and
+JUnit launcher auto-registration enabled. Fully exit and restart IntelliJ after
+changing Windows user environment variables; existing IDE processes do not inherit
+them. The same applies to terminals and assistant processes. Non-JUnit Java entry
+points need their own early binding.
+
+Surefire's XML JVM-property dump is disabled because runtime properties contain
+credentials. Keep it disabled. Do not log configuration objects, environment
+contents, credentials, authentication headers or cookies. Direct IntelliJ runners
+do not use Surefire's reporting settings; review any added reporter separately.
+
+`CredentialConfigurationTest` uses isolated child JVMs with dummy credentials and
+does not contact the UI or DB. Live staging execution additionally requires site
+HTTP Basic login support and the authorized SSH tunnel described in application
+knowledge. OXD input/button/select types and UI login still need implementation.
+
+For CI, expose the canonical environment names in the step that actually starts
+Maven, forwarding secrets through reusable workflows. Laptop variables are not
+available on runners. DB tests require an authorized tunnel on each test worker.
+Existing CI targets the sibling module and is unchanged by this module setup.
 
 ## AI configuration
 
