@@ -103,4 +103,4 @@ approval_mode = "approve"
 [marketplaces.ccs-ai]
 source_type = "git"
 source = "https://github.com/CyborgCodeSyndicate/ccs-ai-central.git"
-ref = "v0.0.2"
+ref = "v0.0.3"
