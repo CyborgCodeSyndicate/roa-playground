@@ -34,10 +34,11 @@ jobs:
       tags_include: ${{ inputs.tagsInclude }}
       tags_exclude: ${{ inputs.tagsExclude }}
       max_methods_per_job: 4
+      junit_threads_per_job: 2
       github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
       test_properties_secret: ROA_TEST_PROPERTIES
       grid_hub_image: selenium/hub:4.44.0
       grid_node_image: selenium/node-chrome:4.44.0
       grid_node_max_sessions: 3
-      pages_publish: true
+      pages_publish: false
     secrets: inherit
