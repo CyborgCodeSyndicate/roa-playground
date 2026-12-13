@@ -21,7 +21,7 @@ import lombok.experimental.UtilityClass;
  *
  * <ul>
  *   <li>{@link #RING_OF_API} — REST API operations via RestAssured (cleanup and API-side checks)
- *   <li>{@link #RING_OF_DB} — SQL queries against the OrangeHRM MySQL database
+ *   <li>{@link #RING_OF_DB} — SQL queries against the OrangeHRM MariaDB database
  *   <li>{@link #RING_OF_UI} — Selenium-based UI interactions (inputs, buttons, links, alerts, tables,
  *       radios, checkboxes, tabs, the side menu, loaders, filter panels and dialogs)
  *   <li>{@link #RING_OF_LOGIN} — Signing in to and out of OrangeHRM

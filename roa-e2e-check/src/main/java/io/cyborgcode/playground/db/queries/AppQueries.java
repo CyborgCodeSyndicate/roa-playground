@@ -3,7 +3,7 @@ package io.cyborgcode.playground.db.queries;
 import io.cyborgcode.roa.db.query.DbQuery;
 
 /**
- * Registry of SQL queries against the OrangeHRM OS 5 schema (MySQL).
+ * Registry of SQL queries against the OrangeHRM OS 5 schema (MariaDB).
  *
  * <p>Each enum constant represents a parameterized SQL query that can be executed via ROA
  * database ring ({@code RING_OF_DB}). Placeholders use the {@code {paramName}} syntax and are
