@@ -24,6 +24,7 @@ import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -53,6 +54,7 @@ import static io.cyborgcode.playground.data.constants.TestConstants.Api.FIRST_NA
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.INVALID_PARAMETER;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_API_PRECONDITION;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.HEADER;
@@ -98,6 +100,7 @@ class EmployeeApiTests extends BaseQuest {
    private static final int FIRST = 0;
 
    @Test
+   @Tag(SHARED)
    @Smoke
    @Regression
    @Description("POST /pim/employees adds the employee and returns it with its new empNumber")
@@ -171,7 +174,6 @@ class EmployeeApiTests extends BaseQuest {
    }
 
    @Test
-   @Smoke
    @Regression
    @Description("Searching by the seeded employee's Employee Id returns exactly that employee")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

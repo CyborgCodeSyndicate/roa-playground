@@ -15,11 +15,13 @@ import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_DB;
 import static io.cyborgcode.playground.data.constants.TestConstants.Db.EMPLOYEE_NAME_COLUMNS;
 import static io.cyborgcode.playground.data.constants.TestConstants.Roles.ADMIN;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.COLUMN_NAMES;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_FIRST_NAME;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_LAST_NAME;
@@ -64,7 +66,6 @@ class SeedDataDbTests extends BaseQuest {
    private static final int FIRST_ROW = 0;
 
    @Test
-   @Smoke
    @Regression
    @Description("The seeded employee is stored once in hs_hr_employee with its names")
    void seedEmployee_storedOnceWithNames(Quest quest) {
@@ -91,7 +92,6 @@ class SeedDataDbTests extends BaseQuest {
    }
 
    @Test
-   @Smoke
    @Regression
    @Description("The admin user is enabled, not deleted and has the Admin role")
    void adminUser_enabledWithAdminRole(Quest quest) {
@@ -119,6 +119,8 @@ class SeedDataDbTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
+   @Smoke
    @Regression
    @Description("The seeded user loaded once by the class's database hook is active and linked to an employee")
    void seedUser_loadedByHook_linkedToEmployee(Quest quest) {

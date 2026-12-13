@@ -31,6 +31,7 @@ import io.cyborgcode.roa.ui.annotations.UI;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -47,6 +48,7 @@ import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.Headers.COOKIE;
 import static io.cyborgcode.playground.data.constants.QueryParams.NAME_OR_ID;
 import static io.cyborgcode.playground.data.constants.TestConstants.Roles.ESS;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_FIRST_NAME;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_LAST_NAME;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.JOB_TITLE_NAME;
@@ -93,6 +95,7 @@ class HrWorkflowE2ETests extends BaseQuest {
    private static final int FIRST = 0;
 
    @Test
+   @Tag(SHARED)
    @Smoke
    @Regression
    @Description("An employee added in the UI is returned by the API and stored in hs_hr_employee")
@@ -169,7 +172,6 @@ class HrWorkflowE2ETests extends BaseQuest {
    }
 
    @Test
-   @Smoke
    @Regression
    @Description("A user created through the API signs in through the browser and is stored with the ESS role")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

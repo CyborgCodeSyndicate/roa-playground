@@ -23,6 +23,7 @@ import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.api.AppEndpoints.GET_SKILLS;
@@ -36,6 +37,7 @@ import static io.cyborgcode.playground.data.constants.TestConstants.Db.SKILL_COL
 import static io.cyborgcode.playground.data.constants.TestConstants.Db.SKILL_TABLE;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.COLUMN_NAMES;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER_OF_ROWS;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.ROW_ID;
@@ -88,6 +90,7 @@ class SkillDbTests extends BaseQuest {
    private static final int FIRST_ROW = 0;
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("A skill inserted with SQL gets a new id, and its description updated with SQL is read back")
    @Ripper(targets = {DataCleaner.Data.DELETE_CREATED_SKILLS_FROM_DB})

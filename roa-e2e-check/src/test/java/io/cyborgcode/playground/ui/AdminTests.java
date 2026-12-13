@@ -6,7 +6,6 @@ import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
-import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.annotation.StaticTestData;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -27,6 +26,7 @@ import io.cyborgcode.playground.ui.model.JobTitle;
 import io.qameta.allure.Description;
 import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -40,6 +40,7 @@ import static io.cyborgcode.playground.base.Rings.RING_OF_API;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.QueryParams.ALL_RECORDS;
 import static io.cyborgcode.playground.data.constants.QueryParams.LIMIT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_PRECONDITION;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
@@ -110,6 +111,7 @@ class AdminTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Resetting a username search lists every system user again, the admin and the seeded user included")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -144,7 +146,6 @@ class AdminTests extends BaseQuest {
    }
 
    @Test
-   @Smoke
    @Regression
    @Description("A job title saved in the UI is returned by the job titles API, called with the cached UI session")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class, cacheCredentials = true)
@@ -187,6 +188,7 @@ class AdminTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Two employees chosen one after the other in a new work shift's Assigned Employees are both kept")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)

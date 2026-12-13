@@ -1,6 +1,6 @@
 # ROA Playground
 
-`roa-e2e-check` is the Maven module for validating ROA against OrangeHRM 5.9.1. It uses Java 27 and contains UI, API, database, and combined scenarios. Add future modules to the root POM.
+`roa-e2e-check` is the Maven module for validating ROA against OrangeHRM 5.9.1. It compiles for Java 17 and contains UI, API, database, and combined scenarios. The GitHub workflow runs it on Java 27. Add future modules to the root POM.
 
 - [ROA feature coverage](docs/coverage.md)
 - [Implementation and verification plan](docs/implementation-plan.md)
@@ -8,7 +8,7 @@
 
 ## Run locally
 
-Use JDK 27, Maven, Chrome, and an existing OrangeHRM instance. ROA creates the browser session and loads configuration. Test data uses the examples' `Data.testData()` / `DataProperties` pattern. Select the environment with a Maven profile and override individual properties with `-Dproperty=value`.
+Use JDK 17 (17.0.11 or later) up to 27, Maven, Chrome, and an existing OrangeHRM instance. ROA creates the browser session and loads configuration. Test data uses the examples' `Data.testData()` / `DataProperties` pattern. Select the environment with a Maven profile and override individual properties with `-Dproperty=value`.
 
 | Setting | Purpose |
 | --- | --- |
@@ -18,11 +18,22 @@ Use JDK 27, Maven, Chrome, and an existing OrangeHRM instance. ROA creates the b
 | `db.default.username`, `db.default.password` | Standard ROA database credentials for an authorized test database. |
 | `db.default.host`, `db.default.port`, `db.default.name` | Standard ROA connection properties. Dev defaults to `127.0.0.1`, `3307`, and `orangehrm`. |
 
-Run the deployed UI and API subset using the staging profile:
+Select the tests by tag with `-Dinclude.tags` and `-Dexclude.tags`. Tag names are case-sensitive.
+
+| Tag | Tests | Purpose |
+| --- | --- | --- |
+| `Regression` | 73 | The whole suite |
+| `shared` | 24 | A smaller set that covers most ROA features; the workflow's default |
+| `Smoke` | 10 | The quickest check of the main features, part of `shared` |
+| `interception` | 2 | Tests that record browser requests; they need a local Chrome |
+
+For example, run the `shared` tests against the team deployment without opening browser windows:
 
 ```text
-mvn -pl roa-e2e-check -Pe2e,staging -Dinclude.tags=shared test
+mvn -pl roa-e2e-check -Pe2e,staging -Dheadless=true -Dinclude.tags=shared test
 ```
+
+Database tests are skipped when the database password is missing or the database is unreachable.
 
 For a separate OrangeHRM 5.9.1 test instance, use the dev profile with an authorized test database account. Override the standard URL and database properties when its addresses differ from `config-dev.properties`:
 
@@ -30,13 +41,13 @@ For a separate OrangeHRM 5.9.1 test instance, use the dev profile with an author
 mvn -pl roa-e2e-check -Pe2e,dev -Dexclude.tags=interception test
 ```
 
-The `interception` scenario uses the same ROA annotation and fluent service as the examples. ROA rc-3 requires local Chrome compatible with its CDP 148 binding for this scenario. It can be selected with `-Dinclude.tags=interception`. See the [coverage matrix](docs/coverage.md) for the verification status and limitations.
+The `interception` tests need a local Chrome, because ROA records requests only with a local `ChromeDriver`, not through Selenium Grid. See the [coverage matrix](docs/coverage.md) for the verification status and limitations.
 
 The team deployment's database is private. The team guide describes its authorized SSH access. Test changes are limited to each scenario's own fixtures.
 
 ## GitHub Actions
 
-Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. Dev requires a runner-reachable deployment and a `ROA_TEST_PROPERTIES` secret in `orangehrm-dev` with its standard ROA URL and credential properties. The workflow defaults to the `shared` tag.
+Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. Dev requires a runner-reachable deployment and a `ROA_TEST_PROPERTIES` secret in `orangehrm-dev` with its standard ROA URL and credential properties. The workflow runs the `shared` tag and excludes `interception` by default. It has no database access, so database tests are skipped.
 
 The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets) owns test discovery, fan-out, Grid, and Allure reporting. It reads the selected GitHub Secret as a JSON object and passes each entry as a separate Maven property. Maven package credentials use their existing inputs.
 

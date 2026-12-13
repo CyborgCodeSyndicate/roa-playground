@@ -18,6 +18,14 @@ import java.util.List;
 @UtilityClass
 public class TestConstants {
 
+   public static class Tags {
+      private Tags() {
+      }
+
+      public static final String SHARED = "shared";
+      public static final String INTERCEPTION = "interception";
+   }
+
    public static class Api {
       private Api() {
       }

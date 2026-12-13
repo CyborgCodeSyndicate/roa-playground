@@ -19,7 +19,6 @@ import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
-import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.parameters.Late;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -69,7 +68,6 @@ class EmployeeApiDbTests extends BaseQuest {
    private static final int FIRST_ROW = 0;
 
    @Test
-   @Smoke
    @Regression
    @Description("An employee added through the API is stored in hs_hr_employee under the returned empNumber")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

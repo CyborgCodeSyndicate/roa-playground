@@ -26,6 +26,7 @@ import io.cyborgcode.playground.ui.model.EmployeeLogin;
 import io.cyborgcode.playground.ui.model.PersonalDetails;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -35,13 +36,17 @@ import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.EMPL
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.EMPLOYEE_ID;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.EMPLOYEE_LAST_NAME;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.EMPLOYEE_NUMBER;
+import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.TOTAL;
 import static io.cyborgcode.playground.base.Rings.RING_OF_ADMIN;
 import static io.cyborgcode.playground.base.Rings.RING_OF_API;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
 import static io.cyborgcode.playground.base.Rings.RING_OF_PERSONAL_DETAILS;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
+import static io.cyborgcode.playground.data.constants.AssertionMessages.SEARCH_RESPONSE_LISTS_ONE;
 import static io.cyborgcode.playground.data.constants.Headers.COOKIE;
 import static io.cyborgcode.playground.data.constants.PathVariables.EMP_NUMBER;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.INTERCEPTION;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.data.extractor.DataExtractorFunctions.createdRecordField;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.ui.authentication.SessionCookie.getSessionCookie;
@@ -51,11 +56,13 @@ import static io.cyborgcode.playground.ui.interceptor.RequestsInterceptor.INTERC
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.framework.storage.StorageKeysTest.PRE_ARGUMENTS;
+import static io.cyborgcode.roa.ui.storage.DataExtractorsUi.responseBodyExtraction;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.EVERY_ROW_CONTAINS_VALUES;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.TABLE_ROW_COUNT;
 import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.TABLE_VALUES;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * PIM employee tests: adding, finding, editing and deleting employees.
@@ -66,7 +73,8 @@ import static org.apache.http.HttpStatus.SC_OK;
  *
  * <p>{@code addEmployee_interceptedResponse_returnsEmployeeViaApi} shows {@code @InterceptRequests}: the
  * browser's REST responses are recorded during the test, checked with {@code interceptor()} and read
- * with a data extractor.
+ * with a data extractor. {@code employeeList_searchByEmployeeId_listsOnlyMatch} reads the recorded search
+ * response with ROA's {@code DataExtractorsUi.responseBodyExtraction}.
  *
  * @author Cyborg Code Syndicate 💍👨💻
  */
@@ -78,7 +86,6 @@ class EmployeeTests extends BaseQuest {
    private static final int SUCCESS_STATUS_PREFIX = 2;
 
    @Test
-   @Smoke
    @Regression
    @Description("A new employee is saved and its Personal Details page shows the entered name and Employee Id")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -93,6 +100,9 @@ class EmployeeTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
+   @Tag(INTERCEPTION)
+   @Smoke
    @Regression
    @Description("Saving a new employee in the UI sends POST /pim/employees; the empNumber in its intercepted "
          + "response opens the employee's personal details through the API")
@@ -136,9 +146,12 @@ class EmployeeTests extends BaseQuest {
    }
 
    @Test
+   @Tag(INTERCEPTION)
    @Regression
-   @Description("Searching the Employee List by Employee Id lists only that employee with its supervisor")
+   @Description("Searching the Employee List by Employee Id lists only that employee with its supervisor, "
+         + "and so does the search response the page received")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
+   @InterceptRequests(requestUrlSubStrings = {RequestsInterceptor.Data.INTERCEPT_EMPLOYEES})
    void employeeList_searchByEmployeeId_listsOnlyMatch(Quest quest) {
       quest
             .use(RING_OF_EMPLOYEES)
@@ -155,6 +168,7 @@ class EmployeeTests extends BaseQuest {
                               Data.testData().seedEmployeeLastName(),
                               Data.testData().seedEmployeeSupervisor()))
                         .soft(true).build())
+            .validate(() -> assertEquals(1, interceptedSearchTotal(), SEARCH_RESPONSE_LISTS_ONE))
             .complete();
    }
 
@@ -174,6 +188,7 @@ class EmployeeTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("The gender chosen on Personal Details is still chosen after a reload, and the other one is not")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -228,7 +243,6 @@ class EmployeeTests extends BaseQuest {
    }
 
    @Test
-   @Smoke
    @Regression
    @Description("Adding an employee with login details also creates a system user linked to that employee")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -257,6 +271,10 @@ class EmployeeTests extends BaseQuest {
    private Integer interceptedEmpNumber() {
       return retrieve(createdRecordField(INTERCEPT_EMPLOYEES.getEndpointSubString(), EMPLOYEE_NUMBER.getJsonPath()),
             Integer.class);
+   }
+
+   private Integer interceptedSearchTotal() {
+      return retrieve(responseBodyExtraction(INTERCEPT_EMPLOYEES.listUrlPrefix(), TOTAL.getJsonPath()), Integer.class);
    }
 
 }

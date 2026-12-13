@@ -19,6 +19,7 @@ import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -40,6 +41,7 @@ import static io.cyborgcode.playground.data.constants.TestConstants.Api.INVALID_
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.TITLE_FIELD;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_API_PRECONDITION;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtraction;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.statusExtraction;
@@ -71,7 +73,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class JobTitleApiTests extends BaseQuest {
 
    @Test
-   @Smoke
    @Regression
    @Description("POST /admin/job-titles adds the job title and the job title list returns it with its description")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)
@@ -120,6 +121,8 @@ class JobTitleApiTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
+   @Smoke
    @Regression
    @Description("After DELETE /admin/job-titles the job title list stops listing the title")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

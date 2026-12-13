@@ -17,10 +17,12 @@ import io.cyborgcode.roa.ui.annotations.AuthenticateViaUi;
 import io.cyborgcode.roa.ui.annotations.UI;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_ADMIN;
 import static io.cyborgcode.playground.base.Rings.RING_OF_JOB_DETAILS;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_PRECONDITION;
 
@@ -60,6 +62,7 @@ class JobDetailsTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("A job title added in a second browser tab is offered, enabled and selectable on the employee's "
          + "Job tab once the second tab is closed and the Job tab reloaded")

@@ -16,6 +16,7 @@ import io.cyborgcode.playground.ui.elements.InputFields;
 import io.cyborgcode.playground.ui.model.LoginUser;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_LOGIN;
@@ -23,6 +24,7 @@ import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.TestConstants.Login.INVALID_CREDENTIALS;
 import static io.cyborgcode.playground.data.constants.TestConstants.Login.REQUIRED;
 import static io.cyborgcode.playground.data.constants.TestConstants.Pages.EMPLOYEE_LIST_PATH;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 
 /**
  * Authentication tests: refused logins and logout.
@@ -34,6 +36,7 @@ import static io.cyborgcode.playground.data.constants.TestConstants.Pages.EMPLOY
 class LoginTests extends BaseQuest {
 
    @Test
+   @Tag(SHARED)
    @Smoke
    @Regression
    @Description("A wrong password keeps the user on the login page with 'Invalid credentials'")
@@ -67,6 +70,7 @@ class LoginTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Smoke
    @Regression
    @Description("The user menu offers Logout; after logout the employee list is no longer reachable "

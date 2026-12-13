@@ -16,7 +16,6 @@ import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
-import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.parameters.Late;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -24,6 +23,7 @@ import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -38,6 +38,7 @@ import static io.cyborgcode.playground.data.constants.PathVariables.EMP_NUMBER;
 import static io.cyborgcode.playground.data.constants.QueryParams.USERNAME;
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.PASSWORD_FIELD;
 import static io.cyborgcode.playground.data.constants.TestConstants.Roles.ESS;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_API_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.SYSTEM_USER_API_PRECONDITION;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
@@ -65,7 +66,6 @@ class SystemUserApiTests extends BaseQuest {
    private static final int FIRST = 0;
 
    @Test
-   @Smoke
    @Regression
    @Description("Searching users by the seeded username returns that enabled ESS user and its employee")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)
@@ -108,6 +108,7 @@ class SystemUserApiTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("An ESS user can read its own personal details but gets 403 from the admin user list")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

@@ -18,6 +18,7 @@ import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
@@ -40,6 +41,7 @@ import static io.cyborgcode.playground.data.constants.QueryParams.ALL_RECORDS;
 import static io.cyborgcode.playground.data.constants.QueryParams.LIMIT;
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.JOB_TITLE_PATTERN;
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.TITLE_FIELD;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.CONTAINS_ALL;
@@ -82,6 +84,7 @@ class JobTitleSequentialApiTests extends BaseQuestSequential {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("The job title created once for the class is listed with its title and description")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

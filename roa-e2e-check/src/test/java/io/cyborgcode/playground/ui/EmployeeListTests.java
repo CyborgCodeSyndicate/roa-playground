@@ -6,7 +6,6 @@ import io.cyborgcode.playground.data.test_data.Data;
 import io.cyborgcode.playground.ui.authentication.AdminCredentials;
 import io.cyborgcode.playground.ui.authentication.AppUiLogin;
 import io.cyborgcode.playground.ui.elements.Tables;
-import io.cyborgcode.playground.ui.interceptor.RequestsInterceptor;
 import io.cyborgcode.playground.ui.model.Employee;
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.framework.annotation.Journey;
@@ -16,28 +15,24 @@ import io.cyborgcode.roa.framework.annotation.Ripper;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.ui.annotations.AuthenticateViaUi;
-import io.cyborgcode.roa.ui.annotations.InterceptRequests;
 import io.cyborgcode.roa.ui.annotations.UI;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.TOTAL;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEE_LIST;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
-import static io.cyborgcode.playground.data.constants.AssertionMessages.SEARCH_RESPONSE_LISTS_ONE;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
-import static io.cyborgcode.playground.ui.interceptor.RequestsInterceptor.INTERCEPT_EMPLOYEES;
 import static io.cyborgcode.roa.framework.storage.StorageKeysTest.PRE_ARGUMENTS;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.EVERY_ROW_CONTAINS_VALUES;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.TABLE_ROW_COUNT;
-import static io.cyborgcode.roa.ui.storage.DataExtractorsUi.responseBodyExtraction;
 import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.TABLE_VALUES;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * The PIM Employee List page as a whole: the side menu that opens it, its collapsible filter panel and
@@ -47,9 +42,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * item list ({@code list()}), the table loader ({@code loader()}), the filter panel as an accordion
  * ({@code accordion()}), row checkboxes ({@code checkbox()}) and the delete confirmation dialog
  * ({@code modal()}), closed with Cancel or with its × button.
- *
- * <p>The menu test also records the browser's employee search with {@code @InterceptRequests} and reads the
- * total from the response the page received with ROA's {@code DataExtractorsUi.responseBodyExtraction}.
  *
  * <p>Tests that create employees declare {@code DELETE_CREATED_EMPLOYEES}, which removes them through
  * the API after the test, also when the test fails.
@@ -62,11 +54,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class EmployeeListTests extends BaseQuest {
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("The side menu opens the Employee List; after its filter panel is collapsed and expanded "
-         + "again, searching by Employee Id still lists only that employee, also in the search response")
+         + "again, searching by Employee Id still lists only that employee")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
-   @InterceptRequests(requestUrlSubStrings = {RequestsInterceptor.Data.INTERCEPT_EMPLOYEES})
    void mainMenu_filterPanelCollapsedAndExpanded_stillFindsEmployee(Quest quest) {
       String seedEmployeeId = Data.testData().seedEmployeeId();
       quest
@@ -85,11 +77,11 @@ class EmployeeListTests extends BaseQuest {
                   Assertion.builder().target(TABLE_VALUES).type(TABLE_ROW_COUNT).expected(1).soft(true).build(),
                   Assertion.builder().target(TABLE_VALUES).type(EVERY_ROW_CONTAINS_VALUES)
                         .expected(List.of(seedEmployeeId)).soft(true).build())
-            .validate(() -> assertEquals(1, interceptedSearchTotal(), SEARCH_RESPONSE_LISTS_ONE))
             .complete();
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("A selected employee is kept when the Delete Selected confirmation dialog is cancelled, and "
          + "unticking the row withdraws Delete Selected")
@@ -151,10 +143,6 @@ class EmployeeListTests extends BaseQuest {
                   Tables.EMPLOYEES,
                   Assertion.builder().target(TABLE_VALUES).type(TABLE_ROW_COUNT).expected(1).build())
             .complete();
-   }
-
-   private Integer interceptedSearchTotal() {
-      return retrieve(responseBodyExtraction(INTERCEPT_EMPLOYEES.listUrlPrefix(), TOTAL.getJsonPath()), Integer.class);
    }
 
 }

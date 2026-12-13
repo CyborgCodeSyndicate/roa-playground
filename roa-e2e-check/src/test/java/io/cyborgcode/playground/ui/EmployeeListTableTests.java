@@ -13,6 +13,7 @@ import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
+import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.ui.annotations.AuthenticateViaUi;
@@ -20,12 +21,14 @@ import io.cyborgcode.roa.ui.annotations.UI;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.EDIT;
 import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.EMPLOYEE_ID;
@@ -71,6 +74,8 @@ class EmployeeListTableTests extends BaseQuest {
    private static final String ROW_SELECTED = "true";
 
    @Test
+   @Tag(SHARED)
+   @Smoke
    @Regression
    @Description("Filtering the Employee Id column lists only that employee; resetting the filter lists all again")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -104,6 +109,7 @@ class EmployeeListTableTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Sorting the Employee Id column lists two employees in descending, then ascending order")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
@@ -157,6 +163,7 @@ class EmployeeListTableTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Two rows ticked with insertCellValue and insertCellValueAsData are removed by Delete Selected")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)

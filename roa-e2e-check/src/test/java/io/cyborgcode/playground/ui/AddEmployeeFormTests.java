@@ -6,15 +6,18 @@ import io.cyborgcode.playground.ui.authentication.AppUiLogin;
 import io.cyborgcode.playground.ui.model.Employee;
 import io.cyborgcode.roa.framework.annotation.Craft;
 import io.cyborgcode.roa.framework.annotation.Regression;
+import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.ui.annotations.AuthenticateViaUi;
 import io.cyborgcode.roa.ui.annotations.UI;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.base.Rings.RING_OF_ADD_EMPLOYEE_FORM;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 
 /**
  * Add Employee form tests: how its fields behave while being filled in, without saving an employee.
@@ -47,6 +50,8 @@ class AddEmployeeFormTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
+   @Smoke
    @Regression
    @Description("Create Login Details can be switched on, which enables the username field, and switched off again")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)

@@ -19,6 +19,7 @@ import io.cyborgcode.roa.framework.quest.Quest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -51,6 +52,7 @@ import static io.cyborgcode.playground.data.constants.QueryParams.SORT_ORDER;
 import static io.cyborgcode.playground.data.constants.TestConstants.Api.PAGE_SIZE;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_API_PRECONDITION;
 import static io.cyborgcode.roa.api.retry.RetryConditionApi.responseFieldNonNull;
 import static io.cyborgcode.roa.api.retry.RetryConditionApi.statusEquals;
@@ -105,6 +107,7 @@ class EmployeeSearchApiTests extends BaseQuest {
    private static final int SMALL_PAGE = 2;
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("A page of the employee list holds at most the requested number of current employees")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)
@@ -124,6 +127,7 @@ class EmployeeSearchApiTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Searching for an Employee Id nobody has lists no employees")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)

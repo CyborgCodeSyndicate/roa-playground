@@ -13,6 +13,7 @@ import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
 import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
+import io.cyborgcode.roa.framework.annotation.Smoke;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.parameters.Late;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -20,6 +21,7 @@ import io.cyborgcode.roa.validator.core.Assertion;
 import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.cyborgcode.playground.api.AppEndpoints.CREATE_SKILL;
@@ -36,6 +38,7 @@ import static io.cyborgcode.playground.data.constants.QueryParams.ALL_RECORDS;
 import static io.cyborgcode.playground.data.constants.QueryParams.LIMIT;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
+import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.SKILL_API_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.UPDATED_SKILL_API_PRECONDITION;
 import static io.cyborgcode.roa.api.retry.RetryConditionApi.responseFieldEqualsTo;
@@ -78,6 +81,8 @@ class SkillApiTests extends BaseQuest {
    private static final int EARLIER = 2;
 
    @Test
+   @Tag(SHARED)
+   @Smoke
    @Regression
    @Description("A journey adds a skill and updates it with late journey data built from the created skill; "
          + "the stored update response and a new read hold the new description")
@@ -133,6 +138,7 @@ class SkillApiTests extends BaseQuest {
    }
 
    @Test
+   @Tag(SHARED)
    @Regression
    @Description("Two skills added by ordered journeys are each found through their own stored create response")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class, cacheCredentials = true)
