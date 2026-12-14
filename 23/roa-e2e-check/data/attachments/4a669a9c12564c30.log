@@ -1,0 +1,56 @@
+🤖 CYBORG 🤖 2026-12-14T20:12:43,813 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [true], Remote URL: [http://localhost:4444]
+🤖 CYBORG 🤖 2026-12-14T20:12:44,345 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest: 'skillForm_savesBothFields(Quest, SkillDraft)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-14T20:12:44,351 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-14T20:12:47,803 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:12:48,433 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-14T20:12:49,296 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 854ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:49,430 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-14T20:12:49,447 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-14T20:12:50,101 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 650ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:50,112 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-14T20:12:50,145 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-14T20:12:50,148 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-14T20:12:50,548 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Clicking button using locator: By.cssSelector: .orangehrm-header-container button
+🤖 CYBORG 🤖 2026-12-14T20:12:52,036 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT' using locator.
+🤖 CYBORG 🤖 2026-12-14T20:12:52,039 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-14T20:12:52,246 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT' using locator.
+🤖 CYBORG 🤖 2026-12-14T20:12:52,249 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-14T20:12:52,340 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [UI] - Finished data insertion for [SkillDraft].
+🤖 CYBORG 🤖 2026-12-14T20:12:52,344 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Clicking button using locator: By.cssSelector: button[type=submit]
+🤖 CYBORG 🤖 2026-12-14T20:12:53,525 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [UI] - Checking if alert is visible at: By.cssSelector: .oxd-toast-content--success .oxd-text--toast-title
+🤖 CYBORG 🤖 2026-12-14T20:12:53,615 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:12:53,619 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-14T20:12:53,621 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:12:53,623 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-14T20:12:56,199 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:12:56,203 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:12:56,206 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-14T20:12:56,225 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-8922abab-d167-42a4-a285-825069303365}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:12:56,248 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365.
+🤖 CYBORG 🤖 2026-12-14T20:12:56,701 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365 in 445ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:56,740 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:12:57,108 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:12:57,113 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: [ROA-8922abab-d167-42a4-a285-825069303365], Actual: [ROA-8922abab-d167-42a4-a285-825069303365])
+🤖 CYBORG 🤖 2026-12-14T20:12:57,117 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: [Created by one ROA Playground test.], Actual: [Created by one ROA Playground test.])
+🤖 CYBORG 🤖 2026-12-14T20:12:57,120 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:12:57,122 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-14T20:12:57,238 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-14T20:12:57,242 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-14T20:12:57,279 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-14T20:12:57,282 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:12:57,288 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-8922abab-d167-42a4-a285-825069303365, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:12:57,291 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365&limit=20.
+🤖 CYBORG 🤖 2026-12-14T20:12:57,703 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365&limit=20 in 407ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:57,709 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:12:57,712 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:12:57,899 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-14T20:12:58,312 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 410ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:58,317 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:12:58,320 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:12:58,328 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-8922abab-d167-42a4-a285-825069303365, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:12:58,334 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365&limit=20.
+🤖 CYBORG 🤖 2026-12-14T20:12:58,742 [scenario=SkillsUiTest.skillForm_savesBothFields] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-8922abab-d167-42a4-a285-825069303365&limit=20 in 404ms.
+🤖 CYBORG 🤖 2026-12-14T20:12:58,746 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:12:58,748 [scenario=SkillsUiTest.skillForm_savesBothFields] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:12:58,757 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-14T20:12:58,760 [scenario=SkillsUiTest.skillForm_savesBothFields] INFO  [QUEST] - The quest of 'skillForm_savesBothFields(Quest, SkillDraft)' has concluded with glory. Status: SUCCESS. Duration: 14 seconds.

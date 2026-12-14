@@ -1,0 +1,1 @@
+{meta.total=1, data=[{id=247, name=ROA-f3e7f8ae-17dc-4a62-9dfa-478c491d8458, description=Created by one ROA Playground test.}], data.id=[247], AssertionKeyForStatus=200, data.name=[ROA-f3e7f8ae-17dc-4a62-9dfa-478c491d8458], Content-Type=application/json}
