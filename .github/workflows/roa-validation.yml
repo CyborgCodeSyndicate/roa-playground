@@ -35,9 +35,13 @@ jobs:
       tags_exclude: ${{ inputs.tagsExclude }}
       max_methods_per_job: 4
       github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
-      test_properties_secret: ROA_TEST_PROPERTIES
+      mvn_secret_test_args: |
+        username=ORANGEHRM_ADMIN_USER
+        password=ORANGEHRM_ADMIN_PASSWORD
+        site.username=ORANGEHRM_SITE_USER
+        site.password=ORANGEHRM_SITE_PASSWORD
       grid_hub_image: selenium/hub:4.44.0
       grid_node_image: selenium/node-chrome:4.44.0
       grid_node_max_sessions: 3
-      pages_publish: true
+      pages_publish: false
     secrets: inherit
