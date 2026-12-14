@@ -38,6 +38,6 @@ record LeaveApi(SuperQuest quest, OrangeHrmSession session) {
     }
 
     private Endpoint<OrangeHrmEndpoints> forActor(Endpoint<OrangeHrmEndpoints> endpoint) {
-        return session == null ? endpoint : session.apply(endpoint);
+        return session == null ? endpoint : session.withSession(endpoint);
     }
 }

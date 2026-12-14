@@ -25,6 +25,8 @@ For SCRUM-1, supply `OHRM_SITE_USER`, `OHRM_SITE_PASSWORD`, `OHRM_ADMIN_PASSWORD
 `MYSQL_USER` and `MYSQL_PASSWORD` through the process environment. The staging
 database uses the local SSH forward documented in [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md#database-access-for-agents-and-tests).
 The suite creates a short-lived ESS employee, leave type and entitlement per test.
+Admin signs in through ROA for setup and cleanup. The journey signs in as the
+fixture employee in a separate session for employee operations.
 Read the `SCRUM-1 cleanup verified` lines in the Maven output for fixture IDs and
 the verified final states.
 

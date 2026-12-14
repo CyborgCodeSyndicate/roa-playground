@@ -1,17 +1,20 @@
 package io.cyborgcode.roa.usage.api;
 
+import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_PASSWORD;
+import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_USER;
 import static io.restassured.http.Method.DELETE;
 import static io.restassured.http.Method.GET;
 import static io.restassured.http.Method.POST;
 import static io.restassured.http.Method.PUT;
 
 import io.cyborgcode.roa.api.core.Endpoint;
-import io.cyborgcode.roa.usage.api.authentication.OrangeHrmCredentials;
 import io.restassured.config.RedirectConfig;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.http.ContentType;
 import io.restassured.http.Method;
 import io.restassured.specification.RequestSpecification;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 /** Declares the OrangeHRM login, fixture, calendar and leave operations used by the suite. */
 public enum OrangeHrmEndpoints implements Endpoint<OrangeHrmEndpoints> {
@@ -68,12 +71,17 @@ public enum OrangeHrmEndpoints implements Endpoint<OrangeHrmEndpoints> {
         specification.config(RestAssuredConfig.config().redirect(RedirectConfig.redirectConfig().followRedirects(false)));
         specification.filter((request, response, chain) -> {
             // API parameter logging runs before the filter adds the site credentials.
-            request.header("Authorization", OrangeHrmCredentials.siteAuthorization());
+            request.header("Authorization", siteAuthorization());
             return chain.next(request, response);
         });
         if (this == POST_LOGIN) {
             specification.contentType(ContentType.URLENC);
         }
         return specification;
+    }
+
+    private static String siteAuthorization() {
+        String credentials = SITE_USER.requiredValue() + ":" + SITE_PASSWORD.requiredValue();
+        return "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
     }
 }

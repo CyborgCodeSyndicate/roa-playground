@@ -8,7 +8,6 @@ import io.restassured.http.Header;
 public class OrangeHrmAuthentication extends BaseAuthenticationClient {
     @Override
     protected Header authenticateImpl(RestService restService, String username, String password) {
-        OrangeHrmSession session = OrangeHrmSession.login(restService::request, restService::request, username, password);
-        return new Header(OrangeHrmSession.COOKIE_HEADER, session.cookieHeader());
+        return OrangeHrmSession.login(restService::request, username, password).sessionHeader();
     }
 }

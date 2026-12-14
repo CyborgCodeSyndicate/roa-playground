@@ -1,11 +1,11 @@
 package io.cyborgcode.roa.usage.api.authentication;
 
+import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.ADMIN_PASSWORD;
+
 import io.cyborgcode.roa.api.authentication.Credentials;
 import io.cyborgcode.roa.usage.common.data.test_data.Data;
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
 
-/** Resolves administrator and staging gateway credentials from approved configuration. */
+/** Supplies the OrangeHRM administrator's application credentials. */
 public final class OrangeHrmCredentials implements Credentials {
     @Override
     public String username() {
@@ -14,20 +14,6 @@ public final class OrangeHrmCredentials implements Credentials {
 
     @Override
     public String password() {
-        return environmentSecret("OHRM_ADMIN_PASSWORD");
-    }
-
-    /** Creates the site authorization value immediately before it is sent. */
-    public static String siteAuthorization() {
-        String credentials = environmentSecret("OHRM_SITE_USER") + ":" + environmentSecret("OHRM_SITE_PASSWORD");
-        return "Basic " + Base64.getEncoder().encodeToString(credentials.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static String environmentSecret(String name) {
-        String value = System.getenv(name);
-        if (value == null || value.isBlank()) {
-            throw new IllegalStateException("Missing environment setting " + name);
-        }
-        return value;
+        return ADMIN_PASSWORD.requiredValue();
     }
 }
