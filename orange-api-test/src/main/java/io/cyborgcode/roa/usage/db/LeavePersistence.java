@@ -1,8 +1,9 @@
-package io.cyborgcode.roa.usage.common.service;
+package io.cyborgcode.roa.usage.db;
 
 import static io.cyborgcode.roa.db.storage.StorageKeysDb.DB;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.QUERY_RESULT;
+import static io.cyborgcode.roa.usage.common.data.LeaveCalendar.WORKING_DAYS;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
 import static io.cyborgcode.roa.usage.db.queries.LeaveQueries.OWNED_ALLOCATIONS;
 import static io.cyborgcode.roa.usage.db.queries.LeaveQueries.OWNED_DAYS;
@@ -25,7 +26,8 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import io.cyborgcode.roa.db.query.DbQuery;
 import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
-import io.cyborgcode.roa.usage.db.LeaveDbFields;
+import io.cyborgcode.roa.usage.common.assertions.LeaveDays;
+import io.cyborgcode.roa.usage.common.data.LeaveCalendar;
 import io.cyborgcode.roa.usage.db.queries.LeaveQueries;
 import io.cyborgcode.roa.validator.core.Assertion;
 import java.math.BigDecimal;
@@ -33,41 +35,49 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Assertions;
 
-record LeavePersistence(SuperQuest quest, List<Map<String, Object>> requests, List<Map<String, Object>> days,
-                        List<Map<String, Object>> allocations, List<Map<String, Object>> entitlements) {
-    static final int PENDING_APPROVAL = 1;
-    static final int CANCELLED = 0;
+/** Captures and validates the leave rows associated with one owned fixture. */
+public record LeavePersistence(List<Map<String, Object>> requests, List<Map<String, Object>> days,
+                               List<Map<String, Object>> allocations, List<Map<String, Object>> entitlements) {
+    public static final int PENDING_APPROVAL = 1;
+    public static final int CANCELLED = 0;
     private static final int GRANTED_SCALE = 15;
     private static final int USED_SCALE = 4;
 
-    static LeavePersistence read(SuperQuest quest, int employee, int leaveType, int entitlement) {
-        return new LeavePersistence(quest, ownedRows(quest, OWNED_REQUESTS, employee, leaveType, entitlement),
+    public static LeavePersistence read(SuperQuest quest, int employee, int leaveType, int entitlement) {
+        return new LeavePersistence(ownedRows(quest, OWNED_REQUESTS, employee, leaveType, entitlement),
                 ownedRows(quest, OWNED_DAYS, employee, leaveType, entitlement),
                 ownedRows(quest, OWNED_ALLOCATIONS, employee, leaveType, entitlement),
                 ownedRows(quest, OWNED_ENTITLEMENTS, employee, leaveType, entitlement));
     }
 
-    void validateEntitlement(int entitlement, int employee, int leaveType, int granted, int used) {
+    public void validateEntitlement(SuperQuest quest, int entitlement, int employee, int leaveType, int granted, int used) {
         requireRows(quest, entitlements, 1);
         validateFields(quest, entitlements.get(0), value(ID, entitlement), value(EMPLOYEE, employee),
                 value(LEAVE_TYPE, leaveType), value(DELETED, 0), value(GRANTED_DAYS, fixedDays(granted, GRANTED_SCALE)),
                 value(USED_DAYS, fixedDays(used, USED_SCALE)));
     }
 
-    void validateNoRequests() {
+    public void validateNoRequests(SuperQuest quest) {
         requireRows(quest, requests, 0);
         requireRows(quest, days, 0);
         requireRows(quest, allocations, 0);
     }
 
-    void validateCountsMatch(LeavePersistence baseline) {
+    /** Checks both the counts and values of the rows retained after a rejected submission. */
+    public void validateUnchangedFrom(SuperQuest quest, LeavePersistence baseline) {
         requireRows(quest, requests, baseline.requests.size());
         requireRows(quest, days, baseline.days.size());
         requireRows(quest, allocations, baseline.allocations.size());
         requireRows(quest, entitlements, baseline.entitlements.size());
+        Assertions.assertAll("Rejected submission preserves owned persistence",
+                () -> Assertions.assertEquals(baseline.requests(), requests, "Request headers"),
+                () -> Assertions.assertEquals(baseline.days(), days, "Leave-day rows"),
+                () -> Assertions.assertEquals(baseline.allocations(), allocations, "Allocation rows"),
+                () -> Assertions.assertEquals(baseline.entitlements(), entitlements, "Entitlement usage"));
     }
 
-    void validatePendingRequest(int request, int employee, int leaveType, int entitlement, LeaveCalendar calendar) {
+    public void validatePendingRequest(SuperQuest quest, int request, int employee, int leaveType, int entitlement,
+                                       LeaveCalendar calendar) {
         requireRows(quest, requests, 1);
         validateFields(quest, requests.get(0), value(ID, request), value(EMPLOYEE, employee), value(LEAVE_TYPE, leaveType));
 
@@ -90,7 +100,7 @@ record LeavePersistence(SuperQuest quest, List<Map<String, Object>> requests, Li
                     .filter(link -> integer(link, LEAVE_DAY) == integer(day, ID))
                     .map(link -> new BigDecimal(link.get(LENGTH_DAYS.column()).toString()))
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
-            assertDays(1, allocation, "One allocated day on " + day.get(LEAVE_DATE.column()));
+            LeaveDays.assertDays(1, allocation, "One allocated day on " + day.get(LEAVE_DATE.column()));
         });
         allocations.forEach(link -> {
             validateFields(quest, link, value(ENTITLEMENT, entitlement));
@@ -101,10 +111,10 @@ record LeavePersistence(SuperQuest quest, List<Map<String, Object>> requests, Li
         });
         BigDecimal total = allocations.stream().map(link -> new BigDecimal(link.get(LENGTH_DAYS.column()).toString()))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        assertDays(2, total, "Total allocated days");
+        LeaveDays.assertDays(WORKING_DAYS, total, "Total allocated days");
     }
 
-    static List<Map<String, Object>> rows(SuperQuest quest, DbQuery<LeaveQueries> query) {
+    public static List<Map<String, Object>> rows(SuperQuest quest, DbQuery<LeaveQueries> query) {
         quest.use(RING_OF_DB).query(query);
         return quest.getStorage().sub(DB).get(query.enumImpl(), QueryResponse.class).getRows();
     }
@@ -115,29 +125,25 @@ record LeavePersistence(SuperQuest quest, List<Map<String, Object>> requests, Li
                 .withParam("entitlement", entitlement));
     }
 
-    static void requireRows(SuperQuest quest, List<Map<String, Object>> rows, int count) {
+    public static void requireRows(SuperQuest quest, List<Map<String, Object>> rows, int count) {
         quest.use(RING_OF_DB).validate(new QueryResponse(rows),
                 Assertion.builder().target(NUMBER_ROWS).key("numRows").type(IS).expected(count).build());
     }
 
-    static void validateFields(SuperQuest quest, Map<String, Object> row, Assertion... assertions) {
+    public static void validateFields(SuperQuest quest, Map<String, Object> row, Assertion... assertions) {
         quest.use(RING_OF_DB).validate(new QueryResponse(List.of(row)), assertions);
     }
 
-    static Assertion value(LeaveDbFields column, Object expected) {
+    public static Assertion value(LeaveDbFields column, Object expected) {
         return Assertion.builder().target(QUERY_RESULT).key(column.at(0)).type(IS).expected(expected).build();
     }
 
-    static int integer(Map<String, Object> row, LeaveDbFields column) {
+    public static int integer(Map<String, Object> row, LeaveDbFields column) {
         return ((Number) row.get(column.column())).intValue();
     }
 
-    static String fixedDays(int days, int scale) {
+    private static String fixedDays(int days, int scale) {
         return BigDecimal.valueOf(days).setScale(scale).toPlainString();
     }
 
-    static void assertDays(int expected, Object actual, String description) {
-        Assertions.assertEquals(0, new BigDecimal(actual.toString()).compareTo(BigDecimal.valueOf(expected)),
-                () -> description + " expected " + expected + " but was " + actual);
-    }
 }
