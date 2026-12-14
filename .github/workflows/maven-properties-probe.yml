@@ -1,0 +1,25 @@
+name: Verify Maven property transport
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        required: true
+        default: no-secrets
+        options: [no-secrets, special, missing]
+permissions:
+  contents: write
+jobs:
+  verify:
+    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@orangehrm-test-secrets
+    with:
+      kind: api
+      project_module: roa-e2e-check
+      java_version: '27'
+      test_profiles: e2e,dev
+      tags_include: workflow-properties
+      max_methods_per_job: 1
+      mvn_extra_test_args: -Dworkflow.probe.mode=${{ inputs.mode }} -Dskill.required.message="property override"
+      mvn_secret_test_args: ${{ inputs.mode == 'special' && 'workflow.probe.secret=ROA_MVN_ARGS_PROBE' || inputs.mode == 'missing' && 'workflow.probe.secret=ROA_MISSING_SECRET_20261214' || '' }}
+      pages_publish: false
+    secrets: inherit
