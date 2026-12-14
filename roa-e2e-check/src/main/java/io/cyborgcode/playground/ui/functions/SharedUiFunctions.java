@@ -20,8 +20,8 @@ public final class SharedUiFunctions {
    private SharedUiFunctions() {}
 
    public static AppUiService open(AppUiService ui, SmartWebDriver driver, Screens screen) {
-      ui.getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
       driver.manage().window().setSize(AppUiService.DESKTOP_SIZE);
+      ui.getNavigation().navigate(getUiConfig().baseUrl() + screen.path());
       return ui;
    }
 
