@@ -1,6 +1,6 @@
 # ROA feature coverage
 
-The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, shared workflows revision `30b7eba`, and OrangeHRM `v5.9.1`. The suite uses the published ROA `1.0.0-rc-3` artifacts. The matrix maps public behavior to scenarios. ROA library unit tests also cover internal branches and error paths.
+The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, shared workflows revision `30b7eba`, and OrangeHRM `v5.9.1`. The module now uses reporting-mask build `0.0.0-SNAPSHOT-0a04d20b-46752109753`. The matrix maps public behavior to scenarios. ROA library unit tests also cover internal branches and error paths. Current credential transport validation is recorded in [secret migration validation](secrets-validation.md).
 
 | Capability | Reference | OrangeHRM evidence |
 | --- | --- | --- |

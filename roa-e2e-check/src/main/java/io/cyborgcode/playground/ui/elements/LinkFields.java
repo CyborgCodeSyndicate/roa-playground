@@ -31,5 +31,4 @@ public enum LinkFields implements LinkUiElement {
    public Enum<?> enumImpl() {
       return this;
    }
-
 }

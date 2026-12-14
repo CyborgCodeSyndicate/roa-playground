@@ -54,7 +54,7 @@ secrets: inherit
 
 Each runner resolves these names from its selected environment or inherited repository/organization secrets and passes separate Maven `-D` arguments. A missing requested secret fails clearly. Rotate each existing secret individually. `mvn_extra_test_args` remains available for ordinary options and property overrides. Maven package credentials retain their separate `maven_user` / `maven_token` purpose.
 
-The module uses the reporting-mask build `0.0.0-SNAPSHOT-0a04d20b-46752109753` from the [successful library Deploy](https://github.com/CyborgCodeSyndicate/roa-libraries/actions/runs/46752109753). This protects login bodies, cookies and authentication headers in Allure without consumer-side Spring configuration. See [secret migration validation](docs/secrets-validation.md).
+The module uses the reporting-mask build `0.0.0-SNAPSHOT-0a04d20b-46752109753` from the [successful library Deploy](https://github.com/CyborgCodeSyndicate/roa-libraries/actions/runs/46752109753). This masks login bodies, cookies and authentication headers without consumer-side Spring configuration. When passing test secrets, the shared workflow also omits Allure environment metadata that can export configuration credentials. See [secret migration validation](docs/secrets-validation.md).
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 
