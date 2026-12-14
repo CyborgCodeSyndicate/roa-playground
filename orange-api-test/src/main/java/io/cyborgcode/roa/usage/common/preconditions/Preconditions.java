@@ -1,12 +1,27 @@
 package io.cyborgcode.roa.usage.common.preconditions;
 
+import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
+
 import io.cyborgcode.roa.framework.parameters.PreQuestJourney;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
+import io.cyborgcode.roa.usage.common.data.creator.LeaveFixture;
 import java.util.function.BiConsumer;
 
+/** Registers the owned leave preconditions used by test methods. */
 public enum Preconditions implements PreQuestJourney<Preconditions> {
 
-    ;
+    ENTITLED_EMPLOYEE((quest, arguments) -> quest.use(RING_OF_LEAVE).provision((LeaveFixture) arguments[0])),
+    EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) -> quest.use(RING_OF_LEAVE)
+            .provision((LeaveFixture) arguments[0]).submitFridayThroughMonday().verifyTwoDaysReserved());
+
+    /** Provides constant names for journey annotations. */
+    public static final class Data {
+        public static final String ENTITLED_EMPLOYEE = "ENTITLED_EMPLOYEE";
+        public static final String EMPLOYEE_WITH_PENDING_LEAVE = "EMPLOYEE_WITH_PENDING_LEAVE";
+
+        private Data() {
+        }
+    }
 
     private final BiConsumer<SuperQuest, Object[]> function;
 

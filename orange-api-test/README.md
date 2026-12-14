@@ -15,11 +15,18 @@ as pull requests.
 
 ```bash
 mvn -q -B -f orange-api-test/pom.xml test-compile
-mvn -B -f orange-api-test/pom.xml test -Pstaging
+mvn -B -f orange-api-test/pom.xml test -Pe2e,staging
 ```
 
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.
+
+For SCRUM-1, supply `OHRM_SITE_USER`, `OHRM_SITE_PASSWORD`, `OHRM_ADMIN_PASSWORD`,
+`MYSQL_USER` and `MYSQL_PASSWORD` through the process environment. The staging
+database uses the local SSH forward documented in [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md#database-access-for-agents-and-tests).
+The suite creates a short-lived ESS employee, leave type and entitlement per test.
+Read the `SCRUM-1 cleanup verified` lines in the Maven output for fixture IDs and
+the verified final states.
 
 ## AI configuration
 
