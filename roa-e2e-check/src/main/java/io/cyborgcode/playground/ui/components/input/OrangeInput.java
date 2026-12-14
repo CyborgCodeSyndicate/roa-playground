@@ -38,15 +38,12 @@ public final class OrangeInput extends OxdElements implements Input {
    }
 
    private String error(SmartWebElement element) {
-      return driver.getWait().until(ignored -> {
-         String message = element
-               .findSmartElement(
-                     By.xpath(
-                           "ancestor::*[contains(@class,'oxd-input-group')][contains(@class,'oxd-input-field')][1]"))
-               .findSmartElement(ERROR)
-               .getText();
-         return message.isBlank() ? null : message;
-      });
+      return element
+            .findSmartElement(
+                  By.xpath(
+                        "ancestor::*[contains(@class,'oxd-input-group')][contains(@class,'oxd-input-field')][1]"))
+            .findSmartElement(ERROR)
+            .getText();
    }
 
    @Override

@@ -91,7 +91,6 @@ class SkillsUiTest extends BaseQuest {
       String requiredMessage = Data.testData().requiredMessage();
       quest
             .use(RING_OF_UI)
-            .open(Screens.DASHBOARD)
             .link()
             .click(LinkFields.ADMIN)
             .open(Screens.SKILLS)
