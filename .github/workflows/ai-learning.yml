@@ -22,7 +22,7 @@ name: AI learning
 on:
   schedule:
     # The 1st and the 15th of every month, 05:00 UTC.
-    - cron: '0 5 1,15 * *'
+    - cron: '0 5 5,20 * *'
   workflow_dispatch:
     inputs:
       since:
