@@ -41,4 +41,10 @@ public interface DataProperties extends PropertyConfig {
     @Key("employee2.password")
     String employee2Password();
 
+    @Key("db.username")
+    String dbUsername();
+
+    @Key("db.password")
+    String dbPassword();
+
 }

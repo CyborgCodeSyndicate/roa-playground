@@ -49,24 +49,6 @@
         </dependency>
     </dependencies>
 
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <configuration>
-                    <!-- ROA's DbConfig reads only system properties and config-<env>.properties and cannot read
-                         environment variables, so the DB login is passed here. Test data reads its variables itself
-                         (system:env in DataProperties). A -D on the command line still wins. -->
-                    <systemPropertyVariables>
-                        <db.default.username>${env.ORANGEHRM_DB_USER}</db.default.username>
-                        <db.default.password>${env.ORANGEHRM_DB_PASSWORD}</db.default.password>
-                    </systemPropertyVariables>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-
     <profiles>
         <profile>
             <id>staging</id>

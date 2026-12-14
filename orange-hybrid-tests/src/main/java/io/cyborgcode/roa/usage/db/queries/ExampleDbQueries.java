@@ -1,8 +1,8 @@
 package io.cyborgcode.roa.usage.db.queries;
 
-import io.cyborgcode.roa.db.query.DbQuery;
+import io.cyborgcode.roa.usage.db.AppDbQuery;
 
-public enum ExampleDbQueries implements DbQuery<ExampleDbQueries> {
+public enum ExampleDbQueries implements AppDbQuery<ExampleDbQueries> {
 
     ;
 

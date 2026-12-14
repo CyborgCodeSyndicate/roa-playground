@@ -27,3 +27,7 @@ public enum AppQueries implements DbQuery<AppQueries> {
   hook flows.
 
 <!-- END AI CONFIG: roa/db-queries -->
+
+## This project
+
+- Query enums implement `AppDbQuery<...>` (in `db/`), never ROA's `DbQuery` directly. `AppDbQuery` overrides `config()` so every query connects with the DB login from test data (`db.username` / `db.password`); a query on `DbQuery` would connect without a login.
