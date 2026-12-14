@@ -2,7 +2,7 @@ package io.cyborgcode.roa.usage.common.preconditions;
 
 import io.cyborgcode.roa.framework.parameters.PreQuestJourney;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
-import io.cyborgcode.roa.usage.common.data.creator.LeaveFixture;
+import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
 import java.util.function.BiConsumer;
 
 /** Registers the owned leave preconditions used by test methods. */
