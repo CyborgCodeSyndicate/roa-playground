@@ -8,9 +8,9 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /** Temporary execution probe for the reusable workflow's Maven argument boundary. */
-@Tag("workflow-properties")
 class WorkflowPropertiesTest {
    @Test
+   @Tag("workflow-properties")
    void systemPropertyOverridesTestDataAfterRoaInitialization() {
       PropertiesUtil.addSystemProperties();
       assertTrue("property override".equals(Data.testData().requiredMessage()),
@@ -18,6 +18,7 @@ class WorkflowPropertiesTest {
    }
 
    @Test
+   @Tag("workflow-properties")
    void individualSecretArrivesVerbatim() {
       String actual = System.getProperty("workflow.probe.secret");
       boolean mapped = "special".equals(System.getProperty("workflow.probe.mode"));
