@@ -36,25 +36,9 @@ The team deployment's database is private. The team guide describes its authoriz
 
 ## GitHub Actions
 
-Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. The workflow defaults to the `shared` tag. Dev needs a separately configured, runner-reachable deployment and credentials in `orangehrm-dev`; the current dev defaults are for workstation use.
+Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. Dev requires a runner-reachable deployment and a `ROA_TEST_PROPERTIES` secret in `orangehrm-dev` with its standard ROA URL and credential properties. The workflow defaults to the `shared` tag.
 
-The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets) owns test discovery, fan-out, Grid, and Allure reporting. Individual GitHub Secrets are the credential source. The caller passes names only:
-
-```yaml
-with:
-  test_profiles: e2e,staging
-  github_environment: orangehrm-shared
-  mvn_secret_test_args: |
-    username=ORANGEHRM_ADMIN_USER
-    password=ORANGEHRM_ADMIN_PASSWORD
-    site.username=ORANGEHRM_SITE_USER
-    site.password=ORANGEHRM_SITE_PASSWORD
-secrets: inherit
-```
-
-Each runner resolves these names from its selected environment or inherited repository/organization secrets and passes separate Maven `-D` arguments. A missing requested secret fails clearly. Rotate each existing secret individually. `mvn_extra_test_args` remains available for ordinary options and property overrides. Maven package credentials retain their separate `maven_user` / `maven_token` purpose.
-
-The module uses the reporting-mask build `0.0.0-SNAPSHOT-0a04d20b-46752109753` from the [successful library Deploy](https://github.com/CyborgCodeSyndicate/roa-libraries/actions/runs/46752109753). This masks login bodies, cookies and authentication headers without consumer-side Spring configuration. When passing test secrets, the shared workflow also omits Allure environment metadata that can export configuration credentials. See [secret migration validation](docs/secrets-validation.md).
+The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets) owns test discovery, fan-out, Grid, and Allure reporting. It reads the selected GitHub Secret as a JSON object and passes each entry as a separate Maven property. Maven package credentials use their existing inputs.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 
