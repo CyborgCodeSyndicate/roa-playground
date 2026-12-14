@@ -1,0 +1,16 @@
+{
+    "data": {
+        "messages": [
+            "Should have at least 8 characters",
+            "Your password must contain minimum 1 upper-case letter",
+            "Your password must contain minimum 1 number",
+            "Your password must contain minimum 1 special character"
+        ]
+    },
+    "meta": {
+        "strength": 0
+    },
+    "rels": [
+        
+    ]
+}
