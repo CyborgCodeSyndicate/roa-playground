@@ -17,6 +17,7 @@ public final class ApiHookFunctions {
          RestService api, Map<Object, Object> values, String[] arguments) {
 
       AdminCredentials credentials = new AdminCredentials();
+      api.setCacheAuthentication(true);
       api.authenticate(credentials.username(), credentials.password(), OrangeApiLogin.class);
       var response = api.request(EMPLOYEE_COUNT);
       if (response.statusCode() != SC_OK) {
