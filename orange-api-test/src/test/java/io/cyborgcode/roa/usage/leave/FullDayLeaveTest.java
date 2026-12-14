@@ -33,8 +33,7 @@ class FullDayLeaveTest extends BaseQuest {
 
     @Test
     @Description("SCRUM-1 AC-1: A Friday-to-Monday full-day request reserves only the two working days.")
-    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class,
-            cacheCredentials = false)
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
     @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE,
             journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
     @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
@@ -47,8 +46,7 @@ class FullDayLeaveTest extends BaseQuest {
 
     @Test
     @Description("SCRUM-1 AC-2: Overlapping leave is rejected and the original pending request remains unchanged.")
-    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class,
-            cacheCredentials = false)
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
     @Journey(value = Preconditions.Data.EMPLOYEE_WITH_PENDING_LEAVE,
             journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
     @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
@@ -61,8 +59,7 @@ class FullDayLeaveTest extends BaseQuest {
 
     @Test
     @Description("SCRUM-1 AC-3: A two-workday request with one day available is rejected without recording leave.")
-    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class,
-            cacheCredentials = false)
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
     @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE,
             journeyData = @JourneyData(DataCreator.Data.ONE_DAY_LEAVE_FIXTURE))
     @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
