@@ -1,0 +1,46 @@
+🤖 CYBORG 🤖 2026-12-14T20:10:02,943 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest: 'skillDescription_canBeAbsent(Quest, SkillDraft)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-14T20:10:02,947 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:10:02,996 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-14T20:10:02,999 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:10:03,011 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-14T20:10:03,347 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 331ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:03,353 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:03,356 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:03,359 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:10:03,362 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:10:03,368 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:10:03,373 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a.
+🤖 CYBORG 🤖 2026-12-14T20:10:03,711 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a in 333ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:03,717 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:03,736 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:03,739 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-14T20:10:04,032 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: ALL_NULL (Expected: true, Actual: [null])
+🤖 CYBORG 🤖 2026-12-14T20:10:04,049 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Prepared RequestSpecification with pathParams: {id=240}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:10:04,056 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/240.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,398 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/240 in 338ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,403 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:04,415 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:04,417 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a, Actual: ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a)
+🤖 CYBORG 🤖 2026-12-14T20:10:04,419 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-14T20:10:04,427 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,430 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,432 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-14T20:10:04,435 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-14T20:10:04,464 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-14T20:10:04,467 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-14T20:10:04,475 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:10:04,479 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a&limit=20.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,822 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a&limit=20 in 339ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:04,827 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:04,829 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:04,847 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-14T20:10:05,192 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 340ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:05,197 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:05,199 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:05,206 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-14T20:10:05,209 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a&limit=20.
+🤖 CYBORG 🤖 2026-12-14T20:10:05,540 [scenario=SkillsApiTest.skillDescription_canBeAbsent] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-2125275f-fca7-4538-ad59-b21ece0a9f4a&limit=20 in 328ms.
+🤖 CYBORG 🤖 2026-12-14T20:10:05,544 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-14T20:10:05,546 [scenario=SkillsApiTest.skillDescription_canBeAbsent] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-14T20:10:05,554 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-14T20:10:05,560 [scenario=SkillsApiTest.skillDescription_canBeAbsent] INFO  [QUEST] - The quest of 'skillDescription_canBeAbsent(Quest, SkillDraft)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.
