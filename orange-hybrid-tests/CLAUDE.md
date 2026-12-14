@@ -119,3 +119,7 @@ If `AI-SETUP.md` exists at the repository root, it lists the one-time steps ever
 - ROA dependencies come from GitHub Packages; Maven authentication belongs in the developer's `settings.xml`, as described in `README.md`.
 
 <!-- END AI CONFIG: repo-memory -->
+
+## Browser behind the site gate
+
+The `chrome-devtools` server connects to the developer's own debug Chrome on `http://127.0.0.1:9222`, which has passed the HTTP Basic site gate. The setup is in `AI-SETUP.md` under "Browser exploration behind the site gate". When a browser tool cannot connect, tell the developer to start that Chrome. Never put the gate credentials in a URL or a tool call.

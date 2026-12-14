@@ -111,3 +111,45 @@ GitHub's remote MCP server (github/github-mcp-server) with the repos, issues, pu
 - Not sure what is missing: ask the assistant. It is told about this file.
 
 <!-- END AI CONFIG: ccs-ai-developer-setup-codex -->
+
+# Browser exploration behind the site gate
+
+The whole test server sits behind an HTTP Basic site gate. `chrome-devtools-mcp`
+has no option for Basic credentials, so the headless Chrome it starts from the
+committed `.mcp.json` gets 401 on every page. Each developer instead points the
+server at a Chrome they start themselves and pass the gate in once.
+
+Never put the gate credentials in a URL (`https://user:password@host/...`) or
+hand them to the assistant: the password would end up in the conversation and
+the tool logs.
+
+**Once per machine:** add a personal `chrome-devtools` entry. It is stored in
+your own `~/.claude.json` (local scope, never committed) and replaces the
+project's entry of the same name, for you only. Run the command in the
+`orange-hybrid-tests` folder:
+
+```
+claude mcp add -s local chrome-devtools -- npx -y chrome-devtools-mcp@latest --browserUrl=http://127.0.0.1:9222 --no-usage-statistics --no-performance-crux
+```
+
+Remove it with `claude mcp remove chrome-devtools -s local`. Codex users add
+the same arguments to their personal Codex configuration.
+
+**Each session, before asking the assistant to explore:**
+
+1. Start Chrome with remote debugging on a throwaway profile. Remote debugging
+   refuses the default profile, and a throwaway one keeps your own browsing
+   data away from the assistant:
+
+   ```
+   & "C:\Program Files\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 --user-data-dir="$env:TEMP\orangehrm-explorer" https://78-18-4-18.sslip.io/web/index.php
+   ```
+
+2. Type the site-gate username and password (`ORANGEHRM_SITE_USER` /
+   `ORANGEHRM_SITE_PASSWORD`) into Chrome's sign-in dialog. Chrome keeps them
+   until it closes.
+3. Leave that window open. The assistant signs in to OrangeHRM itself with a
+   test account.
+
+The browser is visible, not headless. If a browser tool fails with a
+connection error, Chrome is not running on port 9222: start it as in step 1.

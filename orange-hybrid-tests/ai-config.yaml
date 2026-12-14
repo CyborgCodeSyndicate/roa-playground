@@ -85,7 +85,8 @@ mcp:
     openapi:
       enabled: true
       # Required.
-      specUrl: replace-me
+      # A checked-in copy: the live spec sits behind the HTTP Basic site gate, which the server cannot pass.
+      specUrl: docs/api/openapi.json
 
 # ---------------------------------------------------------------------------
 # Code host and branching (every plugin)
