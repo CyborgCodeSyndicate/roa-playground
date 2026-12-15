@@ -6,6 +6,7 @@ import io.cyborgcode.roa.ui.selenium.TabUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import java.util.function.Consumer;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public enum TabFields implements TabUiElement {
@@ -36,6 +37,10 @@ public enum TabFields implements TabUiElement {
 
    @Override
    public Consumer<SmartWebDriver> before() {
-      return driver -> driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+      return driver -> {
+         var tab = driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(locator));
+         ((JavascriptExecutor) driver.getOriginal())
+               .executeScript("arguments[0].scrollIntoView({block: 'center', inline: 'nearest'});", tab);
+      };
    }
 }
