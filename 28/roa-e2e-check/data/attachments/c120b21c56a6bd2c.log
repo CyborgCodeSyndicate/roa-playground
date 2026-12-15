@@ -1,0 +1,18 @@
+🤖 CYBORG 🤖 2026-12-15T13:23:56,655 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest: 'skillSearch_matchesClassService(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T13:23:56,668 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T13:23:56,677 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-15T13:23:57,227 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 545ms.
+🤖 CYBORG 🤖 2026-12-15T13:23:57,245 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-15T13:23:57,251 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-15T13:23:58,048 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 792ms.
+🤖 CYBORG 🤖 2026-12-15T13:23:58,058 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-15T13:23:58,063 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T13:23:58,070 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-6f1a6b61-10d4-47d6-aaf4-8af8477fb1e9}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T13:23:58,077 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6f1a6b61-10d4-47d6-aaf4-8af8477fb1e9.
+🤖 CYBORG 🤖 2026-12-15T13:23:58,626 [scenario=SequentialApiTest.skillSearch_matchesClassService] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6f1a6b61-10d4-47d6-aaf4-8af8477fb1e9 in 545ms.
+🤖 CYBORG 🤖 2026-12-15T13:23:58,633 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T13:23:58,647 [scenario=SequentialApiTest.skillSearch_matchesClassService] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T13:23:58,678 [scenario=SequentialApiTest.skillSearch_matchesClassService] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-15T13:23:58,870 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T13:23:58,873 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T13:23:58,884 [scenario=SequentialApiTest.skillSearch_matchesClassService] INFO  [QUEST] - The quest of 'skillSearch_matchesClassService(Quest)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.
