@@ -33,6 +33,11 @@ on:
         required: false
         type: boolean
         default: false
+      useDbTunnel:
+        description: Open the required SSH tunnel (disable only for tests without database access)
+        required: false
+        type: boolean
+        default: true
 
 jobs:
   run:
@@ -50,6 +55,11 @@ jobs:
       junit_threads_per_job: 2
       use_grid: ${{ inputs.useGrid }}
       github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
+      ssh_tunnel_host: ${{ inputs.useDbTunnel && '78.18.4.18' || '' }}
+      ssh_tunnel_user: tunnel
+      ssh_tunnel_forwards: '3307:127.0.0.1:3306'
+      ssh_tunnel_key_secret: ORANGEHRM_DB_SSH_KEY
+      ssh_tunnel_known_hosts: ${{ vars.ORANGEHRM_DB_SSH_KNOWN_HOSTS }}
       mvn_secret_test_args: |
         username=ORANGEHRM_ADMIN_USER
         password=ORANGEHRM_ADMIN_PASSWORD
