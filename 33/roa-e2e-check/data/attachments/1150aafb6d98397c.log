@@ -1,0 +1,51 @@
+🤖 CYBORG 🤖 2026-12-15T16:16:51,523 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest: 'skillLifecycle_updatesAndRemovesOwnedSkill(Quest, SkillDraft, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T16:16:51,525 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T16:16:51,563 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T16:16:51,565 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T16:16:51,572 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,040 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 464ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,046 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:16:52,048 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:16:52,050 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,052 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T16:16:52,063 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {id=355}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T16:16:52,066 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,576 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355 in 507ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,580 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:16:52,581 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,583 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,584 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-15T16:16:52,787 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {id=355}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T16:16:52,790 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355.
+🤖 CYBORG 🤖 2026-12-15T16:16:53,239 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355 in 446ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:53,243 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:16:53,255 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:16:53,256 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: ROA-d5795bac-e498-4928-86ea-c9ddd032b11d, Actual: ROA-d5795bac-e498-4928-86ea-c9ddd032b11d)
+🤖 CYBORG 🤖 2026-12-15T16:16:53,258 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Updated by the ROA Playground test that created it. ROA-d5795bac-e498-4928-86ea-c9ddd032b11d, Actual: Updated by the ROA Playground test that created it. ROA-d5795bac-e498-4928-86ea-c9ddd032b11d)
+🤖 CYBORG 🤖 2026-12-15T16:16:53,266 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {id=355}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T16:16:53,268 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355.
+🤖 CYBORG 🤖 2026-12-15T16:16:53,714 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/355 in 444ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:53,724 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-15T16:16:53,736 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T16:16:54,207 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 468ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:54,210 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:16:54,212 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:16:54,216 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T16:16:54,218 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d.
+🤖 CYBORG 🤖 2026-12-15T16:16:54,663 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d in 443ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:54,666 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:16:54,678 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:16:54,679 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: EMPTY (Expected: true, Actual: [])
+🤖 CYBORG 🤖 2026-12-15T16:16:54,680 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-15T16:16:54,681 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T16:16:54,682 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T16:16:54,683 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-15T16:16:54,717 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T16:16:54,719 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T16:16:54,724 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T16:16:54,728 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d&limit=20.
+🤖 CYBORG 🤖 2026-12-15T16:16:55,190 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-d5795bac-e498-4928-86ea-c9ddd032b11d&limit=20 in 459ms.
+🤖 CYBORG 🤖 2026-12-15T16:16:55,195 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:16:55,197 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:16:55,205 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-15T16:16:55,208 [scenario=SkillsApiTest.skillLifecycle_updatesAndRemovesOwnedSkill] INFO  [QUEST] - The quest of 'skillLifecycle_updatesAndRemovesOwnedSkill(Quest, SkillDraft, Late)' has concluded with glory. Status: SUCCESS. Duration: 3 seconds.
