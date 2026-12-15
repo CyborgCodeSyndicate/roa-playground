@@ -1,0 +1,1 @@
+QueryResponse(rows=[{country_count=239}])
