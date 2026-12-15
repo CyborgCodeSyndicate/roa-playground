@@ -1,5 +1,5 @@
 name: ROA validation
-run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.parentVersion || 'project POM' }}
+run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.useGrid && 'Grid' || 'Chrome' }} / ${{ inputs.parentVersion || 'project POM' }}
 
 permissions:
   contents: write
@@ -28,6 +28,11 @@ on:
         required: false
         type: string
         default: ''
+      useGrid:
+        description: Use Selenium Grid (interception requires a local Chrome session)
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   run:
@@ -43,7 +48,7 @@ jobs:
       max_methods_per_job: 4
       max_runners: 2
       junit_threads_per_job: 2
-      use_grid: false
+      use_grid: ${{ inputs.useGrid }}
       github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
       mvn_secret_test_args: |
         username=ORANGEHRM_ADMIN_USER
