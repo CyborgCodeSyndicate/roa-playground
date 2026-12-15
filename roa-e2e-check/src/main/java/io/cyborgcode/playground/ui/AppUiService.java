@@ -2,6 +2,7 @@ package io.cyborgcode.playground.ui;
 
 import io.cyborgcode.playground.ui.elements.Screens;
 import io.cyborgcode.playground.ui.functions.SharedUiFunctions;
+import io.cyborgcode.playground.ui.interceptor.OrangeRequests;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.service.fluent.AccordionServiceFluent;
@@ -40,6 +41,10 @@ public class AppUiService extends UiServiceFluent<AppUiService> {
       return SharedUiFunctions.open(this, getDriver(), screen);
    }
 
+   public AppUiService open(Screens screen, int id) {
+      return SharedUiFunctions.open(this, getDriver(), screen, id);
+   }
+
    public AppUiService openMobile(Screens screen) {
       return SharedUiFunctions.openMobile(this, getDriver(), screen);
    }
@@ -50,6 +55,10 @@ public class AppUiService extends UiServiceFluent<AppUiService> {
 
    public AppUiService awaitSkillList() {
       return SharedUiFunctions.awaitSkillList(this, getDriver());
+   }
+
+   public AppUiService awaitInterceptedResponse(OrangeRequests request, int id) {
+      return SharedUiFunctions.awaitInterceptedResponse(this, getDriver(), quest.getStorage(), request, id);
    }
 
    public AppUiService awaitSkillName(String name) {

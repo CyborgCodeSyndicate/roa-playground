@@ -2,14 +2,16 @@ package io.cyborgcode.playground.api;
 
 import static io.cyborgcode.playground.api.ApiAssertions.body;
 import static io.cyborgcode.playground.api.ApiAssertions.status;
-import static io.cyborgcode.playground.api.AppEndpoints.EMPLOYEE_COUNT;
-import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.COUNT;
+import static io.cyborgcode.playground.api.AppEndpoints.LIST_SKILLS;
+import static io.cyborgcode.playground.api.AppEndpoints.NAME_FILTER;
+import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.TOTAL;
 import static io.cyborgcode.playground.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import io.cyborgcode.playground.api.authentication.OrangeApiLogin;
+import io.cyborgcode.playground.data.creator.DataCreatorFunctions;
 import io.cyborgcode.playground.ui.authentication.AdminCredentials;
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
@@ -28,24 +30,30 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 @Execution(ExecutionMode.SAME_THREAD)
 class SequentialApiTest extends BaseQuestSequential {
    private int beforeCount;
+   private String searchName;
 
    @Override
    protected void beforeAll(Services services) {
       AdminCredentials credentials = new AdminCredentials();
       RestService api = services.service(RestServiceFluent.class, RestService.class);
       api.authenticate(credentials.username(), credentials.password(), OrangeApiLogin.class);
-      beforeCount = employeeCount(api);
+      searchName = DataCreatorFunctions.newSkill().getName();
+      beforeCount = skillCount(api);
+      assertEquals(0, beforeCount);
    }
 
    @Test
    @Regression
    @Description(
-         "An independent Quest sees the same employee count as the ROA sequential class service.")
+         "An independent Quest and the sequential class service find no skill matching this test's unique name.")
    @AuthenticateViaApi(credentials = AdminCredentials.class, type = OrangeApiLogin.class)
-   void employeeCount_matchesClassService(Quest quest) {
+   void skillSearch_matchesClassService(Quest quest) {
       quest
             .use(RING_OF_API)
-            .requestAndValidate(EMPLOYEE_COUNT, status(SC_OK), body(COUNT, IS, beforeCount))
+            .requestAndValidate(
+                  LIST_SKILLS.withQueryParam(NAME_FILTER, searchName),
+                  status(SC_OK),
+                  body(TOTAL, IS, beforeCount))
             .drop()
             .complete();
    }
@@ -53,12 +61,12 @@ class SequentialApiTest extends BaseQuestSequential {
    @Override
    protected void afterAll(Services services) {
       assertEquals(
-            beforeCount, employeeCount(services.service(RestServiceFluent.class, RestService.class)));
+            beforeCount, skillCount(services.service(RestServiceFluent.class, RestService.class)));
    }
 
-   private static int employeeCount(RestService api) {
-      var response = api.request(EMPLOYEE_COUNT);
+   private int skillCount(RestService api) {
+      var response = api.request(LIST_SKILLS.withQueryParam(NAME_FILTER, searchName));
       assertEquals(SC_OK, response.statusCode());
-      return response.jsonPath().getInt(COUNT.getJsonPath());
+      return response.jsonPath().getInt(TOTAL.getJsonPath());
    }
 }

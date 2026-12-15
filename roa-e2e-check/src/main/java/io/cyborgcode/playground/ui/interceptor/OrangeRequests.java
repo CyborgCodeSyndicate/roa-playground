@@ -13,8 +13,6 @@ public enum OrangeRequests implements DataIntercept<OrangeRequests> {
       private Data() {}
    }
 
-   public static final String TOTAL_PATH = "$.meta.total";
-
    private final String path;
 
    OrangeRequests(String path) {

@@ -7,14 +7,14 @@ public enum DataCreator implements DataForge<DataCreator> {
    SKILL(DataCreatorFunctions::newSkill),
    SECOND_SKILL(DataCreatorFunctions::newSkill),
    LATE_SKILL_DESCRIPTION(DataCreatorFunctions::lateDescription),
-   INTERCEPTED_TOTAL(DataCreatorFunctions::interceptedTotal),
+   INTERCEPTED_SKILL_NAME(DataCreatorFunctions::interceptedSkillName),
    EMPLOYEES(DataCreatorFunctions::employees);
 
    public static final class Data {
       public static final String SKILL = "SKILL";
       public static final String SECOND_SKILL = "SECOND_SKILL";
       public static final String LATE_SKILL_DESCRIPTION = "LATE_SKILL_DESCRIPTION";
-      public static final String INTERCEPTED_TOTAL = "INTERCEPTED_TOTAL";
+      public static final String INTERCEPTED_SKILL_NAME = "INTERCEPTED_SKILL_NAME";
       public static final String EMPLOYEES = "EMPLOYEES";
 
       private Data() {}

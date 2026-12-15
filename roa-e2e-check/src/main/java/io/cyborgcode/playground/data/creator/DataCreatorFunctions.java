@@ -32,13 +32,17 @@ public final class DataCreatorFunctions {
       return Data.testData().updatedDescription() + " " + previous;
    }
 
-   public static Integer interceptedTotal() {
+   public static String interceptedSkillName() {
+      Integer id = QuestHolder.get().getStorage().get(
+            DataExtractorsApi.responseBodyExtraction(AppEndpoints.CREATE_SKILL, ApiResponsesJsonPaths.ID.getJsonPath()),
+            Integer.class);
       return QuestHolder.get()
             .getStorage()
             .get(
                   DataExtractorsUi.responseBodyExtraction(
-                        OrangeRequests.SKILLS.urlPrefix(), OrangeRequests.TOTAL_PATH),
-                  Integer.class);
+                        OrangeRequests.SKILLS.urlPrefix() + "/" + id,
+                        ApiResponsesJsonPaths.NAME.getJsonPath()),
+                  String.class);
    }
 
    public static EmployeePair employees() {

@@ -8,6 +8,10 @@ import io.cyborgcode.playground.ui.elements.InputFields;
 import io.cyborgcode.playground.ui.elements.Screens;
 import io.cyborgcode.playground.ui.elements.SkillDialog;
 import io.cyborgcode.playground.ui.elements.Tables;
+import io.cyborgcode.playground.ui.interceptor.OrangeRequests;
+import io.cyborgcode.roa.framework.storage.Storage;
+import io.cyborgcode.roa.ui.components.interceptor.ApiResponse;
+import io.cyborgcode.roa.ui.storage.StorageKeysUi;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import java.util.List;
 import org.openqa.selenium.By;
@@ -29,6 +33,24 @@ public final class SharedUiFunctions {
       ui.open(screen);
       driver.manage().window().setSize(new Dimension(515, 900));
       return ui.getNavigation().refresh();
+   }
+
+   public static AppUiService open(AppUiService ui, SmartWebDriver driver, Screens screen, int id) {
+      ui.getNavigation().navigate(getUiConfig().baseUrl() + screen.path() + "/" + id);
+      driver.manage().window().setSize(AppUiService.DESKTOP_SIZE);
+      return ui;
+   }
+
+   @SuppressWarnings("unchecked")
+   public static AppUiService awaitInterceptedResponse(
+         AppUiService ui, SmartWebDriver driver, Storage storage, OrangeRequests request, int id) {
+      String prefix = request.urlPrefix() + "/" + id;
+      driver.getWait().until(ignored -> {
+         List<ApiResponse> responses = storage.sub(StorageKeysUi.UI).get(StorageKeysUi.RESPONSES, List.class);
+         return responses != null && responses.stream()
+               .anyMatch(response -> response.getUrl().startsWith(prefix) && response.getBody() != null);
+      });
+      return ui;
    }
 
    public static AppUiService awaitScreen(AppUiService ui, SmartWebDriver driver, Screens screen) {
