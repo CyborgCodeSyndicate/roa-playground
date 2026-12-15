@@ -1,0 +1,17 @@
+🤖 CYBORG 🤖 2026-12-15T12:47:03,059 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest: 'employeeCount_matchesClassService(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:47:03,080 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:47:03,090 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-15T12:47:03,495 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 399ms.
+🤖 CYBORG 🤖 2026-12-15T12:47:03,516 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-15T12:47:03,521 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-15T12:47:04,154 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 627ms.
+🤖 CYBORG 🤖 2026-12-15T12:47:04,163 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-15T12:47:04,168 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:47:04,178 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/count.
+🤖 CYBORG 🤖 2026-12-15T12:47:04,618 [scenario=SequentialApiTest.employeeCount_matchesClassService] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/count in 435ms.
+🤖 CYBORG 🤖 2026-12-15T12:47:04,626 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:47:04,640 [scenario=SequentialApiTest.employeeCount_matchesClassService] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:47:04,670 [scenario=SequentialApiTest.employeeCount_matchesClassService] VALIDATION [QUEST] - ✘ Validation failed: IS (Expected: 6, Actual: 5)
+🤖 CYBORG 🤖 2026-12-15T12:47:04,889 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:47:04,892 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T12:47:04,931 [scenario=SequentialApiTest.employeeCount_matchesClassService] INFO  [QUEST] - The quest of 'employeeCount_matchesClassService(Quest)' has ended in defeat. Status: FAILED. Duration: 1 seconds.
