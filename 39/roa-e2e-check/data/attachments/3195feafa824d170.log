@@ -1,0 +1,48 @@
+🤖 CYBORG 🤖 2026-12-15T17:13:54,644 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T17:13:54,938 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest: 'skillEditor_interceptsOwnedSkillName(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T17:13:54,959 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T17:13:57,586 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T17:13:57,623 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T17:13:57,626 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T17:13:57,633 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T17:13:57,951 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 313ms.
+🤖 CYBORG 🤖 2026-12-15T17:13:57,953 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T17:13:57,954 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T17:13:57,961 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T17:13:59,033 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: Validating API requests containing: /api/v2/admin/skills have correct status: 2 (Expected: true, Actual: true)
+🤖 CYBORG 🤖 2026-12-15T17:13:59,067 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,097 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,098 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,197 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,207 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,208 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,208 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,209 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T17:13:59,212 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Prepared RequestSpecification with pathParams: {id=452}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T17:13:59,216 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/452.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,545 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/452 in 327ms.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,547 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T17:13:59,553 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T17:13:59,553 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3, Actual: ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3)
+🤖 CYBORG 🤖 2026-12-15T17:13:59,554 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,554 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T17:13:59,637 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,639 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-15T17:13:59,647 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T17:13:59,648 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T17:13:59,650 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T17:13:59,658 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3&limit=20.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,965 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3&limit=20 in 305ms.
+🤖 CYBORG 🤖 2026-12-15T17:13:59,968 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T17:13:59,968 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T17:13:59,977 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T17:14:00,288 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 309ms.
+🤖 CYBORG 🤖 2026-12-15T17:14:00,290 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T17:14:00,291 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T17:14:00,293 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T17:14:00,294 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3&limit=20.
+🤖 CYBORG 🤖 2026-12-15T17:14:00,621 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-32becd89-5044-4aaa-bbbc-9e10c424d9c3&limit=20 in 326ms.
+🤖 CYBORG 🤖 2026-12-15T17:14:00,623 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T17:14:00,624 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T17:14:00,629 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-15T17:14:00,631 [scenario=RequestInterceptionTest.skillEditor_interceptsOwnedSkillName] INFO  [QUEST] - The quest of 'skillEditor_interceptsOwnedSkillName(Quest, Late)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

@@ -1,0 +1,1 @@
+https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-431dbf46-37d7-4dac-924d-9acf8628c173
