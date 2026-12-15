@@ -1,0 +1,23 @@
+🤖 CYBORG 🤖 2026-12-15T16:45:40,276 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T16:45:40,712 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest: 'leaveTypeForm_changesRadioAndCanReturnThroughMenu(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T16:45:40,717 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T16:45:43,164 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T16:45:43,987 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Checking if radio button with locator By.cssSelector: .oxd-radio-wrapper input[type=radio][value=false] is selected for radio component OXD_RADIO
+🤖 CYBORG 🤖 2026-12-15T16:45:44,070 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:45:44,073 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:45:44,082 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Selecting radio button with locator By.cssSelector: .oxd-radio-wrapper input[type=radio][value=true] for radio component OXD_RADIO
+🤖 CYBORG 🤖 2026-12-15T16:45:59,451 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Checking if radio button with locator By.cssSelector: .oxd-radio-wrapper input[type=radio][value=true] is selected for radio component OXD_RADIO
+🤖 CYBORG 🤖 2026-12-15T16:45:59,471 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:45:59,474 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:45:59,481 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Checking if radio button with locator By.cssSelector: .oxd-radio-wrapper input[type=radio][value=false] is selected for radio component OXD_RADIO
+🤖 CYBORG 🤖 2026-12-15T16:45:59,501 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:45:59,504 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:45:59,507 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-form button[type=button].oxd-button--ghost
+🤖 CYBORG 🤖 2026-12-15T16:45:59,836 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Selecting items /dashboard/index from list OXD_LIST using locator By.cssSelector: aside ul.oxd-main-menu
+🤖 CYBORG 🤖 2026-12-15T16:46:00,764 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] STEP  [UI] - Checking if items /dashboard/index are selected in list OXD_LIST using locator By.cssSelector: aside ul.oxd-main-menu
+🤖 CYBORG 🤖 2026-12-15T16:46:01,437 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:46:01,440 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:46:01,442 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T16:46:01,444 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T16:46:01,538 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:46:01,544 [scenario=OrangeControlsTest.leaveTypeForm_changesRadioAndCanReturnThroughMenu] INFO  [QUEST] - The quest of 'leaveTypeForm_changesRadioAndCanReturnThroughMenu(Quest)' has concluded with glory. Status: SUCCESS. Duration: 21 seconds.

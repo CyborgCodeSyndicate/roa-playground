@@ -1,0 +1,18 @@
+🤖 CYBORG 🤖 2026-12-15T16:52:14,169 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [QUEST] - The quest: 'employeeCount_remainsAvailableAfterHook(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T16:52:14,193 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T16:52:14,199 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-15T16:52:14,796 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 595ms.
+🤖 CYBORG 🤖 2026-12-15T16:52:14,810 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-15T16:52:14,813 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-15T16:52:15,629 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 813ms.
+🤖 CYBORG 🤖 2026-12-15T16:52:15,634 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-15T16:52:15,636 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:52:15,638 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:52:15,643 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/count.
+🤖 CYBORG 🤖 2026-12-15T16:52:16,225 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/count in 580ms.
+🤖 CYBORG 🤖 2026-12-15T16:52:16,229 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T16:52:16,238 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T16:52:16,239 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] VALIDATION [QUEST] - ✔ Validation passed: GREATER_THAN (Expected: -1, Actual: 4)
+🤖 CYBORG 🤖 2026-12-15T16:52:16,240 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T16:52:16,241 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T16:52:16,244 [scenario=ApiHooksTest.employeeCount_remainsAvailableAfterHook] INFO  [QUEST] - The quest of 'employeeCount_remainsAvailableAfterHook(Quest)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.
