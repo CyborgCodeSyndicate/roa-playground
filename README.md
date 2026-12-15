@@ -1,6 +1,6 @@
 # ROA Playground
 
-`roa-e2e-check` is the Maven module for validating ROA against OrangeHRM 5.9.1. It uses Java 27 and contains UI, API, database, and combined scenarios. Add future modules to the root POM.
+`roa-e2e-check` is the Maven module for validating ROA against OrangeHRM 5.9.1. It runs on JDK 27, compiles with Java 17 syntax and APIs, and contains UI, API, database, and combined scenarios. Add future modules to the root POM.
 
 - [ROA feature coverage](docs/coverage.md)
 - [Implementation and verification plan](docs/implementation-plan.md)
@@ -46,7 +46,7 @@ The team deployment's database is private. The team guide describes its authoriz
 
 Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Both currently use the protected `orangehrm-shared` GitHub environment. The default run includes all 22 tests, opens the database tunnel, and allows at most four concurrent tests: two workers with two JUnit threads each. Runs are serialized to preserve that limit across workflow invocations.
 
-The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/rc/december-2026) owns discovery, fan-out, Grid, SSH forwarding, and Allure reporting. `mvn_secret_test_args` maps Maven properties to existing individual GitHub Secrets. Values are resolved in the worker and passed as separate `-D` arguments. Maven package credentials retain their existing inputs.
+The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/rc/december-2026) owns discovery, fan-out, Grid, and Allure reporting. Playground's `.github/actions/roa-project-setup` action owns SSH forwarding and optional snapshot-parent selection, through the shared workflow's optional project setup hook. `mvn_secret_test_args` maps Maven properties to existing individual GitHub Secrets. Values are resolved in the worker and passed as separate `-D` arguments. Maven package credentials retain their existing inputs.
 
 The protected environment holds the four application/proxy secrets, `ORANGEHRM_DB_HOST`, `ORANGEHRM_DB_PORT`, `ORANGEHRM_DB_NAME`, `ORANGEHRM_DB_USER`, `ORANGEHRM_DB_PASSWORD`, and `ORANGEHRM_DB_SSH_KEY`. The repository variable `ORANGEHRM_DB_SSH_KNOWN_HOSTS` pins the server host key. Each worker loads its private key into a temporary SSH agent and closes the tunnel after execution.
 

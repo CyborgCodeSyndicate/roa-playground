@@ -57,7 +57,8 @@ jobs:
     with:
       kind: ui
       project_module: roa-e2e-check
-      parent_version: ${{ inputs.parentVersion }}
+      project_setup: true
+      project_setup_config: ${{ toJSON(inputs) }}
       java_version: '27'
       test_profiles: e2e,${{ inputs.environment }}
       tags_include: ${{ inputs.tagsInclude }}
@@ -68,11 +69,6 @@ jobs:
       mvn_extra_test_args: -Dbrowser.type=${{ inputs.browserType }}
       use_grid: ${{ inputs.useGrid }}
       github_environment: orangehrm-shared
-      ssh_tunnel_host: ${{ inputs.useDbTunnel && '78.18.4.18' || '' }}
-      ssh_tunnel_user: tunnel
-      ssh_tunnel_forwards: '3307:127.0.0.1:3306'
-      ssh_tunnel_key_secret: ORANGEHRM_DB_SSH_KEY
-      ssh_tunnel_known_hosts: ${{ vars.ORANGEHRM_DB_SSH_KNOWN_HOSTS }}
       mvn_secret_test_args: |
         username=ORANGEHRM_ADMIN_USER
         password=ORANGEHRM_ADMIN_PASSWORD
