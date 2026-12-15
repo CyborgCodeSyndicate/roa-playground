@@ -21,6 +21,7 @@ import static org.apache.http.HttpStatus.SC_OK;
 import io.cyborgcode.playground.api.authentication.OrangeApiLogin;
 import io.cyborgcode.playground.data.cleaner.DataCleaner;
 import io.cyborgcode.playground.data.creator.DataCreator;
+import io.cyborgcode.playground.data.test_data.Data;
 import io.cyborgcode.playground.db.queries.SkillQueries;
 import io.cyborgcode.playground.ui.authentication.AdminCredentials;
 import io.cyborgcode.playground.ui.authentication.OrangeUiLogin;
@@ -68,7 +69,7 @@ class SkillPersistenceTest extends BaseQuest {
             .drop()
             .use(RING_OF_UI)
             .alert()
-            .validateValue(AlertFields.SAVED, "Success")
+            .validateValue(AlertFields.SAVED, Data.testData().successMessage())
             .awaitScreen(Screens.SKILLS)
             .table()
             .readTable(SKILLS, SKILL_NAME)

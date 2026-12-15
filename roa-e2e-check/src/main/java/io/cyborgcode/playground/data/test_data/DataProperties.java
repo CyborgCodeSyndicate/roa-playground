@@ -29,4 +29,7 @@ public interface DataProperties extends PropertyConfig {
 
    @Key("skill.required.message")
    String requiredMessage();
+
+   @Key("skill.success.message")
+   String successMessage();
 }
