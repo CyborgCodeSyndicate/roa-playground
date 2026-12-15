@@ -50,7 +50,7 @@ The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-w
 
 The protected environment holds the four application/proxy secrets, `ORANGEHRM_DB_HOST`, `ORANGEHRM_DB_PORT`, `ORANGEHRM_DB_NAME`, `ORANGEHRM_DB_USER`, `ORANGEHRM_DB_PASSWORD`, and `ORANGEHRM_DB_SSH_KEY`. The repository variable `ORANGEHRM_DB_SSH_KNOWN_HOSTS` pins the server host key. Each worker loads its private key into a temporary SSH agent and closes the tunnel after execution.
 
-For the explicit Grid subset, select `useGrid=true`, `tagsInclude=shared`, `tagsExclude=interception`, and `useDbTunnel=false`. Full runs use local Chrome on each runner because ROA interception requires `ChromeDriver`.
+The `browserType` choice selects ROA's `CHROME` or `EDGE` provider through `-Dbrowser.type`. For the explicit Grid subset, select `useGrid=true`, `tagsInclude=shared`, `tagsExclude=interception`, and `useDbTunnel=false`; the node image follows the browser choice. Default full runs use local Chrome on each runner because ROA interception requires `ChromeDriver`.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 

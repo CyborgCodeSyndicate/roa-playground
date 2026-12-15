@@ -1,5 +1,5 @@
 name: ROA validation
-run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.useGrid && 'Grid' || 'Chrome' }} / ${{ inputs.parentVersion || 'project POM' }}
+run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.browserType }}${{ inputs.useGrid && ' Grid' || '' }} / ${{ inputs.parentVersion || 'project POM' }}
 
 permissions:
   contents: write
@@ -37,6 +37,14 @@ on:
         required: false
         type: boolean
         default: false
+      browserType:
+        description: ROA browser provider (interception requires local Chrome)
+        required: true
+        type: choice
+        default: CHROME
+        options:
+          - CHROME
+          - EDGE
       useDbTunnel:
         description: Open the required SSH tunnel (disable only for tests without database access)
         required: false
@@ -57,6 +65,7 @@ jobs:
       max_methods_per_job: 4
       max_runners: 2
       junit_threads_per_job: 2
+      mvn_extra_test_args: -Dbrowser.type=${{ inputs.browserType }}
       use_grid: ${{ inputs.useGrid }}
       github_environment: orangehrm-shared
       ssh_tunnel_host: ${{ inputs.useDbTunnel && '78.18.4.18' || '' }}
@@ -75,7 +84,7 @@ jobs:
         db.default.username=ORANGEHRM_DB_USER
         db.default.password=ORANGEHRM_DB_PASSWORD
       grid_hub_image: selenium/hub:4.54.0
-      grid_node_image: selenium/node-chrome:4.54.0
+      grid_node_image: ${{ inputs.browserType == 'EDGE' && 'selenium/node-edge:4.54.0' || 'selenium/node-chrome:4.54.0' }}
       grid_node_max_sessions: 2
       pages_publish: true
     secrets: inherit
