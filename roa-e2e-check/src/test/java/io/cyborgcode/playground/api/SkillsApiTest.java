@@ -15,6 +15,7 @@ import static io.cyborgcode.playground.api.AppEndpoints.NAME_FILTER;
 import static io.cyborgcode.playground.api.AppEndpoints.OFFSET;
 import static io.cyborgcode.playground.api.AppEndpoints.UPDATE_SKILL;
 import static io.cyborgcode.playground.api.AppEndpoints.VALIDATE_PASSWORD;
+import static io.cyborgcode.playground.api.SkillAssertionTypes.MATCHES_CREATED_NAME;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.DESCRIPTION;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.ERROR_MESSAGE;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.ITEMS;
@@ -127,7 +128,7 @@ class SkillsApiTest extends BaseQuest {
             .validateResponse(
                   retrieve(StorageKeysApi.API, UPDATE_SKILL, Response.class),
                   status(SC_OK),
-                  body(NAME, IS, skill.getName()),
+                  body(NAME, MATCHES_CREATED_NAME, skill.getName()),
                   body(DESCRIPTION, IS, expectedDescription))
             .retryUntil(
                   RetryConditionApi.responseFieldEqualsTo(

@@ -4,10 +4,12 @@ import io.cyborgcode.playground.ui.components.OxdElements;
 import io.cyborgcode.playground.ui.types.InputType;
 import io.cyborgcode.roa.ui.annotations.ImplementationOfType;
 import io.cyborgcode.roa.ui.components.input.Input;
+import io.cyborgcode.roa.ui.selenium.locating.SmartFinder;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebElement;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 @ImplementationOfType(InputType.Data.OXD_INPUT)
 public final class OrangeInput extends OxdElements implements Input {
@@ -38,11 +40,13 @@ public final class OrangeInput extends OxdElements implements Input {
    }
 
    private String error(SmartWebElement element) {
-      return element
-            .findSmartElement(
-                  By.xpath(
-                        "ancestor::*[contains(@class,'oxd-input-group')][contains(@class,'oxd-input-field')][1]"))
-            .findSmartElement(ERROR)
+      SmartWebElement group = SmartFinder.findElementNoWrap(
+            element,
+            By.xpath(
+                  "ancestor::*[contains(@class,'oxd-input-group')][contains(@class,'oxd-input-field')][1]"));
+      return driver.getWait()
+            .until(ExpectedConditions.visibilityOfNestedElementsLocatedBy(group.getOriginal(), ERROR))
+            .get(0)
             .getText();
    }
 

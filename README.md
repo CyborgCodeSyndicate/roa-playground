@@ -18,27 +18,39 @@ Use JDK 27, Maven, Chrome, and an existing OrangeHRM instance. ROA creates the b
 | `db.default.username`, `db.default.password` | Standard ROA database credentials for an authorized test database. |
 | `db.default.host`, `db.default.port`, `db.default.name` | Standard ROA connection properties. Dev defaults to `127.0.0.1`, `3307`, and `orangehrm`. |
 
-Run the deployed UI and API subset using the staging profile:
+Open the authorized database tunnel in a separate PowerShell terminal:
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\orangehrm_db" -N -L 3307:127.0.0.1:3306 tunnel@78.18.4.18
+```
+
+Run all tests with the database credentials supplied through environment variables and Maven properties:
+
+```powershell
+mvn -pl roa-e2e-check -Pe2e,dev "-Ddb.default.username=$env:ORANGEHRM_DB_USER" "-Ddb.default.password=$env:ORANGEHRM_DB_PASSWORD" test
+```
+
+The `dev` and `staging` profiles currently address the same team deployment. They select their respective configuration and test-data files. Application and HTTP Basic credentials come from the environment variables listed above. No credentials are committed.
+
+The UI and API subset can also run without database access:
 
 ```text
 mvn -pl roa-e2e-check -Pe2e,staging -Dinclude.tags=shared test
 ```
 
-For a separate OrangeHRM 5.9.1 test instance, use the dev profile with an authorized test database account. Override the standard URL and database properties when its addresses differ from `config-dev.properties`:
-
-```text
-mvn -pl roa-e2e-check -Pe2e,dev -Dexclude.tags=interception test
-```
-
-The `interception` scenario uses the same ROA annotation and fluent service as the examples. ROA rc-3 requires local Chrome compatible with its CDP 148 binding for this scenario. It can be selected with `-Dinclude.tags=interception`. See the [coverage matrix](docs/coverage.md) for the verification status and limitations.
+The `interception` scenario uses the ROA annotation and fluent service from the examples. The current snapshot uses Selenium 4.54 and CDP 158. Interception requires a local Chrome session and can be selected with `-Dinclude.tags=interception`. See the [coverage matrix](docs/coverage.md) for results and boundaries.
 
 The team deployment's database is private. The team guide describes its authorized SSH access. Test changes are limited to each scenario's own fixtures.
 
 ## GitHub Actions
 
-Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. Dev requires a runner-reachable deployment and a `ROA_TEST_PROPERTIES` secret in `orangehrm-dev` with its standard ROA URL and credential properties. The workflow defaults to the `shared` tag.
+Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Both currently use the protected `orangehrm-shared` GitHub environment. The default run includes all 22 tests, opens the database tunnel, and allows at most four concurrent tests: two workers with two JUnit threads each. Runs are serialized to preserve that limit across workflow invocations.
 
-The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets) owns test discovery, fan-out, Grid, and Allure reporting. It reads the selected GitHub Secret as a JSON object and passes each entry as a separate Maven property. Maven package credentials use their existing inputs.
+The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/rc/december-2026) owns discovery, fan-out, Grid, SSH forwarding, and Allure reporting. `mvn_secret_test_args` maps Maven properties to existing individual GitHub Secrets. Values are resolved in the worker and passed as separate `-D` arguments. Maven package credentials retain their existing inputs.
+
+The protected environment holds the four application/proxy secrets, `ORANGEHRM_DB_HOST`, `ORANGEHRM_DB_PORT`, `ORANGEHRM_DB_NAME`, `ORANGEHRM_DB_USER`, `ORANGEHRM_DB_PASSWORD`, and `ORANGEHRM_DB_SSH_KEY`. The repository variable `ORANGEHRM_DB_SSH_KNOWN_HOSTS` pins the server host key. Each worker loads its private key into a temporary SSH agent and closes the tunnel after execution.
+
+For the explicit Grid subset, select `useGrid=true`, `tagsInclude=shared`, `tagsExclude=interception`, and `useDbTunnel=false`. Full runs use local Chrome on each runner because ROA interception requires `ChromeDriver`.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 

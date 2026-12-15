@@ -4,6 +4,10 @@ run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.useGrid && 'Gr
 permissions:
   contents: write
 
+concurrency:
+  group: roa-e2e-check
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
     inputs:
@@ -54,7 +58,7 @@ jobs:
       max_runners: 2
       junit_threads_per_job: 2
       use_grid: ${{ inputs.useGrid }}
-      github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
+      github_environment: orangehrm-shared
       ssh_tunnel_host: ${{ inputs.useDbTunnel && '78.18.4.18' || '' }}
       ssh_tunnel_user: tunnel
       ssh_tunnel_forwards: '3307:127.0.0.1:3306'

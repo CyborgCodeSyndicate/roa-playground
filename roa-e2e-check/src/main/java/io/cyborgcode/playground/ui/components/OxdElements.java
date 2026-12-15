@@ -1,6 +1,7 @@
 package io.cyborgcode.playground.ui.components;
 
 import io.cyborgcode.roa.ui.components.base.BaseComponent;
+import io.cyborgcode.roa.ui.selenium.locating.SmartFinder;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebElement;
 import java.util.Arrays;
@@ -18,7 +19,10 @@ public abstract class OxdElements extends BaseComponent {
    }
 
    protected List<SmartWebElement> findAll(SmartWebElement parent, By locator) {
-      return parent == null ? driver.findSmartElements(locator) : parent.findSmartElements(locator);
+      // Closed dropdowns and absent loaders have a valid empty collection.
+      return parent == null
+            ? SmartFinder.findElementsNoWrap(driver.getOriginal(), locator)
+            : SmartFinder.findElementsNoWrap(parent, locator);
    }
 
    protected SmartWebElement labeled(SmartWebElement parent, By locator, String label) {
