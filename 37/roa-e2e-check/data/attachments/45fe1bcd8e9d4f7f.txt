@@ -1,0 +1,1 @@
+https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-5f36cfa2-804a-44ae-a0e1-48e7a357d7f0&limit=1&offset=1

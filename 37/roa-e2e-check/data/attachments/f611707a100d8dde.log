@@ -1,0 +1,23 @@
+🤖 CYBORG 🤖 2026-12-15T16:59:31,310 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-15T16:59:31,481 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T16:59:38,336 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest: 'addEmployeeLoginToggle_canBeReversedBeforeSaving(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T16:59:38,348 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T16:59:41,009 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T16:59:41,442 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T16:59:41,546 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Clicking button using locator: By.cssSelector: button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T16:59:43,165 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T16:59:44,002 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Checking if toggle with locator By.cssSelector: .oxd-switch-wrapper input[type=checkbox] is activated for toggle component OXD_TOGGLE
+🤖 CYBORG 🤖 2026-12-15T16:59:44,115 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:59:44,156 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:59:44,168 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Activating toggle with locator By.cssSelector: .oxd-switch-wrapper input[type=checkbox] for toggle component OXD_TOGGLE
+🤖 CYBORG 🤖 2026-12-15T16:59:59,570 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Checking if toggle with locator By.cssSelector: .oxd-switch-wrapper input[type=checkbox] is activated for toggle component OXD_TOGGLE
+🤖 CYBORG 🤖 2026-12-15T16:59:59,593 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T16:59:59,596 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T16:59:59,607 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Deactivating toggle with locator By.cssSelector: .oxd-switch-wrapper input[type=checkbox] for toggle component OXD_TOGGLE
+🤖 CYBORG 🤖 2026-12-15T17:00:14,958 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Checking if toggle with locator By.cssSelector: .oxd-switch-wrapper input[type=checkbox] is activated for toggle component OXD_TOGGLE
+🤖 CYBORG 🤖 2026-12-15T17:00:14,985 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T17:00:14,991 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T17:00:14,995 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-form button[type=button].oxd-button--ghost
+🤖 CYBORG 🤖 2026-12-15T17:00:15,348 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T17:00:15,353 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T17:00:15,367 [scenario=OrangeControlsTest.addEmployeeLoginToggle_canBeReversedBeforeSaving] INFO  [QUEST] - The quest of 'addEmployeeLoginToggle_canBeReversedBeforeSaving(Quest)' has concluded with glory. Status: SUCCESS. Duration: 57 seconds.

@@ -1,0 +1,15 @@
+Processed Journey Data:
+-------------------
+Journey: EMPLOYEES
+  {
+    "first" : {
+      "firstName" : "Roa727e4559",
+      "lastName" : "Able",
+      "employeeId" : "727e4559A"
+    },
+    "second" : {
+      "firstName" : "Roa727e4559",
+      "lastName" : "Baker",
+      "employeeId" : "727e4559B"
+    }
+  }
