@@ -1,0 +1,21 @@
+🤖 CYBORG 🤖 2026-12-15T12:26:02,691 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T12:26:03,112 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest: 'skillsRequest_interceptsStatusAndBody(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:26:03,128 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T12:26:06,460 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:26:06,493 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T12:26:07,478 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] VALIDATION [QUEST] - ✘ Validation failed: Validating API requests containing: /api/v2/admin/skills have correct status: 2 (Expected: true, Actual: false)
+🤖 CYBORG 🤖 2026-12-15T12:26:07,594 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - Screenshot taken and stored for: soft_assert_failure_skillsRequest_interceptsStatusAndBody(Quest, Late)
+🤖 CYBORG 🤖 2026-12-15T12:26:07,597 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:26:07,598 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:26:07,625 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=1}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T12:26:07,629 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=1.
+🤖 CYBORG 🤖 2026-12-15T12:26:08,328 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=1 in 697ms.
+🤖 CYBORG 🤖 2026-12-15T12:26:08,332 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:26:08,342 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:26:08,344 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-15T12:26:08,345 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:26:08,346 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T12:26:08,351 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] ERROR [UI] - Unhandled exception during UI test execution (skillsRequest_interceptsStatusAndBody(Quest, Late)).
+🤖 CYBORG 🤖 2026-12-15T12:26:08,430 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - Screenshot taken and stored for: skillsRequest_interceptsStatusAndBody(Quest, Late)
+🤖 CYBORG 🤖 2026-12-15T12:26:08,526 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:26:08,531 [scenario=RequestInterceptionTest.skillsRequest_interceptsStatusAndBody] INFO  [QUEST] - The quest of 'skillsRequest_interceptsStatusAndBody(Quest, Late)' has ended in defeat. Status: FAILED. Duration: 5 seconds.

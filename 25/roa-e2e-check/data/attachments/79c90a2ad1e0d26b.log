@@ -1,0 +1,15 @@
+🤖 CYBORG 🤖 2026-12-15T12:24:21,305 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T12:24:21,763 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest: 'mobileBuzz_switchesBetweenPanels(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:24:21,768 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T12:24:24,099 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T12:24:25,130 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:24:25,133 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:24:25,225 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:24:25,228 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:24:25,247 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:24:25,249 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:24:26,310 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [UI] - Framework will try to handle the exception
+🤖 CYBORG 🤖 2026-12-15T12:24:26,318 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] ERROR [UI] - Unhandled exception during UI test execution (mobileBuzz_switchesBetweenPanels(Quest)).
+🤖 CYBORG 🤖 2026-12-15T12:24:26,349 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - Screenshot taken and stored for: mobileBuzz_switchesBetweenPanels(Quest)
+🤖 CYBORG 🤖 2026-12-15T12:24:26,446 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:24:26,450 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest of 'mobileBuzz_switchesBetweenPanels(Quest)' has ended in defeat. Status: FAILED. Duration: 5 seconds.

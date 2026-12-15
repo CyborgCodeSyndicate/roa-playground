@@ -1,0 +1,9 @@
+🤖 CYBORG 🤖 2026-12-15T12:23:06,753 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T12:23:07,162 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [QUEST] - The quest: 'locationCountry_selectsAndStoresOptions(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:23:07,169 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T12:23:09,671 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-15T12:23:09,700 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [DB] - Registered database driver for type: MARIADB
+🤖 CYBORG 🤖 2026-12-15T12:23:09,782 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] ERROR [UI] - Unhandled exception during UI test execution (locationCountry_selectsAndStoresOptions(Quest)).
+🤖 CYBORG 🤖 2026-12-15T12:23:09,914 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [QUEST] - Screenshot taken and stored for: locationCountry_selectsAndStoresOptions(Quest)
+🤖 CYBORG 🤖 2026-12-15T12:23:10,019 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:23:10,027 [scenario=OrangeControlsTest.locationCountry_selectsAndStoresOptions] INFO  [QUEST] - The quest of 'locationCountry_selectsAndStoresOptions(Quest)' has ended in defeat. Status: FAILED. Duration: 3 seconds.
