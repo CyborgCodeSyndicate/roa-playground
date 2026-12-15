@@ -1,0 +1,19 @@
+🤖 CYBORG 🤖 2026-12-15T14:29:07,417 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-15T14:29:07,557 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T14:29:18,287 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest: 'mobileBuzz_switchesBetweenPanels(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T14:29:18,297 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T14:29:20,946 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T14:29:21,162 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T14:29:21,225 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] STEP  [UI] - Clicking button using locator: By.cssSelector: button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T14:29:22,686 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T14:29:23,865 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T14:29:23,899 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T14:29:24,000 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T14:29:24,004 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T14:29:24,034 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T14:29:24,042 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T14:29:24,134 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T14:29:24,137 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T14:29:24,140 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T14:29:24,143 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T14:29:24,155 [scenario=OrangeWidgetsTest.mobileBuzz_switchesBetweenPanels] INFO  [QUEST] - The quest of 'mobileBuzz_switchesBetweenPanels(Quest)' has concluded with glory. Status: SUCCESS. Duration: 21 seconds.

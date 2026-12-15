@@ -1,0 +1,12 @@
+<html>
+  <head>
+    <meta charset="UTF-8"/>
+    <meta http-equiv="refresh" content="0;url='https://78-18-4-18.sslip.io/web/index.php/dashboard/index'"/>
+    <title>Redirecting to https://78-18-4-18.sslip.io/web/index.php/dashboard/index</title>
+  </head>
+  <body>
+
+        Redirecting to     <a shape="rect" href="https://78-18-4-18.sslip.io/web/index.php/dashboard/index">https://78-18-4-18.sslip.io/web/index.php/dashboard/index</a>
+.
+      </body>
+</html>
