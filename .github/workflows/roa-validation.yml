@@ -58,6 +58,8 @@ jobs:
       ref: ${{ github.sha }}
       kind: ui
       project_module: roa-e2e-check
+      isolate_project_module: true
+      maven_server_ids: github-roa-libraries,github-roa-plugins,github-pandora
       project_setup: true
       project_setup_config: |
         {
