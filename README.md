@@ -42,6 +42,8 @@ The `interception` scenario uses the ROA annotation and fluent service from the 
 
 The team deployment's database is private. The team guide describes its authorized SSH access. Test changes are limited to each scenario's own fixtures.
 
+`reporting.sensitive.keys=username` extends ROA's built-in credential masking in both environment configurations. Consumers can add comma-separated literal name fragments, such as `nationalId,x-api-key`, without changing ROA. Matching ignores case and applies to UI element names/locators, API diagnostics, and framework field/config reports. Normal input values remain visible; a one-off value can be marked with `insertSensitive(element, SensitiveData.of(value))`.
+
 ## GitHub Actions
 
 Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Both currently use the protected `orangehrm-shared` GitHub environment. The default run includes all 22 tests, opens the database tunnel, and allows at most four concurrent tests: two workers with two JUnit threads each. Runs are serialized to preserve that limit across workflow invocations.

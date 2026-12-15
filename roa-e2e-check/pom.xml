@@ -6,7 +6,7 @@
     <parent>
         <groupId>io.cyborgcode.roa</groupId>
         <artifactId>roa-parent</artifactId>
-        <version>0.0.0-SNAPSHOT-c8497783-49555740352</version>
+        <version>0.0.0-SNAPSHOT-628414fa-49624491635</version>
         <relativePath/>
     </parent>
     <groupId>io.cyborgcode.roa.usage</groupId>

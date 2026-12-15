@@ -6,6 +6,7 @@ import io.cyborgcode.playground.ui.elements.ButtonFields;
 import io.cyborgcode.playground.ui.elements.InputFields;
 import io.cyborgcode.playground.ui.elements.Screens;
 import io.cyborgcode.roa.ui.authentication.BaseLoginClient;
+import io.cyborgcode.roa.ui.components.input.SensitiveData;
 import io.cyborgcode.roa.ui.service.fluent.SuperUiServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
 import org.openqa.selenium.By;
@@ -25,7 +26,7 @@ public final class OrangeUiLogin extends BaseLoginClient {
       ui.getInputField()
             .insert(InputFields.USERNAME, username)
             .getInputField()
-            .insert(InputFields.PASSWORD, password)
+            .insertSensitive(InputFields.PASSWORD, SensitiveData.of(password))
             .getButtonField()
             .click(ButtonFields.LOGIN);
    }

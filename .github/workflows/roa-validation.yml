@@ -55,6 +55,7 @@ jobs:
   run:
     uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@rc/december-2026
     with:
+      ref: ${{ github.sha }}
       kind: ui
       project_module: roa-e2e-check
       project_setup: true

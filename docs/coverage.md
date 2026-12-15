@@ -1,6 +1,6 @@
 # ROA feature coverage
 
-The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, and OrangeHRM `v5.9.1`. Execution uses ROA snapshot `0.0.0-SNAPSHOT-c8497783-49555740352`, utilities snapshot `0.0.0-SNAPSHOT-4310192-49552954704`, and the shared workflow's `rc/december-2026` branch. ROA plugins remain at `1.0.0-rc-3`. The matrix maps public behavior to real application scenarios; library unit tests cover internal branches and error paths.
+The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, and OrangeHRM `v5.9.1`. Execution uses ROA snapshot `0.0.0-SNAPSHOT-628414fa-49624491635`, utilities snapshot `0.0.0-SNAPSHOT-4310192-49552954704`, and the shared workflow's `rc/december-2026` branch. ROA plugins remain at `1.0.0-rc-3`. The matrix maps public behavior to real application scenarios; library unit tests cover internal branches and error paths.
 
 | Capability | Reference | OrangeHRM evidence |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ The audit used the `main` branches of the [three example modules](https://github
 | Distributed JUnit method discovery, independent runners, Selenium remote | Shared workflows | `roa-validation.yml` delegates discovery and execution using method-level `shared` tags recognized by the splitter. |
 | Chrome and Edge provider selection | UI library factory and providers | Full suite uses Chrome. `SkillsUiTest` also passes locally with `-Dbrowser.type=EDGE`. The workflow exposes the provider and corresponding Grid image. |
 | Protected test data and SSH access | Shared workflow and deployed environment | Individual GitHub Secrets become Maven properties. Each worker uses a pinned SSH host key and temporary agent; database credentials stay outside committed properties. |
+| Configurable sensitive reporting | UI/API login and framework reports | `reporting.sensitive.keys=username` extends built-in credential masking from the target configuration. Password insertion also uses `SensitiveData`; ordinary skill names remain visible. Hard/soft sensitive input comparison failures are covered by library tests. |
 
 ## Environment and framework boundaries
 
@@ -59,6 +60,8 @@ Failures encountered during validation produced screenshots and filtered log att
 
 ## Verification
 
+The module compiles with Java 17 language and API compatibility and executes on JDK 27.
+
 | Target | Java | Result |
 | --- | --- | --- |
 | Team deployment, local `dev`, wrapped Chrome operations | Temurin 27.0.1.1 | 22 passed, zero failures, errors or skips. Includes the deployed database and interception. |
@@ -67,6 +70,6 @@ Failures encountered during validation produced screenshots and filtered log att
 | Team deployment, GitHub Chrome Grid | Temurin 27.0.1.1 | [9 passed across two workers](https://github.com/CyborgCodeSyndicate/roa-playground/actions/runs/49595942947). |
 | Team deployment, GitHub Edge Grid | Temurin 27.0.1.1 | [9 passed across two workers](https://github.com/CyborgCodeSyndicate/roa-playground/actions/runs/49593381462). |
 | Libraries' replacement E2E job | GitHub Actions | [Single-job validation passed](https://github.com/CyborgCodeSyndicate/roa-libraries/actions/runs/49598069825). Reads the successful Deploy artifact, dispatches Playground with that version, and propagates its result. |
-| Libraries reactor and quality gates | JDK 21 | 2,431 unit tests passed; one pre-existing disabled test. All 11 reactor projects and Checkstyle, JaCoCo and SpotBugs checks passed. |
+| Libraries reactor and quality gates | JDK 21 | 2,442 unit tests passed; one pre-existing disabled test. All 11 reactor projects and Checkstyle, JaCoCo and SpotBugs checks passed. |
 
-Final local and remote report audits scanned 3,693 report/log files with zero matches for the supplied passwords, encoded HTTP Basic credentials or CI private-key content. Snapshot publication used **Deploy** with `version_bump=none`, `use_rc=false` and all modules; ROA snapshots resolve from GitHub Packages. The third-party parent-editing plugin is pinned and skipped when the POM already selects the requested version.
+Final local and remote report audits scanned 3,693 report/log files with zero matches for the supplied passwords, encoded HTTP Basic credentials or CI private-key content. Snapshot publication used **Deploy** with `version_bump=none`, `use_rc=false` and all modules; ROA snapshots resolve from GitHub Packages. SSH and optional snapshot-parent selection live in Playground's project action. The public workflow provides an opt-in setup hook and never edits a consumer POM itself.
