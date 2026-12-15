@@ -1,4 +1,5 @@
 name: ROA validation
+run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.parentVersion || 'project POM' }}
 
 permissions:
   contents: write
@@ -17,31 +18,45 @@ on:
       tagsInclude:
         description: JUnit tags to include
         required: false
-        default: shared
+        default: ''
       tagsExclude:
         description: JUnit tags to exclude
         required: false
-        default: interception
+        default: ''
+      parentVersion:
+        description: Optional exact ROA parent snapshot to validate
+        required: false
+        type: string
+        default: ''
 
 jobs:
   run:
-    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@orangehrm-test-secrets
+    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@rc/december-2026
     with:
       kind: ui
       project_module: roa-e2e-check
+      parent_version: ${{ inputs.parentVersion }}
       java_version: '27'
       test_profiles: e2e,${{ inputs.environment }}
       tags_include: ${{ inputs.tagsInclude }}
       tags_exclude: ${{ inputs.tagsExclude }}
       max_methods_per_job: 4
+      max_runners: 2
+      junit_threads_per_job: 2
+      use_grid: false
       github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
       mvn_secret_test_args: |
         username=ORANGEHRM_ADMIN_USER
         password=ORANGEHRM_ADMIN_PASSWORD
         site.username=ORANGEHRM_SITE_USER
         site.password=ORANGEHRM_SITE_PASSWORD
-      grid_hub_image: selenium/hub:4.44.0
-      grid_node_image: selenium/node-chrome:4.44.0
-      grid_node_max_sessions: 3
+        db.default.host=ORANGEHRM_DB_HOST
+        db.default.port=ORANGEHRM_DB_PORT
+        db.default.name=ORANGEHRM_DB_NAME
+        db.default.username=ORANGEHRM_DB_USER
+        db.default.password=ORANGEHRM_DB_PASSWORD
+      grid_hub_image: selenium/hub:4.54.0
+      grid_node_image: selenium/node-chrome:4.54.0
+      grid_node_max_sessions: 2
       pages_publish: true
     secrets: inherit
