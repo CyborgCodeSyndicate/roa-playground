@@ -1,0 +1,47 @@
+🤖 CYBORG 🤖 2026-12-15T12:56:12,935 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest: 'skillValidation_rejectsMissingName(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:56:12,938 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:56:12,945 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-15T12:56:13,373 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 424ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:13,388 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-15T12:56:13,391 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,077 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 683ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,083 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-15T12:56:14,109 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T12:56:14,111 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:56:14,117 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,517 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 398ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,521 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:14,523 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:56:14,531 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:56:14,537 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,947 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 422 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 407ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:14,952 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:14,960 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 422, Actual: 422)
+🤖 CYBORG 🤖 2026-12-15T12:56:14,962 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS (Expected: Invalid Parameter, Actual: Invalid Parameter)
+🤖 CYBORG 🤖 2026-12-15T12:56:14,967 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Prepared RequestSpecification with pathParams: {id=281}, queryParams: {}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T12:56:14,971 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/281.
+🤖 CYBORG 🤖 2026-12-15T12:56:15,373 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/281 in 400ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:15,377 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:15,386 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:56:15,387 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 281, Actual: 281)
+🤖 CYBORG 🤖 2026-12-15T12:56:15,389 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:56:15,390 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T12:56:15,392 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-15T12:56:15,408 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'OrangeHRM skills'
+🤖 CYBORG 🤖 2026-12-15T12:56:15,410 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-15T12:56:15,415 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T12:56:15,418 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8&limit=20.
+🤖 CYBORG 🤖 2026-12-15T12:56:15,816 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8&limit=20 in 396ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:15,820 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:15,822 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:56:15,840 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-15T12:56:16,238 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 395ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:16,242 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:16,244 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:56:16,248 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8, limit=20}, headers: {Accept=[application/json]}
+🤖 CYBORG 🤖 2026-12-15T12:56:16,251 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8&limit=20.
+🤖 CYBORG 🤖 2026-12-15T12:56:16,648 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?name=ROA-6d81866a-4c9f-44e7-937f-16121a6d04a8&limit=20 in 395ms.
+🤖 CYBORG 🤖 2026-12-15T12:56:16,653 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-15T12:56:16,655 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-15T12:56:16,662 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - DataRipper processed target: 'OWNED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-15T12:56:16,665 [scenario=SkillsApiTest.skillValidation_rejectsMissingName] INFO  [QUEST] - The quest of 'skillValidation_rejectsMissingName(Quest)' has concluded with glory. Status: SUCCESS. Duration: 3 seconds.

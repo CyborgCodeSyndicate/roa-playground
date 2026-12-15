@@ -1,0 +1,36 @@
+🤖 CYBORG 🤖 2026-12-15T12:56:49,766 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-15T12:56:49,816 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T12:56:53,043 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest: 'skillForm_canCancelBeforeCreating(Quest, SkillDraft)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:56:53,053 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T12:56:55,405 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:55,734 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:55,805 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clicking button using locator: By.cssSelector: button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T12:56:57,410 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T12:56:57,417 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clicking link OXD_LINK using locator By.cssSelector: aside a[href$='/admin/viewAdminModule']
+🤖 CYBORG 🤖 2026-12-15T12:56:58,181 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clicking button using locator: By.cssSelector: .orangehrm-header-container button
+🤖 CYBORG 🤖 2026-12-15T12:56:59,528 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Checking if input component of type: 'OXD_INPUT' is enabled.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,592 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:56:59,629 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,657 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Inserting into input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,740 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,757 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:56:59,764 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,780 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clearing value in input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,827 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,843 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:56:59,849 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,851 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clicking button using locator: By.cssSelector: button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T12:56:59,916 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Fetching error message from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:56:59,967 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:56:59,971 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:00,002 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Fetching error message from input component of type: 'OXD_INPUT'.
+🤖 CYBORG 🤖 2026-12-15T12:57:00,040 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:57:00,044 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:00,047 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-form button[type=button].oxd-button--ghost
+🤖 CYBORG 🤖 2026-12-15T12:57:00,799 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .orangehrm-header-container button
+🤖 CYBORG 🤖 2026-12-15T12:57:16,689 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] ERROR [UI] - Element wasn't displayed after: 15 seconds
+🤖 CYBORG 🤖 2026-12-15T12:57:16,692 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:57:16,694 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-15T12:57:16,850 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:57:16,854 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T12:57:16,868 [scenario=SkillsUiTest.skillForm_canCancelBeforeCreating] INFO  [QUEST] - The quest of 'skillForm_canCancelBeforeCreating(Quest, SkillDraft)' has concluded with glory. Status: SUCCESS. Duration: 28 seconds.

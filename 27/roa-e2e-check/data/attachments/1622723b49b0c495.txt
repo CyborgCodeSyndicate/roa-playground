@@ -1,0 +1,8 @@
+Alt-Svc=h3=":443"; ma=2592000
+Cache-Control=no-cache, private
+Content-Type=application/json
+Date=Tue, 15 Dec 2026 12:56:16 GMT
+Server=Apache/2.4.71 (Debian)
+Via=1.0 Caddy
+X-Powered-By=PHP/8.5.13
+Transfer-Encoding=chunked

@@ -1,0 +1,20 @@
+🤖 CYBORG 🤖 2026-12-15T12:57:42,616 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-15T12:57:43,015 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest: 'leaveFilters_canBeCollapsedAndReopened(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-15T12:57:43,019 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-15T12:57:46,256 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-15T12:57:46,661 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Waiting for loader OXD_LOADER to be removed using locator By.cssSelector: .oxd-form-loader .oxd-loading-spinner for 10 seconds
+🤖 CYBORG 🤖 2026-12-15T12:57:46,715 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Checking visibility of loader OXD_LOADER using locator By.cssSelector: .oxd-form-loader .oxd-loading-spinner
+🤖 CYBORG 🤖 2026-12-15T12:57:46,724 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:57:46,726 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:47,260 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Collapsing accordion OXD_ACCORDION using locators
+🤖 CYBORG 🤖 2026-12-15T12:57:47,419 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .oxd-table-filter-area button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T12:57:47,487 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:57:47,490 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:47,505 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Expanding accordion OXD_ACCORDION using locators
+🤖 CYBORG 🤖 2026-12-15T12:57:47,581 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .oxd-table-filter-area button[type=submit]
+🤖 CYBORG 🤖 2026-12-15T12:57:47,596 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-15T12:57:47,598 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:47,600 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-15T12:57:47,602 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-15T12:57:47,683 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-15T12:57:47,687 [scenario=OrangeWidgetsTest.leaveFilters_canBeCollapsedAndReopened] INFO  [QUEST] - The quest of 'leaveFilters_canBeCollapsedAndReopened(Quest)' has concluded with glory. Status: SUCCESS. Duration: 5 seconds.
