@@ -58,7 +58,12 @@ jobs:
       kind: ui
       project_module: roa-e2e-check
       project_setup: true
-      project_setup_config: ${{ toJSON(inputs) }}
+      project_setup_config: |
+        {
+          "parentVersion": ${{ toJSON(inputs.parentVersion) }},
+          "useDbTunnel": ${{ toJSON(inputs.useDbTunnel) }},
+          "sshKnownHosts": ${{ toJSON(vars.ORANGEHRM_DB_SSH_KNOWN_HOSTS) }}
+        }
       java_version: '27'
       test_profiles: e2e,${{ inputs.environment }}
       tags_include: ${{ inputs.tagsInclude }}

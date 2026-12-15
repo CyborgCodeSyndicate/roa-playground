@@ -38,7 +38,7 @@ runs:
         ROA_SSH_PORT: '22'
         ROA_SSH_FORWARDS: '3307:127.0.0.1:3306'
         ROA_SSH_PRIVATE_KEY: ${{ fromJSON(inputs.secret_context).ORANGEHRM_DB_SSH_KEY }}
-        ROA_SSH_KNOWN_HOSTS: ${{ vars.ORANGEHRM_DB_SSH_KNOWN_HOSTS }}
+        ROA_SSH_KNOWN_HOSTS: ${{ fromJSON(inputs.configuration).sshKnownHosts }}
       run: |
         set +x
         umask 077
