@@ -1,0 +1,2 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"passed","Tue Dec 15 14:22:49 UTC 2026","Tue Dec 15 14:23:12 UTC 2026","23517","","io.cyborgcode.playground.ui.RequestInterceptionTest","","io.cyborgcode.playground.ui.RequestInterceptionTest","skillEditor_interceptsOwnedSkillName","skillEditor_interceptsOwnedSkillName(Quest, Late)","The intercepted response for an owned skill matches its editor field and the REST API."
