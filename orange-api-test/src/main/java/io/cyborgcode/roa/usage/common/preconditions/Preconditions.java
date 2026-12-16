@@ -13,6 +13,10 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
             PreconditionFunctions.prepareEntitledEmployee(quest, (LeaveFixture) arguments[0])),
     EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
             PreconditionFunctions.prepareEmployeeWithPendingLeave(quest, (LeaveFixture) arguments[0])),
+    EMPLOYEE_WITH_CURRENT_ENTITLEMENT((quest, arguments) ->
+            PreconditionFunctions.prepareEmployeeWithCurrentEntitlement(quest, (LeaveFixture) arguments[0])),
+    EMPLOYEE_WITH_ONE_PENDING_DAY((quest, arguments) ->
+            PreconditionFunctions.prepareEmployeeWithOnePendingDay(quest, (LeaveFixture) arguments[0])),
     SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
             PreconditionFunctions.prepareSupervisedEmployeeWithPendingLeave(quest, (SupervisedLeave) arguments[0]));
 
@@ -20,6 +24,8 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
     public static final class Data {
         public static final String ENTITLED_EMPLOYEE = "ENTITLED_EMPLOYEE";
         public static final String EMPLOYEE_WITH_PENDING_LEAVE = "EMPLOYEE_WITH_PENDING_LEAVE";
+        public static final String EMPLOYEE_WITH_CURRENT_ENTITLEMENT = "EMPLOYEE_WITH_CURRENT_ENTITLEMENT";
+        public static final String EMPLOYEE_WITH_ONE_PENDING_DAY = "EMPLOYEE_WITH_ONE_PENDING_DAY";
         public static final String SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE = "SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE";
 
         private Data() {

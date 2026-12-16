@@ -14,6 +14,8 @@ public enum LeaveDbFields {
     LENGTH_DAYS("length_days"),
     GRANTED_DAYS("no_of_days"),
     USED_DAYS("days_used"),
+    PERIOD_START("period_start"),
+    PERIOD_END("period_end"),
     DELETED("deleted"),
     SUPERVISOR("erep_sup_emp_number"),
     SUBORDINATE("erep_sub_emp_number"),

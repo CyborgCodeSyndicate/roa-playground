@@ -6,6 +6,7 @@ import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_LEAVE_BALANCE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_MY_LEAVE_REQUESTS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_LEAVE_REQUEST;
+import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_ENTITLEMENT;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_MY_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_TEAM_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.AVAILABLE_BALANCE;
@@ -17,6 +18,8 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_START;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_STATUS_IDS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_TYPE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ID;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.GRANTED_BALANCE;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.INVALID_PARAMETER_KEYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.LEAVE_TYPE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.TOTAL;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
@@ -35,6 +38,7 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_FORBIDDEN;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
 
 import io.cyborgcode.roa.api.core.Endpoint;
 import io.cyborgcode.roa.framework.annotation.Ring;
@@ -42,6 +46,7 @@ import io.cyborgcode.roa.framework.chain.FluentService;
 import io.cyborgcode.roa.usage.api.OrangeHrmEndpoints;
 import io.cyborgcode.roa.usage.api.OrangeHrmFields;
 import io.cyborgcode.roa.usage.api.authentication.OrangeHrmSession;
+import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Entitlement;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveAction;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveRequest;
 import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
@@ -50,6 +55,7 @@ import io.cyborgcode.roa.usage.common.service.LeavePersistenceService.Snapshot;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.List;
@@ -91,10 +97,43 @@ public class LeaveService extends FluentService {
 
     public LeaveService verifyEntitledEmployee() {
         Scenario scenario = scenario();
-        validateBalance(scenario.fixture.entitledDays());
+        validateEntitlementBalance(scenario.fixture.entitledDays(), scenario.fixture.entitledDays());
         validateEmptyListing();
         scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyInitialEntitlement(scenario);
         return this;
+    }
+
+    public LeaveService addEntitlementDays(int days) {
+        quest.use(RING_OF_API).requestAndValidate(POST_ENTITLEMENT, entitlementAdjustment(days), status(SC_OK));
+        return this;
+    }
+
+    public LeaveService rejectEntitlementAdjustment(int days) {
+        quest.use(RING_OF_API).requestAndValidate(POST_ENTITLEMENT, entitlementAdjustment(days), status(SC_UNPROCESSABLE_ENTITY));
+        Assertions.assertEquals(List.of("entitlement"),
+                response(POST_ENTITLEMENT).jsonPath().getList(INVALID_PARAMETER_KEYS.path(), String.class),
+                "The adjustment amount is the only invalid parameter");
+        return this;
+    }
+
+    public LeaveService verifyEntitlementTopUp(int addedDays, int reservedDays) {
+        Scenario scenario = scenario();
+        int granted = scenario.fixture.entitledDays() + addedDays;
+        validateEntitlementBalance(granted, granted - reservedDays);
+        if (reservedDays == 0) {
+            validateEmptyListing();
+        } else {
+            validateListing(PENDING_APPROVAL, reservedDays);
+        }
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyEntitlementTopUp(scenario, scenario.baseline, granted, reservedDays);
+        return this;
+    }
+
+    private Entitlement entitlementAdjustment(int days) {
+        Scenario scenario = scenario();
+        Dates dates = scenario.dates;
+        return new Entitlement(scenario.employeeNumber, scenario.leaveTypeId, days,
+                dates.periodStart().toString(), dates.periodEnd().toString());
     }
 
     public LeaveService submitFridayThroughMonday() {
@@ -216,9 +255,9 @@ public class LeaveService extends FluentService {
             validateListing(PENDING_APPROVAL, WORKING_DAYS);
             balance -= WORKING_DAYS;
         }
-        validateBalance(balance);
+        validateEntitlementBalance(scenario.fixture.entitledDays(), balance);
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.baseline);
-        log.info("SCRUM-1 rejection employee={} request={} unchangedBalance={} unchangedDB=true",
+        log.info("Leave rejection employee={} request={} unchangedBalance={} unchangedDB=true",
                 scenario.employeeNumber, scenario.requestId, balance);
         return this;
     }
@@ -231,16 +270,28 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService validateBalance(int expectedDays) {
-        return validateBalance(scenario().leaveTypeId, expectedDays);
+        return validateBalance(scenario().leaveTypeId, BigDecimal.valueOf(expectedDays));
     }
 
     /** Uses the leave type recovered by cleanup when verifying restored balance. */
-    public LeaveService validateBalance(int leaveTypeId, int expectedDays) {
-        quest.use(RING_OF_API).requestAndValidate(
-                asEmployee(GET_LEAVE_BALANCE.withPathParam(LEAVE_TYPE_ID, leaveTypeId)), status(SC_OK));
-        LeavePersistenceService.assertDays(expectedDays, response(GET_LEAVE_BALANCE).jsonPath().get(AVAILABLE_BALANCE.path()),
+    public LeaveService validateBalance(int leaveTypeId, BigDecimal expectedDays) {
+        JsonPath balance = employeeBalance(leaveTypeId);
+        LeavePersistenceService.assertDays(expectedDays, balance.get(AVAILABLE_BALANCE.path()),
                 "Employee's available leave balance");
         return this;
+    }
+
+    private void validateEntitlementBalance(int granted, int available) {
+        JsonPath balance = employeeBalance(scenario().leaveTypeId);
+        Assertions.assertAll("Employee leave entitlement balance",
+                () -> LeavePersistenceService.assertDays(granted, balance.get(GRANTED_BALANCE.path()), "Granted days"),
+                () -> LeavePersistenceService.assertDays(available, balance.get(AVAILABLE_BALANCE.path()), "Available days"));
+    }
+
+    private JsonPath employeeBalance(int leaveTypeId) {
+        quest.use(RING_OF_API).requestAndValidate(
+                asEmployee(GET_LEAVE_BALANCE.withPathParam(LEAVE_TYPE_ID, leaveTypeId)), status(SC_OK));
+        return response(GET_LEAVE_BALANCE).jsonPath();
     }
 
     public LeaveService validateEmptyListing() {

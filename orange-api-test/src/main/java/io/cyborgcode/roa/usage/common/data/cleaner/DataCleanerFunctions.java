@@ -28,6 +28,7 @@ import io.cyborgcode.roa.usage.common.service.LeaveService;
 import io.cyborgcode.roa.usage.common.service.LeaveService.Scenario;
 import io.cyborgcode.roa.usage.common.service.LeaveService.TeamMember;
 import io.cyborgcode.roa.validator.core.Assertion;
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.EnumMap;
 import java.util.Map;
@@ -49,12 +50,12 @@ final class DataCleanerFunctions {
         Map<TeamActor, TeamMember> team = scenario.teamMembers();
         String marker = scenario.getFixture().marker();
         if (!owned.requestIds().isEmpty()) {
-            cancelAndVerify(leave, persistence, owned, scenario.getFixture().entitledDays());
+            cancelAndVerify(leave, persistence, owned);
         }
         removeTeam(quest, persistence, team, owned.employee());
-        if (owned.entitlementActive()) {
-            deleteAsAdmin(quest, DELETE_ENTITLEMENTS, owned.entitlement());
-            persistence.verifyEntitlementSoftDeleted(owned);
+        if (!owned.activeEntitlements().isEmpty()) {
+            deleteAsAdmin(quest, DELETE_ENTITLEMENTS, new Ids(owned.activeEntitlements()));
+            persistence.verifyEntitlementsSoftDeleted(owned);
         }
         if (owned.accountActive()) {
             deleteAsAdmin(quest, DELETE_USERS, owned.account());
@@ -67,21 +68,21 @@ final class DataCleanerFunctions {
             deleteAsAdmin(quest, DELETE_EMPLOYEES, owned.employee());
         }
         persistence.verifyCleanup(marker, owned);
-        log.info("Leave cleanup verified employee={} account={} leaveType={} entitlement={} requests={} "
+        log.info("Leave cleanup verified employee={} account={} leaveType={} activeEntitlementsRemoved={} requests={} "
                         + "activeLeaveType=0 remainingEmployeeAccountEntitlementRequestDayAllocationRows=0",
-                owned.employee(), owned.account(), owned.leaveType(), owned.entitlement(), owned.requestIds());
+                owned.employee(), owned.account(), owned.leaveType(), owned.activeEntitlements(), owned.requestIds());
     }
 
-    private static void cancelAndVerify(LeaveService leave, LeavePersistenceService persistence, OwnedFixtures owned,
-                                        int entitledDays) {
+    private static void cancelAndVerify(LeaveService leave, LeavePersistenceService persistence, OwnedFixtures owned) {
         List<Integer> eligible = persistence.requestsForCancellation(owned);
         eligible.forEach(leave::cancelRequest);
         persistence.verifyCancellation(owned);
-        if (owned.entitlement() > 0) {
-            leave.validateBalance(owned.leaveType(), entitledDays);
+        BigDecimal granted = owned.grantedDays();
+        if (!owned.activeEntitlements().isEmpty()) {
+            leave.validateBalance(owned.leaveType(), granted);
         }
         log.info("Leave release verified employee={} cancelledRequests={} restoredBalance={} allocations=0 usedDays=0",
-                owned.employee(), eligible, entitledDays);
+                owned.employee(), eligible, granted);
     }
 
     private static void removeTeam(SuperQuest quest, LeavePersistenceService persistence,
@@ -116,7 +117,11 @@ final class DataCleanerFunctions {
     }
 
     private static void deleteAsAdmin(SuperQuest quest, Endpoint<OrangeHrmEndpoints> operation, int ownedId) {
-        quest.use(RING_OF_API).requestAndValidate(operation, new Ids(ownedId),
+        deleteAsAdmin(quest, operation, new Ids(ownedId));
+    }
+
+    private static void deleteAsAdmin(SuperQuest quest, Endpoint<OrangeHrmEndpoints> operation, Ids ownedIds) {
+        quest.use(RING_OF_API).requestAndValidate(operation, ownedIds,
                 Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build());
     }
 }

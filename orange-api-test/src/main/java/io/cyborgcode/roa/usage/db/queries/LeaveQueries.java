@@ -44,7 +44,7 @@ public enum LeaveQueries implements DbQuery<LeaveQueries> {
     OWNED_ENTITLEMENTS("""
             SELECT id, emp_number, leave_type_id, CAST(no_of_days AS CHAR) AS no_of_days,
                    CAST(days_used AS CHAR) AS days_used, CAST(deleted AS UNSIGNED) AS deleted,
-                   CAST(from_date AS CHAR) AS period_start, CAST(to_date AS CHAR) AS period_end
+                   CAST(DATE(from_date) AS CHAR) AS period_start, CAST(DATE(to_date) AS CHAR) AS period_end
             FROM ohrm_leave_entitlement
             WHERE emp_number = {employee} OR leave_type_id = {leaveType} OR id = {entitlement}
             ORDER BY id LIMIT 100

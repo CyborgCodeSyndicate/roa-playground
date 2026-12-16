@@ -100,6 +100,15 @@ final class PreconditionFunctions {
         quest.use(RING_OF_LEAVE).submitFridayThroughMonday().verifyTwoDaysReserved();
     }
 
+    static void prepareEmployeeWithCurrentEntitlement(SuperQuest quest, LeaveFixture fixture) {
+        prepareEntitledEmployee(quest, fixture, currentPeriod(quest));
+    }
+
+    static void prepareEmployeeWithOnePendingDay(SuperQuest quest, LeaveFixture fixture) {
+        prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, true))
+                .submitFullDayRequest().verifyPendingReservation(1);
+    }
+
     static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeave fixture) {
         LeaveService leave = prepareEntitledEmployee(quest, fixture.employee(), stagingCalendar(quest, true));
         int employee = leave.scenario().getEmployeeNumber();
@@ -157,9 +166,9 @@ final class PreconditionFunctions {
 
     private static Dates stagingCalendar(SuperQuest quest, boolean singleDay) {
         LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
-        JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
-        LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
-        LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
+        Dates period = currentPeriod(quest);
+        LocalDate start = period.periodStart();
+        LocalDate end = period.periodEnd();
         JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
         if (!singleDay) {
             verifyWorkweek(workweek);
@@ -178,6 +187,13 @@ final class PreconditionFunctions {
             return new Dates(start, end, day, day);
         }
         return nextWorkingWeekend(today, start, end, holidays);
+    }
+
+    private static Dates currentPeriod(SuperQuest quest) {
+        JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
+        LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
+        LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
+        return new Dates(start, end, start, end);
     }
 
     private static JsonPath readCalendar(SuperQuest quest, Endpoint<OrangeHrmEndpoints> endpoint) {

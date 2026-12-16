@@ -6,6 +6,8 @@ public enum OrangeHrmFields {
     EMPLOYEE_NUMBER("data.empNumber"),
     LEAVE_TYPE("data.leaveType.id"),
     ERROR_MESSAGE("error.message"),
+    INVALID_PARAMETER_KEYS("error.data.invalidParamKeys"),
+    GRANTED_BALANCE("data.balance.entitled"),
     AVAILABLE_BALANCE("data.balance.balance"),
     PERIOD_START("meta.currentLeavePeriod.startDate"),
     PERIOD_END("meta.currentLeavePeriod.endDate"),
