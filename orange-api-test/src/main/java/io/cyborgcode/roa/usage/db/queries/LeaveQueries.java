@@ -5,6 +5,13 @@ import io.cyborgcode.roa.db.query.DbQuery;
 /** Reads OrangeHRM leave state and cleanup by scenario-owned identities. */
 public enum LeaveQueries implements DbQuery<LeaveQueries> {
     SERVER_DATE("SELECT CAST(CURRENT_DATE AS CHAR) AS current_date_iso"),
+    REPORTING_LINKS("""
+            SELECT erep_sup_emp_number, erep_sub_emp_number, erep_reporting_mode
+            FROM hs_hr_emp_reportto
+            WHERE erep_sub_emp_number = {employee} OR erep_sup_emp_number = {employee}
+            ORDER BY erep_sup_emp_number, erep_sub_emp_number, erep_reporting_mode
+            LIMIT 100
+            """),
     OWNED_REQUESTS("""
             SELECT id, emp_number, leave_type_id, CAST(date_applied AS CHAR) AS applied_date
             FROM ohrm_leave_request

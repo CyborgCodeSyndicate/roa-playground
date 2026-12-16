@@ -1,0 +1,14 @@
+package io.cyborgcode.roa.usage.common.constants;
+
+/** Names the shared OrangeHRM API path and query parameters. */
+public final class OrangeHrmApiParameters {
+    public static final String FROM_DATE = "fromDate";
+    public static final String TO_DATE = "toDate";
+    public static final String LEAVE_REQUEST_ID = "leaveRequestId";
+    public static final String EMP_NUMBER = "empNumber";
+    public static final String LEAVE_TYPE_ID = "leaveTypeId";
+    public static final String LIMIT = "limit";
+
+    private OrangeHrmApiParameters() {
+    }
+}

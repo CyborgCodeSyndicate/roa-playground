@@ -3,6 +3,7 @@ package io.cyborgcode.roa.usage.common.preconditions;
 import io.cyborgcode.roa.framework.parameters.PreQuestJourney;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
+import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.SupervisedLeave;
 import java.util.function.BiConsumer;
 
 /** Registers the owned leave preconditions used by test methods. */
@@ -11,12 +12,15 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
     ENTITLED_EMPLOYEE((quest, arguments) ->
             PreconditionFunctions.prepareEntitledEmployee(quest, (LeaveFixture) arguments[0])),
     EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
-            PreconditionFunctions.prepareEmployeeWithPendingLeave(quest, (LeaveFixture) arguments[0]));
+            PreconditionFunctions.prepareEmployeeWithPendingLeave(quest, (LeaveFixture) arguments[0])),
+    SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
+            PreconditionFunctions.prepareSupervisedEmployeeWithPendingLeave(quest, (SupervisedLeave) arguments[0]));
 
     /** Provides constant names for journey annotations. */
     public static final class Data {
         public static final String ENTITLED_EMPLOYEE = "ENTITLED_EMPLOYEE";
         public static final String EMPLOYEE_WITH_PENDING_LEAVE = "EMPLOYEE_WITH_PENDING_LEAVE";
+        public static final String SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE = "SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE";
 
         private Data() {
         }

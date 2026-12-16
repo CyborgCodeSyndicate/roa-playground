@@ -2,6 +2,9 @@ package io.cyborgcode.roa.usage.api;
 
 import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_PASSWORD;
 import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_USER;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.EMP_NUMBER;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
 import static io.restassured.http.Method.DELETE;
 import static io.restassured.http.Method.GET;
 import static io.restassured.http.Method.POST;
@@ -22,6 +25,8 @@ public enum OrangeHrmEndpoints implements Endpoint<OrangeHrmEndpoints> {
     POST_LOGIN(POST, "/auth/validate"),
     POST_EMPLOYEE(POST, "/api/v2/pim/employees"),
     DELETE_EMPLOYEES(DELETE, "/api/v2/pim/employees"),
+    POST_SUPERVISOR(POST, "/api/v2/pim/employees/{" + EMP_NUMBER + "}/supervisors"),
+    DELETE_SUPERVISORS(DELETE, "/api/v2/pim/employees/{" + EMP_NUMBER + "}/supervisors"),
     POST_USER(POST, "/api/v2/admin/users"),
     DELETE_USERS(DELETE, "/api/v2/admin/users"),
     GET_LEAVE_PERIOD(GET, "/api/v2/leave/leave-period"),
@@ -33,14 +38,9 @@ public enum OrangeHrmEndpoints implements Endpoint<OrangeHrmEndpoints> {
     DELETE_ENTITLEMENTS(DELETE, "/api/v2/leave/leave-entitlements"),
     GET_MY_LEAVE_REQUESTS(GET, "/api/v2/leave/leave-requests"),
     POST_LEAVE_REQUEST(POST, "/api/v2/leave/leave-requests"),
-    PUT_MY_LEAVE_REQUEST(PUT, "/api/v2/leave/leave-requests/{leaveRequestId}"),
-    GET_LEAVE_BALANCE(GET, "/api/v2/leave/leave-balance/leave-type/{leaveTypeId}");
-
-    public static final String FROM_DATE = "fromDate";
-    public static final String TO_DATE = "toDate";
-    public static final String LEAVE_REQUEST_ID = "leaveRequestId";
-    public static final String LEAVE_TYPE_ID = "leaveTypeId";
-    public static final String LIMIT = "limit";
+    PUT_MY_LEAVE_REQUEST(PUT, "/api/v2/leave/leave-requests/{" + LEAVE_REQUEST_ID + "}"),
+    PUT_TEAM_LEAVE_REQUEST(PUT, "/api/v2/leave/employees/leave-requests/{" + LEAVE_REQUEST_ID + "}"),
+    GET_LEAVE_BALANCE(GET, "/api/v2/leave/leave-balance/leave-type/{" + LEAVE_TYPE_ID + "}");
 
     private final Method method;
     private final String path;

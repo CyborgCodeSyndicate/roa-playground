@@ -5,6 +5,9 @@ public final class LeaveConstants {
     public static final int WORKING_DAYS = 2;
     public static final int PENDING_APPROVAL = 1;
     public static final int CANCELLED = 0;
+    public static final int REJECTED = -1;
+    public static final int SCHEDULED = 2;
+    public static final int DIRECT_REPORTING = 1;
 
     private LeaveConstants() {
     }

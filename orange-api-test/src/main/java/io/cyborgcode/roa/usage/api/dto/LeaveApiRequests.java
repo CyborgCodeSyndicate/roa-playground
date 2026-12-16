@@ -12,6 +12,10 @@ public final class LeaveApiRequests {
     public record Employee(String firstName, String lastName, String employeeId) {
     }
 
+    /** Links an employee to a supervisor by employee number and reporting method. */
+    public record Supervisor(int empNumber, int reportingMethodId) {
+    }
+
     /** Defines the fields used to create the employee's application account. */
     public record User(String username, String password, boolean status, int userRoleId, int empNumber) {
         @Override

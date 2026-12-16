@@ -2,16 +2,14 @@ package io.cyborgcode.roa.usage.common.preconditions;
 
 import static io.cyborgcode.roa.api.storage.StorageKeysApi.API;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
-import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.FROM_DATE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_HOLIDAYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_LEAVE_PERIOD;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_WORKWEEK;
-import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.LIMIT;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_EMPLOYEE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_ENTITLEMENT;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_LEAVE_TYPE;
+import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_SUPERVISOR;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_USER;
-import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.TO_DATE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.EMPLOYEE_NUMBER;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.HOLIDAY_DATES;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ID;
@@ -22,9 +20,20 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_FRIDAY;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_MONDAY;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_SATURDAY;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_SUNDAY;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_TUESDAY;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_WEDNESDAY;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_THURSDAY;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE_PERSISTENCE;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.DIRECT_REPORTING;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.EMP_NUMBER;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.FROM_DATE;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LIMIT;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.TO_DATE;
+import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.DIRECT_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.OUTSIDE_REPORT;
+import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.OUTSIDE_SUPERVISOR;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
 
@@ -35,12 +44,16 @@ import io.cyborgcode.roa.usage.api.OrangeHrmFields;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Employee;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Entitlement;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveType;
+import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Supervisor;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.User;
 import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions;
 import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
+import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.SupervisedLeave;
+import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor;
 import io.cyborgcode.roa.usage.common.service.LeaveService;
 import io.cyborgcode.roa.usage.common.service.LeaveService.Dates;
 import io.cyborgcode.roa.usage.common.service.LeaveService.Scenario;
+import io.cyborgcode.roa.usage.common.service.LeaveService.TeamMember;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
@@ -60,25 +73,64 @@ final class PreconditionFunctions {
     private static final int NON_WORKING_DAY = 8;
     private static final int CALENDAR_PAGE_SIZE = 50;
     private static final int DAYS_TO_MONDAY = 3;
+    private static final List<OrangeHrmFields> WORKWEEK = List.of(WORKWEEK_MONDAY, WORKWEEK_TUESDAY,
+            WORKWEEK_WEDNESDAY, WORKWEEK_THURSDAY, WORKWEEK_FRIDAY, WORKWEEK_SATURDAY, WORKWEEK_SUNDAY);
 
     private PreconditionFunctions() {
     }
 
     static void prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture) {
-        Dates calendar = stagingCalendar(quest);
+        prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, false));
+    }
+
+    private static LeaveService prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture, Dates calendar) {
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyMarkerAvailable(fixture.marker());
         LeaveService leave = quest.use(RING_OF_LEAVE).beginScenario(fixture, calendar);
         Scenario scenario = leave.scenario();
         provision(quest, leave, scenario);
         leave.verifyEntitledEmployee();
-        log.info("SCRUM-1 fixture employee={} account={} leaveType={} entitlement={} from={} to={} initialBalance={}",
+        log.info("Leave fixture employee={} account={} leaveType={} entitlement={} from={} to={} initialBalance={}",
                 scenario.getEmployeeNumber(), scenario.getAccountId(), scenario.getLeaveTypeId(), scenario.getEntitlementId(),
-                calendar.friday(), calendar.monday(), fixture.entitledDays());
+                calendar.from(), calendar.to(), fixture.entitledDays());
+        return leave;
     }
 
     static void prepareEmployeeWithPendingLeave(SuperQuest quest, LeaveFixture fixture) {
         prepareEntitledEmployee(quest, fixture);
         quest.use(RING_OF_LEAVE).submitFridayThroughMonday().verifyTwoDaysReserved();
+    }
+
+    static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeave fixture) {
+        LeaveService leave = prepareEntitledEmployee(quest, fixture.employee(), stagingCalendar(quest, true));
+        int employee = leave.scenario().getEmployeeNumber();
+        prepareSupervisor(quest, leave, DIRECT_SUPERVISOR, employee);
+        if (fixture.includeUnrelatedSupervisor()) {
+            TeamMember otherReport = createTeamMember(quest, leave, OUTSIDE_REPORT);
+            prepareSupervisor(quest, leave, OUTSIDE_SUPERVISOR, otherReport.getEmployee());
+        }
+        leave.submitFullDayRequest().verifyPendingReservation(1);
+    }
+
+    private static TeamMember createTeamMember(SuperQuest quest, LeaveService leave, TeamActor role) {
+        Scenario scenario = leave.scenario();
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyMarkerAvailable(role.marker(scenario.getFixture()));
+        TeamMember member = scenario.register(role);
+        member.recordEmployee(create(quest, POST_EMPLOYEE, new Employee("ROA", "Leave Team", member.getMarker()), EMPLOYEE_NUMBER));
+        return member;
+    }
+
+    private static void prepareSupervisor(SuperQuest quest, LeaveService leave, TeamActor role, int subordinate) {
+        TeamMember member = createTeamMember(quest, leave, role);
+        String password = DataCreatorFunctions.newEmployeePassword();
+        member.recordAccount(create(quest, POST_USER,
+                new User(member.getMarker(), password, true, ESS_ROLE, member.getEmployee()), ID));
+        quest.use(RING_OF_API).requestAndValidate(POST_SUPERVISOR.withPathParam(EMP_NUMBER, subordinate),
+                new Supervisor(member.getEmployee(), DIRECT_REPORTING), success());
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyDirectSupervisor(subordinate, member.getEmployee());
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyExclusiveReport(member.getEmployee(), subordinate);
+        leave.signInSupervisor(role, password);
+        log.info("SCRUM-4 reporting fixture employee={} account={} directReport={}",
+                member.getEmployee(), member.getAccount(), subordinate);
     }
 
     private static void provision(SuperQuest quest, LeaveService leave, Scenario scenario) {
@@ -103,17 +155,28 @@ final class PreconditionFunctions {
         return id;
     }
 
-    private static Dates stagingCalendar(SuperQuest quest) {
+    private static Dates stagingCalendar(SuperQuest quest, boolean singleDay) {
         LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
         JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
         LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
         LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
-        verifyWorkweek(readCalendar(quest, GET_WORKWEEK));
+        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
+        if (!singleDay) {
+            verifyWorkweek(workweek);
+        }
         JsonPath holidayList = readCalendar(quest, GET_HOLIDAYS.withQueryParam(FROM_DATE, start.toString())
                 .withQueryParam(TO_DATE, end.toString()).withQueryParam(LIMIT, CALENDAR_PAGE_SIZE));
         List<String> returnedDates = holidayList.getList(HOLIDAY_DATES.path(), String.class);
         Assertions.assertEquals(holidayList.getInt(TOTAL.path()), returnedDates.size(), "Fetched the complete period holiday calendar");
         Set<LocalDate> holidays = returnedDates.stream().map(LocalDate::parse).collect(Collectors.toSet());
+        if (singleDay) {
+            LocalDate earliest = start.isAfter(today) ? start : today.plusDays(1);
+            LocalDate day = earliest.datesUntil(end.plusDays(1))
+                    .filter(date -> workweek.getInt(WORKWEEK.get(date.getDayOfWeek().getValue() - 1).path()) == FULL_WORKING_DAY)
+                    .filter(date -> !holidays.contains(date)).findFirst()
+                    .orElseThrow(() -> new IllegalStateException("Staging leave period has no future full working day"));
+            return new Dates(start, end, day, day);
+        }
         return nextWorkingWeekend(today, start, end, holidays);
     }
 
