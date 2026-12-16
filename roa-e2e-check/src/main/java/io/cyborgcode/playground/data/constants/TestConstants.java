@@ -83,6 +83,7 @@ public class TestConstants {
 
       public static final String APP_TITLE = "OrangeHRM";
       public static final String LOGIN_PATH = "/auth/login";
+      public static final String DASHBOARD_PATH = "/dashboard/index";
       public static final String ADD_EMPLOYEE_PATH = "/pim/addEmployee";
       public static final String EMPLOYEE_DETAILS_PATH = "/pim/viewPersonalDetails/";
       public static final String JOB_DETAILS_PATH = "/pim/viewJobDetails/";

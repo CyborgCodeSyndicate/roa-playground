@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
 import static io.cyborgcode.playground.api.AppEndpoints.LOGIN_PAGE;
 import static io.cyborgcode.playground.api.AppEndpoints.VALIDATE_LOGIN;
 import static io.cyborgcode.playground.data.constants.Headers.COOKIE;
-import static io.cyborgcode.playground.data.constants.TestConstants.Pages.LOGIN_PATH;
+import static io.cyborgcode.playground.data.constants.TestConstants.Pages.DASHBOARD_PATH;
 import static io.cyborgcode.playground.ui.authentication.SessionCookie.SESSION_COOKIE_NAME;
 import static org.apache.http.HttpHeaders.LOCATION;
 
@@ -29,8 +29,8 @@ import static org.apache.http.HttpHeaders.LOCATION;
  * <ol>
  *   <li>opens the login page ({@code LOGIN_PAGE}), which starts a session and embeds the form's CSRF
  *       token in the page
- *   <li>posts the form ({@code VALIDATE_LOGIN}) with that session; a successful login redirects away
- *       from the login page and renews the session cookie
+ *   <li>posts the form ({@code VALIDATE_LOGIN}) with that session; a successful login redirects to
+ *       the dashboard and renews the session cookie
  * </ol>
  *
  * <p>The returned {@code Cookie} header is added by ROA to every later request of the quest's
@@ -56,8 +56,8 @@ public class AppAuth extends BaseAuthenticationClient {
             VALIDATE_LOGIN.withHeader(COOKIE, sessionCookie(loginPage)),
             loginForm(csrfToken(loginPage), username, password));
       String location = login.getHeader(LOCATION);
-      if (location == null || location.contains(LOGIN_PATH)) {
-         throw new IllegalStateException("OrangeHRM rejected the login of user " + username);
+      if (location == null || !location.endsWith(DASHBOARD_PATH)) {
+         throw new IllegalStateException("OrangeHRM did not open the dashboard after the login of user " + username);
       }
       return new Header(COOKIE, sessionCookie(login));
    }
