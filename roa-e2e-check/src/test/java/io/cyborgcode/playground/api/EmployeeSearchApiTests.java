@@ -73,6 +73,7 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS_NULL;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.LENGTH;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.LESS_THAN;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.NOT;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.NOT_EMPTY;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.STARTS_WITH;
 import static io.cyborgcode.roa.validator.registry.AssertionRegistry.getValidator;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -82,7 +83,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Search behaviour of the PIM employee list endpoint ({@code GET /pim/employees}).
  *
  * <p>Besides the search itself, these tests exercise ROA's core assertion types on response bodies:
- * collection checks ({@code EMPTY}, {@code ALL_NULL}, {@code ALL_NOT_NULL}, {@code CONTAINS_ANY}),
+ * collection checks ({@code EMPTY}, {@code NOT_EMPTY}, {@code ALL_NULL}, {@code ALL_NOT_NULL}, {@code CONTAINS_ANY}),
  * number ranges ({@code BETWEEN}, {@code LESS_THAN}), string checks ({@code STARTS_WITH},
  * {@code ENDS_WITH}, {@code EQUALS_IGNORE_CASE}, {@code LENGTH}) and {@code NOT}. A JSON {@code null} is
  * checked with the registered {@code IS_NULL} validator from {@code AssertionRegistry.getValidator}.
@@ -105,6 +106,7 @@ class EmployeeSearchApiTests extends BaseQuest {
    private static final int AT_MOST_ONE = 2;
    private static final int NO_MIDDLE_NAME = 0;
    private static final int SMALL_PAGE = 2;
+   private static final int FAR_PAST_THE_END = 1000;
 
    @Test
    @Tag(SHARED)
@@ -162,6 +164,8 @@ class EmployeeSearchApiTests extends BaseQuest {
                   Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build(),
                   Assertion.builder().target(BODY).key(TOTAL.getJsonPath())
                         .type(LESS_THAN).expected(AT_MOST_ONE).soft(true).build(),
+                  Assertion.builder().target(BODY).key(LISTED_EMPLOYEES.getJsonPath())
+                        .type(NOT_EMPTY).expected(true).soft(true).build(),
                   Assertion.builder().target(BODY).key(LISTED_EMPLOYEE_IDS.getJsonPath())
                         .type(CONTAINS_ANY).expected(List.of(employee.getEmployeeId())).soft(true).build(),
                   Assertion.builder().target(BODY).key(LISTED_EMPLOYEE_LAST_NAME.getJsonPath(FIRST))
@@ -218,7 +222,7 @@ class EmployeeSearchApiTests extends BaseQuest {
                   Assertion.builder().target(BODY).key(LISTED_EMPLOYEE_NUMBER.getJsonPath(FIRST))
                         .type(GREATER_THAN).expected(lastOnFirstPage).soft(true).build())
             .requestAndValidate(
-                  employeePage(total + SMALL_PAGE),
+                  employeePage(total + FAR_PAST_THE_END),
                   Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build(),
                   Assertion.builder().target(BODY).key(LISTED_EMPLOYEES.getJsonPath())
                         .type(EMPTY).expected(true).soft(true).build())

@@ -1,6 +1,6 @@
 # ROA feature coverage
 
-The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, shared workflows revision `30b7eba`, and OrangeHRM `v5.9.1`. The suite uses the published ROA `0.0.0-SNAPSHOT-432d625b-49108592889` artifacts, which contain fixes made after `1.0.0-rc-3`. The matrix maps public behavior to scenarios. ROA library unit tests also cover internal branches and error paths.
+The audit used the `main` branches of the [three example modules](https://github.com/CyborgCodeSyndicate/roa-example-projects/tree/721eafa8730b66b2fbef914350fd6d2df85552a7) and [ROA libraries](https://github.com/CyborgCodeSyndicate/roa-libraries/tree/ea9ba1f4afe0022c28009e18573b21439bc8ca05), central AI marketplace revision `fa1b011`, shared workflows revision `30b7eba`, and OrangeHRM `v5.9.1`. The suite uses the published ROA `0.0.0-SNAPSHOT-5ce18674-49634246736` artifacts, which contain fixes made after `1.0.0-rc-3`. The matrix maps public behavior to scenarios. ROA library unit tests also cover internal branches and error paths.
 
 | Capability | Reference | OrangeHRM evidence |
 | --- | --- | --- |

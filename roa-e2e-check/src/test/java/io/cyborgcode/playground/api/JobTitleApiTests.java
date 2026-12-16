@@ -50,7 +50,6 @@ import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.framework.storage.StorageKeysTest.PRE_ARGUMENTS;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.CONTAINS_ALL;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
-import static io.cyborgcode.roa.validator.core.AssertionTypes.NOT_EMPTY;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.NOT_NULL;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
@@ -137,11 +136,6 @@ class JobTitleApiTests extends BaseQuest {
             .validate(() -> assertEquals(SC_OK, retrieve(statusExtraction(DELETE_JOB_TITLES), Integer.class),
                   JOB_TITLE_DELETE_ACCEPTED))
             .retryUntil(jobTitleNotListed(jobTitle.getTitle()), RETRY_TIMEOUT, RETRY_INTERVAL)
-            .requestAndValidate(
-                  GET_JOB_TITLES.withQueryParam(LIMIT, ALL_RECORDS),
-                  Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build(),
-                  Assertion.builder().target(BODY).key(JOB_TITLE_TITLES.getJsonPath())
-                        .type(NOT_EMPTY).expected(true).soft(true).build())
             .complete();
    }
 
