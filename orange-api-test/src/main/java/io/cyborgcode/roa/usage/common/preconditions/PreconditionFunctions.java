@@ -63,6 +63,7 @@ import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Assertions;
 
@@ -81,6 +82,19 @@ final class PreconditionFunctions {
 
     static void prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture) {
         prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, false));
+    }
+
+    static void prepareEntitledEmployeeForNonWorkingRange(SuperQuest quest, LeaveFixture fixture) {
+        Dates period = currentPeriod(quest);
+        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
+        LocalDate start = period.periodStart();
+        LocalDate end = period.periodEnd();
+        LocalDate from = Stream.iterate(end.minusDays(1), date -> !date.isBefore(start), date -> date.minusDays(1))
+                .filter(date -> workweekDay(workweek, date) == NON_WORKING_DAY
+                        && workweekDay(workweek, date.plusDays(1)) == NON_WORKING_DAY)
+                .findFirst().orElseThrow(() -> new IllegalStateException(
+                        "Current leave period has no pair of consecutive non-working days"));
+        prepareEntitledEmployee(quest, fixture, new Dates(start, end, from, from.plusDays(1), List.of()));
     }
 
     private static LeaveService prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture, Dates calendar) {
@@ -179,12 +193,12 @@ final class PreconditionFunctions {
         Assertions.assertEquals(holidayList.getInt(TOTAL.path()), returnedDates.size(), "Fetched the complete period holiday calendar");
         Set<LocalDate> holidays = returnedDates.stream().map(LocalDate::parse).collect(Collectors.toSet());
         if (singleDay) {
-            LocalDate earliest = start.isAfter(today) ? start : today.plusDays(1);
+            LocalDate earliest = earliestRequestDate(today, start);
             LocalDate day = earliest.datesUntil(end.plusDays(1))
-                    .filter(date -> workweek.getInt(WORKWEEK.get(date.getDayOfWeek().getValue() - 1).path()) == FULL_WORKING_DAY)
+                    .filter(date -> workweekDay(workweek, date) == FULL_WORKING_DAY)
                     .filter(date -> !holidays.contains(date)).findFirst()
                     .orElseThrow(() -> new IllegalStateException("Staging leave period has no future full working day"));
-            return new Dates(start, end, List.of(day));
+            return new Dates(start, end, day, day, List.of(day));
         }
         return nextWorkingWeekend(today, start, end, holidays);
     }
@@ -193,7 +207,15 @@ final class PreconditionFunctions {
         JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
         LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
         LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
-        return new Dates(start, end, List.of());
+        return new Dates(start, end, start, end, List.of());
+    }
+
+    private static LocalDate earliestRequestDate(LocalDate today, LocalDate periodStart) {
+        return periodStart.isAfter(today) ? periodStart : today.plusDays(1);
+    }
+
+    private static int workweekDay(JsonPath workweek, LocalDate date) {
+        return workweek.getInt(WORKWEEK.get(date.getDayOfWeek().getValue() - 1).path());
     }
 
     private static JsonPath readCalendar(SuperQuest quest, Endpoint<OrangeHrmEndpoints> endpoint) {
@@ -214,12 +236,12 @@ final class PreconditionFunctions {
     }
 
     private static Dates nextWorkingWeekend(LocalDate today, LocalDate start, LocalDate end, Set<LocalDate> holidays) {
-        LocalDate earliest = start.isAfter(today) ? start : today.plusDays(1);
+        LocalDate earliest = earliestRequestDate(today, start);
         LocalDate friday = earliest.with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
         while (!friday.plusDays(DAYS_TO_MONDAY).isAfter(end)) {
             LocalDate monday = friday.plusDays(DAYS_TO_MONDAY);
             if (!holidays.contains(friday) && !holidays.contains(monday)) {
-                return new Dates(start, end, List.of(friday, monday));
+                return new Dates(start, end, friday, monday, List.of(friday, monday));
             }
             friday = friday.plusWeeks(1);
         }

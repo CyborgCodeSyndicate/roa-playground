@@ -25,7 +25,6 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.TOTAL;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE_PERSISTENCE;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_ACTION_NOT_ALLOWED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.OVERLAPPING_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.PENDING_APPROVAL;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.REJECTED;
@@ -241,9 +240,9 @@ public class LeaveService extends FluentService {
         return this;
     }
 
-    public LeaveService rejectInsufficientBalance() {
+    public LeaveService rejectSelectedRange(String expectedMessage) {
         Dates dates = scenario().dates;
-        rejectRequest(dates.from(), dates.to(), LEAVE_BALANCE_EXCEEDED);
+        rejectRequest(dates.from(), dates.to(), expectedMessage);
         return this;
     }
 
@@ -354,18 +353,11 @@ public class LeaveService extends FluentService {
         return Assertion.builder().target(BODY).key(field.path()).type(IS).expected(expected).build();
     }
 
-    /** Effective period and dates selected for a full-day request, if any. */
-    public record Dates(LocalDate periodStart, LocalDate periodEnd, List<LocalDate> workingDates) {
+    /** Effective leave period, selected request bounds, and working dates within the selection. */
+    public record Dates(LocalDate periodStart, LocalDate periodEnd, LocalDate from, LocalDate to,
+                        List<LocalDate> workingDates) {
         public Dates {
             workingDates = List.copyOf(workingDates);
-        }
-
-        public LocalDate from() {
-            return workingDates.isEmpty() ? periodStart : workingDates.get(0);
-        }
-
-        public LocalDate to() {
-            return workingDates.isEmpty() ? periodEnd : workingDates.get(workingDates.size() - 1);
         }
     }
 

@@ -1,6 +1,8 @@
 package io.cyborgcode.roa.usage.leave;
 
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.NO_WORKING_DAYS_SELECTED;
 
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
@@ -65,7 +67,20 @@ class FullDayLeaveTest extends BaseQuest {
     @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
     void fullDayLeave_submitAboveBalance_recordsNoLeave(Quest quest) {
         quest.use(RING_OF_LEAVE)
-                .rejectInsufficientBalance()
+                .rejectSelectedRange(LEAVE_BALANCE_EXCEEDED)
+                .verifyRejectionPreservedState()
+                .complete();
+    }
+
+    @Test
+    @Description("S-01: A full-day range with no working days is rejected without recording leave or changing the balance.")
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
+    @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE_WITH_NON_WORKING_RANGE,
+            journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
+    @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
+    void fullDayLeave_submitWithNoWorkingDays_recordsNoLeave(Quest quest) {
+        quest.use(RING_OF_LEAVE)
+                .rejectSelectedRange(NO_WORKING_DAYS_SELECTED)
                 .verifyRejectionPreservedState()
                 .complete();
     }
