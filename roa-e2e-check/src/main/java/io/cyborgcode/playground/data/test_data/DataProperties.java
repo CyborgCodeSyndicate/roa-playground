@@ -8,10 +8,10 @@ import org.aeonbits.owner.Config;
  *
  * <p>Backed by the Owner library and {@link PropertyConfig}, it loads values from system properties
  * first and then from the {@code test.data.file}.properties file on the classpath, so any value
- * (for example a password) can be overridden on the command line without code changes. The site gate
+ * (for example a password) can be overridden on the command line without code changes. The site
  * and application credentials in that file resolve from the {@code ORANGEHRM_*} environment variables.
  *
- * <p>It holds the site gate and application credentials, the base values for crafted test data and
+ * <p>It holds the site and application credentials, the base values for crafted test data and
  * the seed records the environment ships with.
  *
  * @author Cyborg Code Syndicate 💍👨💻

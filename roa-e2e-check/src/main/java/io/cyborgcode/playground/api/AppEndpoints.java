@@ -1,7 +1,7 @@
 package io.cyborgcode.playground.api;
 
 import io.cyborgcode.playground.api.authentication.AppAuth;
-import io.cyborgcode.playground.ui.authentication.SiteGate;
+import io.cyborgcode.playground.ui.authentication.SiteAuthentication;
 import io.cyborgcode.roa.api.core.Endpoint;
 import io.restassured.http.ContentType;
 import io.restassured.http.Method;
@@ -16,7 +16,7 @@ import static org.apache.http.HttpHeaders.AUTHORIZATION;
 /**
  * Registry of OrangeHRM endpoints.
  *
- * <p>Every request carries the HTTP Basic header of the {@link SiteGate}. REST endpoints live under
+ * <p>With a site login, every request carries the HTTP Basic header of the {@link SiteAuthentication}. REST endpoints live under
  * {@code api.base.url} ({@code /api/v2}) and also need the session of a logged-in user: either the
  * one {@link AppAuth} opens ({@code @AuthenticateViaApi}) or, in UI tests, the browser's session passed
  * with {@code withHeader(Headers.COOKIE, SessionCookie.getSessionCookie())}.
@@ -108,7 +108,9 @@ public enum AppEndpoints implements Endpoint<AppEndpoints> {
 
    @Override
    public Map<String, List<String>> headers() {
-      return Map.of(AUTHORIZATION, List.of(SiteGate.authorizationHeader()));
+      return SiteAuthentication.isProtected()
+            ? Map.of(AUTHORIZATION, List.of(SiteAuthentication.authorizationHeader()))
+            : Map.of();
    }
 
    @Override

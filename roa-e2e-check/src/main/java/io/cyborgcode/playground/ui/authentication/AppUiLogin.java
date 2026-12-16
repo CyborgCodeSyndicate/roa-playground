@@ -7,20 +7,15 @@ import io.cyborgcode.playground.ui.elements.ButtonFields;
 import io.cyborgcode.playground.ui.elements.InputFields;
 import org.openqa.selenium.By;
 
-import static io.cyborgcode.playground.data.constants.TestConstants.Pages.LOGIN_PATH;
-import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
-
 /**
  * OrangeHRM login implementation used by ROA {@code @AuthenticateViaUi}.
  *
- * <p>Opens the login page through the {@link SiteGate} (HTTP Basic credentials embedded in the URL),
- * submits the username and password and treats the user menu in the top bar as proof of a
- * successful login.
+ * <p>Opens the login page through the {@link SiteAuthentication}, submits the username and password and treats the user
+ * menu in the top bar as proof of a successful login.
  *
  * <p>With {@code cacheCredentials = true} ROA restores a cached session instead: it opens the page the
- * user landed on after logging in and adds the session cookies there. That URL has no site credentials,
- * so a new browser would stop at the site gate and reject the cookies. {@link #login} therefore opens the
- * site through the gate first, which lets the browser reuse the gate's credentials for the site.
+ * user landed on after logging in and adds the session cookies there. A new browser would be refused
+ * by the site on that page, so {@link #login} opens the login page before ROA logs in or restores the session.
  *
  * <pre>{@code
  * @Test
@@ -36,16 +31,13 @@ public class AppUiLogin extends BaseLoginClient {
 
    @Override
    public void login(SuperUiServiceFluent<?> uiService, String username, String password, boolean cache) {
-      if (cache) {
-         uiService.getDriver().get(SiteGate.withCredentials(getUiConfig().baseUrl() + LOGIN_PATH));
-      }
+      SiteAuthentication.openLoginPage(uiService.getNavigation()::navigate);
       super.login(uiService, username, password, cache);
    }
 
    @Override
    protected <T extends UiServiceFluent<?>> void loginImpl(T uiService, String username, String password) {
       uiService
-            .getNavigation().navigate(SiteGate.withCredentials(getUiConfig().baseUrl() + LOGIN_PATH))
             .getInputField().insert(InputFields.USERNAME_FIELD, username)
             .getInputField().insert(InputFields.PASSWORD_FIELD, password)
             .getButtonField().click(ButtonFields.LOGIN_BUTTON);
