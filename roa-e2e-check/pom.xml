@@ -26,30 +26,7 @@
         <logFileName>logs/roa-e2e-check-${playground.environment}.log</logFileName>
         <lombok.version>1.18.48</lombok.version>
         <mariadb.connector.version>3.5.7</mariadb.connector.version>
-        <opentelemetry.version>1.68.0</opentelemetry.version>
     </properties>
-
-    <!-- Selenium's remote (Grid) driver starts OpenTelemetry and needs all its artifacts in one version. Selenium
-         manages most of them, but Spring Boot's BOM holds these three at an older one. Recheck when the parent changes. -->
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>io.opentelemetry</groupId>
-                <artifactId>opentelemetry-common</artifactId>
-                <version>${opentelemetry.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.opentelemetry</groupId>
-                <artifactId>opentelemetry-sdk-metrics</artifactId>
-                <version>${opentelemetry.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.opentelemetry</groupId>
-                <artifactId>opentelemetry-sdk-logs</artifactId>
-                <version>${opentelemetry.version}</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
 
     <dependencies>
         <dependency>
