@@ -1,0 +1,108 @@
+name: OrangeHRM project setup
+description: Playground-only snapshot selection and database tunnel
+inputs:
+  phase:
+    description: discovery, execution or cleanup
+    required: true
+  configuration:
+    description: Public workflow dispatch inputs
+    default: "{}"
+  secret_context:
+    description: In-memory secrets; never log or persist this input
+    default: "{}"
+runs:
+  using: composite
+  steps:
+    - name: Select ROA snapshot for this validation
+      if: ${{ inputs.phase != 'cleanup' && fromJSON(inputs.configuration).parentVersion != '' }}
+      shell: bash
+      env:
+        ROA_PARENT_VERSION: ${{ fromJSON(inputs.configuration).parentVersion }}
+      run: |
+        if [[ ! "$ROA_PARENT_VERSION" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]]; then
+          echo "::error::Invalid parent version."
+          exit 1
+        fi
+        CURRENT_PARENT=$(yq -p=xml -o=yaml -r '.project.parent.version' roa-e2e-check/pom.xml)
+        if [[ "$CURRENT_PARENT" != "$ROA_PARENT_VERSION" ]]; then
+          yq -p=xml -o=xml -i '.project.parent.version = strenv(ROA_PARENT_VERSION)' roa-e2e-check/pom.xml
+        fi
+        echo "Validating ROA parent $ROA_PARENT_VERSION"
+
+    - name: Open OrangeHRM database tunnel
+      if: ${{ inputs.phase == 'execution' && fromJSON(inputs.configuration).useDbTunnel }}
+      shell: bash
+      env:
+        ROA_SSH_HOST: 78.18.4.18
+        ROA_SSH_USER: tunnel
+        ROA_SSH_PORT: '22'
+        ROA_SSH_FORWARDS: '3307:127.0.0.1:3306'
+        ROA_SSH_PRIVATE_KEY: ${{ fromJSON(inputs.secret_context).ORANGEHRM_DB_SSH_KEY }}
+        ROA_SSH_KNOWN_HOSTS: ${{ fromJSON(inputs.configuration).sshKnownHosts }}
+      run: |
+        set +x
+        umask 077
+        if [[ ! "$ROA_SSH_HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ || ! "$ROA_SSH_USER" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*$ ||
+              ! "$ROA_SSH_PORT" =~ ^[0-9]{1,5}$ ]] || (( 10#$ROA_SSH_PORT < 1 || 10#$ROA_SSH_PORT > 65535 )); then
+          echo "::error::Invalid SSH host, user, or port."
+          exit 1
+        fi
+        if [[ -z "$ROA_SSH_PRIVATE_KEY" || -z "$ROA_SSH_KNOWN_HOSTS" ]]; then
+          echo "::error::SSH tunneling requires a private-key secret and verified known_hosts entries."
+          exit 1
+        fi
+        FORWARDS=()
+        while IFS= read -r forwarding || [[ -n "$forwarding" ]]; do
+          forwarding="${forwarding%$'\r'}"
+          [[ -z "$forwarding" ]] && continue
+          if [[ ! "$forwarding" =~ ^([0-9]{1,5}):([A-Za-z0-9][A-Za-z0-9.-]*):([0-9]{1,5})$ ]] ||
+              (( 10#${BASH_REMATCH[1]} < 1 || 10#${BASH_REMATCH[1]} > 65535 || 10#${BASH_REMATCH[3]} < 1 || 10#${BASH_REMATCH[3]} > 65535 )); then
+            echo "::error::Invalid SSH forwarding. Expected local-port:destination-host:destination-port."
+            exit 1
+          fi
+          FORWARDS+=(-L "127.0.0.1:$forwarding")
+        done <<< "$ROA_SSH_FORWARDS"
+        if [[ "${#FORWARDS[@]}" -eq 0 ]]; then
+          echo "::error::SSH tunneling requires at least one forwarding."
+          exit 1
+        fi
+        ROA_SSH_DIRECTORY=$(mktemp -d "$RUNNER_TEMP/roa-ssh.XXXXXXXX")
+        echo "ROA_SSH_DIRECTORY=$ROA_SSH_DIRECTORY" >> "$GITHUB_ENV"
+        PRIVATE_KEY="$ROA_SSH_PRIVATE_KEY"
+        unset ROA_SSH_PRIVATE_KEY
+        ssh-agent -D -a "$ROA_SSH_DIRECTORY/agent.sock" >/dev/null 2>&1 &
+        echo "$!" > "$ROA_SSH_DIRECTORY/agent.pid"
+        for attempt in {1..20}; do
+          [[ -S "$ROA_SSH_DIRECTORY/agent.sock" ]] && break
+          sleep 0.1
+        done
+        printf '%s\n' "${PRIVATE_KEY//$'\r'/}" | SSH_AUTH_SOCK="$ROA_SSH_DIRECTORY/agent.sock" ssh-add - >/dev/null 2>&1
+        unset PRIVATE_KEY
+        printf '%s\n' "$ROA_SSH_KNOWN_HOSTS" > "$ROA_SSH_DIRECTORY/known_hosts"
+        ssh -f -N -M -S "$ROA_SSH_DIRECTORY/control" \
+          -o "IdentityAgent=$ROA_SSH_DIRECTORY/agent.sock" -o IdentityFile=none \
+          -o BatchMode=yes -o StrictHostKeyChecking=yes \
+          -o "UserKnownHostsFile=$ROA_SSH_DIRECTORY/known_hosts" \
+          -o ExitOnForwardFailure=yes -o ConnectTimeout=15 \
+          -o ServerAliveInterval=30 -o ServerAliveCountMax=3 \
+          -p "$ROA_SSH_PORT" "${FORWARDS[@]}" "$ROA_SSH_USER@$ROA_SSH_HOST"
+
+    - name: Close OrangeHRM database tunnel
+      if: ${{ inputs.phase == 'cleanup' }}
+      shell: bash
+      env:
+        ROA_SSH_HOST: 78.18.4.18
+        ROA_SSH_USER: tunnel
+      run: |
+        if [[ -n "${ROA_SSH_DIRECTORY:-}" && "$ROA_SSH_DIRECTORY" == "$RUNNER_TEMP/roa-ssh."* ]]; then
+          if [[ -S "$ROA_SSH_DIRECTORY/control" ]]; then
+            ssh -S "$ROA_SSH_DIRECTORY/control" -O exit "$ROA_SSH_USER@$ROA_SSH_HOST" || true
+          fi
+          if [[ -f "$ROA_SSH_DIRECTORY/agent.pid" ]]; then
+            read -r agent_pid < "$ROA_SSH_DIRECTORY/agent.pid"
+            [[ "$agent_pid" =~ ^[0-9]+$ ]] && kill "$agent_pid" || true
+          fi
+          rm -f -- "$ROA_SSH_DIRECTORY/known_hosts" "$ROA_SSH_DIRECTORY/agent.pid" \
+            "$ROA_SSH_DIRECTORY/agent.sock" "$ROA_SSH_DIRECTORY/control"
+          rmdir -- "$ROA_SSH_DIRECTORY" || true
+        fi

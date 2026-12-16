@@ -1,7 +1,12 @@
 name: ROA validation
+run-name: ROA validation / ${{ inputs.environment }} / ${{ inputs.browserType }}${{ inputs.useGrid && ' Grid' || '' }} / ${{ inputs.parentVersion || 'project POM' }}
 
 permissions:
   contents: write
+
+concurrency:
+  group: roa-e2e-check
+  cancel-in-progress: false
 
 on:
   workflow_dispatch:
@@ -15,30 +20,75 @@ on:
           - staging
           - dev
       tagsInclude:
-        description: JUnit tags to include
+        description: JUnit tags to include (empty runs all tests)
         required: false
         default: shared
       tagsExclude:
-        description: JUnit tags to exclude
+        description: JUnit tags to exclude (use interception together with Selenium Grid)
         required: false
-        default: interception
+        default: ''
+      parentVersion:
+        description: Optional exact ROA parent snapshot to validate
+        required: false
+        type: string
+        default: ''
+      useGrid:
+        description: Use Selenium Grid (interception requires a local Chrome session)
+        required: false
+        type: boolean
+        default: false
+      browserType:
+        description: ROA browser provider (interception requires local Chrome)
+        required: true
+        type: choice
+        default: CHROME
+        options:
+          - CHROME
+          - EDGE
+      useDbTunnel:
+        description: Open the required SSH tunnel (disable only for tests without database access)
+        required: false
+        type: boolean
+        default: true
 
 jobs:
   run:
-    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@orangehrm-test-secrets
+    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@rc/december-2026
     with:
+      ref: ${{ github.sha }}
       kind: ui
       project_module: roa-e2e-check
+      isolate_project_module: true
+      maven_server_ids: github-roa-libraries,github-roa-plugins,github-pandora
+      project_setup: true
+      project_setup_config: |
+        {
+          "parentVersion": ${{ toJSON(inputs.parentVersion) }},
+          "useDbTunnel": ${{ toJSON(inputs.useDbTunnel) }},
+          "sshKnownHosts": ${{ toJSON(vars.ORANGEHRM_DB_SSH_KNOWN_HOSTS) }}
+        }
       java_version: '27'
       test_profiles: e2e,${{ inputs.environment }}
       tags_include: ${{ inputs.tagsInclude }}
       tags_exclude: ${{ inputs.tagsExclude }}
       max_methods_per_job: 4
+      max_runners: 2
       junit_threads_per_job: 2
-      github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
-      test_properties_secret: ROA_TEST_PROPERTIES
-      grid_hub_image: selenium/hub:4.44.0
-      grid_node_image: selenium/node-chrome:4.44.0
-      grid_node_max_sessions: 3
+      mvn_extra_test_args: -Dbrowser.type=${{ inputs.browserType }}
+      use_grid: ${{ inputs.useGrid }}
+      github_environment: orangehrm-shared
+      mvn_secret_test_args: |
+        username=ORANGEHRM_ADMIN_USER
+        password=ORANGEHRM_ADMIN_PASSWORD
+        site.username=ORANGEHRM_SITE_USER
+        site.password=ORANGEHRM_SITE_PASSWORD
+        db.default.host=ORANGEHRM_DB_HOST
+        db.default.port=ORANGEHRM_DB_PORT
+        db.default.name=ORANGEHRM_DB_NAME
+        db.default.username=ORANGEHRM_DB_USER
+        db.default.password=ORANGEHRM_DB_PASSWORD
+      grid_hub_image: selenium/hub:4.54.0
+      grid_node_image: ${{ inputs.browserType == 'EDGE' && 'selenium/node-edge:4.54.0' || 'selenium/node-chrome:4.54.0' }}
+      grid_node_max_sessions: 2
       pages_publish: false
     secrets: inherit
