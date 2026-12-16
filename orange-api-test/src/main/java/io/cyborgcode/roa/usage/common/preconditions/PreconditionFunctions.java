@@ -97,7 +97,7 @@ final class PreconditionFunctions {
 
     static void prepareEmployeeWithPendingLeave(SuperQuest quest, LeaveFixture fixture) {
         prepareEntitledEmployee(quest, fixture);
-        quest.use(RING_OF_LEAVE).submitFridayThroughMonday().verifyTwoDaysReserved();
+        quest.use(RING_OF_LEAVE).submitFridayThroughMonday().verifyPendingReservation();
     }
 
     static void prepareEmployeeWithCurrentEntitlement(SuperQuest quest, LeaveFixture fixture) {
@@ -106,7 +106,7 @@ final class PreconditionFunctions {
 
     static void prepareEmployeeWithOnePendingDay(SuperQuest quest, LeaveFixture fixture) {
         prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, true))
-                .submitFullDayRequest().verifyPendingReservation(1);
+                .submitFullDayRequest().verifyPendingReservation();
     }
 
     static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeave fixture) {
@@ -117,7 +117,7 @@ final class PreconditionFunctions {
             TeamMember otherReport = createTeamMember(quest, leave, OUTSIDE_REPORT);
             prepareSupervisor(quest, leave, OUTSIDE_SUPERVISOR, otherReport.getEmployee());
         }
-        leave.submitFullDayRequest().verifyPendingReservation(1);
+        leave.submitFullDayRequest().verifyPendingReservation();
     }
 
     private static TeamMember createTeamMember(SuperQuest quest, LeaveService leave, TeamActor role) {
@@ -184,7 +184,7 @@ final class PreconditionFunctions {
                     .filter(date -> workweek.getInt(WORKWEEK.get(date.getDayOfWeek().getValue() - 1).path()) == FULL_WORKING_DAY)
                     .filter(date -> !holidays.contains(date)).findFirst()
                     .orElseThrow(() -> new IllegalStateException("Staging leave period has no future full working day"));
-            return new Dates(start, end, day, day);
+            return new Dates(start, end, List.of(day));
         }
         return nextWorkingWeekend(today, start, end, holidays);
     }
@@ -193,7 +193,7 @@ final class PreconditionFunctions {
         JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
         LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
         LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
-        return new Dates(start, end, start, end);
+        return new Dates(start, end, List.of());
     }
 
     private static JsonPath readCalendar(SuperQuest quest, Endpoint<OrangeHrmEndpoints> endpoint) {
@@ -219,7 +219,7 @@ final class PreconditionFunctions {
         while (!friday.plusDays(DAYS_TO_MONDAY).isAfter(end)) {
             LocalDate monday = friday.plusDays(DAYS_TO_MONDAY);
             if (!holidays.contains(friday) && !holidays.contains(monday)) {
-                return new Dates(start, end, friday, monday);
+                return new Dates(start, end, List.of(friday, monday));
             }
             friday = friday.plusWeeks(1);
         }

@@ -40,7 +40,7 @@ class FullDayLeaveTest extends BaseQuest {
     void fullDayLeave_submitFridayThroughMonday_reservesTwoWorkingDays(Quest quest) {
         quest.use(RING_OF_LEAVE)
                 .submitFridayThroughMonday()
-                .verifyTwoDaysReserved()
+                .verifyPendingReservation()
                 .complete();
     }
 

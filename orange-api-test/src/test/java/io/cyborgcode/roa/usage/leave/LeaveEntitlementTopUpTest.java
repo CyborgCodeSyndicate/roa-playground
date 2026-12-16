@@ -28,8 +28,6 @@ import org.springframework.test.context.bean.override.convention.TestBean;
 class LeaveEntitlementTopUpTest extends BaseQuest {
     private static final int TOP_UP_DAYS = 2;
     private static final int NEGATIVE_TOP_UP_DAYS = -2;
-    private static final int NO_RESERVED_DAYS = 0;
-    private static final int ONE_RESERVED_DAY = 1;
 
     @TestBean(name = "restClient", enforceOverride = true,
             methodName = "io.cyborgcode.roa.usage.api.authentication.OrangeHrmApiReporting#withoutPayloads")
@@ -44,7 +42,7 @@ class LeaveEntitlementTopUpTest extends BaseQuest {
     void entitlement_addTwoDays_increasesGrantedAndAvailableDays(Quest quest) {
         quest.use(RING_OF_LEAVE)
                 .addEntitlementDays(TOP_UP_DAYS)
-                .verifyEntitlementTopUp(TOP_UP_DAYS, NO_RESERVED_DAYS)
+                .verifyEntitlementTopUp(TOP_UP_DAYS)
                 .complete();
     }
 
@@ -57,7 +55,7 @@ class LeaveEntitlementTopUpTest extends BaseQuest {
     void entitlement_addTwoDays_preservesPendingReservation(Quest quest) {
         quest.use(RING_OF_LEAVE)
                 .addEntitlementDays(TOP_UP_DAYS)
-                .verifyEntitlementTopUp(TOP_UP_DAYS, ONE_RESERVED_DAY)
+                .verifyEntitlementTopUp(TOP_UP_DAYS)
                 .complete();
     }
 

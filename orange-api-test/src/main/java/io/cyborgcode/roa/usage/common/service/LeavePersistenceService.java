@@ -4,11 +4,14 @@ import static io.cyborgcode.roa.db.storage.StorageKeysDb.DB;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.QUERY_RESULT;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.ACTIVE_FLAG;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.CANCELLED;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.DAYS_PER_FULL_WORKDAY;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.DIRECT_REPORTING;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.PENDING_APPROVAL;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.REJECTED;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SCHEDULED;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SOFT_DELETED_FLAG;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.CALENDAR_DATE;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.DELETED;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.EMPLOYEE;
@@ -99,8 +102,9 @@ public class LeavePersistenceService extends FluentService {
         return snapshot;
     }
 
-    Snapshot verifyPendingReservation(Scenario scenario, int days) {
+    Snapshot verifyPendingReservation(Scenario scenario) {
         Snapshot snapshot = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+        int days = scenario.expectedReservationDays();
         validateReservation(snapshot, scenario, PENDING_APPROVAL, days);
         validateEntitlement(snapshot, scenario, days);
         return snapshot;
@@ -108,8 +112,9 @@ public class LeavePersistenceService extends FluentService {
 
     void verifyScheduledReservation(Scenario scenario, Snapshot baseline) {
         Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
-        validateReservation(current, scenario, SCHEDULED, 1);
-        validateEntitlement(current, scenario, 1);
+        int days = scenario.expectedReservationDays();
+        validateReservation(current, scenario, SCHEDULED, days);
+        validateEntitlement(current, scenario, days);
         verifyOriginalRequestAndDays(baseline, current);
         Assertions.assertAll("Approval keeps the original reservation",
                 () -> Assertions.assertEquals(baseline.allocations(), current.allocations(), "Allocation rows"),
@@ -130,10 +135,11 @@ public class LeavePersistenceService extends FluentService {
                 current.days().stream().map(row -> integer(row, ID)).toList(), "Original request day IDs");
     }
 
-    void verifyEntitlementTopUp(Scenario scenario, Snapshot baseline, int granted, int reserved) {
+    void verifyEntitlementTopUp(Scenario scenario, Snapshot baseline, int granted) {
         Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
-        validateEntitlement(current, scenario, granted, reserved);
-        requireRows(current.allocations(), reserved);
+        int reservedDays = scenario.expectedReservationDays();
+        validateEntitlement(current, scenario, granted, reservedDays);
+        requireRows(current.allocations(), reservedDays);
         verifyUnchangedRequests(baseline, current);
     }
 
@@ -204,12 +210,12 @@ public class LeavePersistenceService extends FluentService {
         List<Map<String, Object>> remaining = ownedRows(OWNED_ENTITLEMENTS, owned.employee(), owned.leaveType(), owned.entitlement());
         Assertions.assertEquals(owned.beforeCancellation().entitlements().stream().map(row -> integer(row, ID)).toList(),
                 remaining.stream().map(row -> integer(row, ID)).toList(), "Retained entitlement IDs");
-        remaining.forEach(row -> validateFields(row, value(DELETED, 1)));
+        remaining.forEach(row -> validateFields(row, value(DELETED, SOFT_DELETED_FLAG)));
         return this;
     }
 
     public LeavePersistenceService verifyAccountSoftDeleted(String marker, int account) {
-        validateFields(markerRow(ACCOUNT_BY_MARKER, marker), value(ID, account), value(DELETED, 1));
+        validateFields(markerRow(ACCOUNT_BY_MARKER, marker), value(ID, account), value(DELETED, SOFT_DELETED_FLAG));
         return this;
     }
 
@@ -261,7 +267,7 @@ public class LeavePersistenceService extends FluentService {
     public LeavePersistenceService verifyCleanup(String marker, OwnedFixtures owned) {
         verifyPersonRemoved(marker, owned.employee());
         if (owned.leaveType() > 0) {
-            validateFields(markerRow(LEAVE_TYPE_BY_MARKER, marker), value(ID, owned.leaveType()), value(DELETED, 1));
+            validateFields(markerRow(LEAVE_TYPE_BY_MARKER, marker), value(ID, owned.leaveType()), value(DELETED, SOFT_DELETED_FLAG));
         }
         Snapshot after = snapshot(owned.employee(), owned.leaveType(), owned.entitlement());
         validateNoRequests(after);
@@ -276,7 +282,8 @@ public class LeavePersistenceService extends FluentService {
     private void validateEntitlement(Snapshot snapshot, Scenario scenario, int granted, int used) {
         requireRows(snapshot.entitlements(), 1);
         validateFields(snapshot.entitlements().get(0), value(ID, scenario.getEntitlementId()),
-                value(EMPLOYEE, scenario.getEmployeeNumber()), value(LEAVE_TYPE, scenario.getLeaveTypeId()), value(DELETED, 0),
+                value(EMPLOYEE, scenario.getEmployeeNumber()), value(LEAVE_TYPE, scenario.getLeaveTypeId()),
+                value(DELETED, ACTIVE_FLAG),
                 value(PERIOD_START, scenario.getDates().periodStart().toString()),
                 value(PERIOD_END, scenario.getDates().periodEnd().toString()),
                 value(GRANTED_DAYS, fixedDays(granted, GRANTED_SCALE)),
@@ -298,7 +305,7 @@ public class LeavePersistenceService extends FluentService {
 
         String from = scenario.getDates().from().toString();
         String to = scenario.getDates().to().toString();
-        List<String> expectedWorkingDates = from.equals(to) ? List.of(from) : List.of(from, to);
+        List<String> expectedWorkingDates = scenario.getDates().workingDates().stream().map(LocalDate::toString).toList();
         List<Map<String, Object>> workingDays = snapshot.days().stream()
                 .filter(day -> expectedWorkingDates.contains(day.get(LEAVE_DATE.column()))).toList();
         requireRows(workingDays, expectedWorkingDates.size());
@@ -310,7 +317,8 @@ public class LeavePersistenceService extends FluentService {
             Assertions.assertTrue(date.compareTo(from) >= 0 && date.compareTo(to) <= 0,
                     "Leave day falls within the submitted range");
         });
-        workingDays.forEach(day -> validateFields(day, value(STATUS, dayStatus), value(LENGTH_DAYS, fixedDays(1, USED_SCALE))));
+        workingDays.forEach(day -> validateFields(day, value(STATUS, dayStatus),
+                value(LENGTH_DAYS, fixedDays(DAYS_PER_FULL_WORKDAY, USED_SCALE))));
         if (reservedDays == 0) {
             requireRows(snapshot.allocations(), 0);
         } else {
@@ -325,7 +333,7 @@ public class LeavePersistenceService extends FluentService {
                     .filter(link -> integer(link, LEAVE_DAY) == integer(day, ID))
                     .map(link -> new BigDecimal(link.get(LENGTH_DAYS.column()).toString()))
                     .reduce(BigDecimal.ZERO, BigDecimal::add);
-            assertDays(1, allocation, "One allocated day on " + day.get(LEAVE_DATE.column()));
+            assertDays(DAYS_PER_FULL_WORKDAY, allocation, "One allocated day on " + day.get(LEAVE_DATE.column()));
         });
         allocations.forEach(link -> {
             validateFields(link, value(ENTITLEMENT, entitlement));
@@ -379,7 +387,7 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private static boolean isActive(Map<String, Object> row) {
-        return !row.isEmpty() && integer(row, DELETED) == 0;
+        return !row.isEmpty() && integer(row, DELETED) == ACTIVE_FLAG;
     }
 
     private static Map<String, Object> soleRow(List<Map<String, Object>> rows) {

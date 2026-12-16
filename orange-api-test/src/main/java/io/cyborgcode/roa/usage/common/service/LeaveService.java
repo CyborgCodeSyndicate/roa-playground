@@ -24,10 +24,13 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.LEAVE_TYPE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.TOTAL;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE_PERSISTENCE;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_ACTION_NOT_ALLOWED;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
+import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.OVERLAPPING_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.PENDING_APPROVAL;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.REJECTED;
 import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SCHEDULED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.WORKING_DAYS;
+import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.ENTITLEMENT;
 import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.FROM_DATE;
 import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
 import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
@@ -110,22 +113,23 @@ public class LeaveService extends FluentService {
 
     public LeaveService rejectEntitlementAdjustment(int days) {
         quest.use(RING_OF_API).requestAndValidate(POST_ENTITLEMENT, entitlementAdjustment(days), status(SC_UNPROCESSABLE_ENTITY));
-        Assertions.assertEquals(List.of("entitlement"),
+        Assertions.assertEquals(List.of(ENTITLEMENT),
                 response(POST_ENTITLEMENT).jsonPath().getList(INVALID_PARAMETER_KEYS.path(), String.class),
                 "The adjustment amount is the only invalid parameter");
         return this;
     }
 
-    public LeaveService verifyEntitlementTopUp(int addedDays, int reservedDays) {
+    public LeaveService verifyEntitlementTopUp(int addedDays) {
         Scenario scenario = scenario();
+        int reservedDays = scenario.expectedReservationDays();
         int granted = scenario.fixture.entitledDays() + addedDays;
         validateEntitlementBalance(granted, granted - reservedDays);
         if (reservedDays == 0) {
             validateEmptyListing();
         } else {
-            validateListing(PENDING_APPROVAL, reservedDays);
+            validateListing(PENDING_APPROVAL);
         }
-        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyEntitlementTopUp(scenario, scenario.baseline, granted, reservedDays);
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyEntitlementTopUp(scenario, scenario.baseline, granted);
         return this;
     }
 
@@ -152,18 +156,14 @@ public class LeaveService extends FluentService {
         return this;
     }
 
-    /** Verifies the reservation and retains the checked rows for a subsequent rejection assertion. */
-    public LeaveService verifyTwoDaysReserved() {
-        return verifyPendingReservation(WORKING_DAYS);
-    }
-
-    /** Verifies and stores the current pending request before a supervisor action. */
-    public LeaveService verifyPendingReservation(int reservedDays) {
+    /** Verifies the expected pending reservation and retains its rows for later comparisons. */
+    public LeaveService verifyPendingReservation() {
         Scenario scenario = scenario();
+        int reservedDays = scenario.expectedReservationDays();
         int remainingBalance = scenario.fixture.entitledDays() - reservedDays;
         validateBalance(remainingBalance);
-        validateListing(PENDING_APPROVAL, reservedDays);
-        scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyPendingReservation(scenario, reservedDays);
+        validateListing(PENDING_APPROVAL);
+        scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyPendingReservation(scenario);
         log.info("Leave pending employee={} request={} allocatedDays={} remainingBalance={}",
                 scenario.employeeNumber, scenario.requestId, reservedDays, remainingBalance);
         return this;
@@ -179,7 +179,7 @@ public class LeaveService extends FluentService {
 
     public LeaveService approveRejectedAsDirectSupervisor() {
         return decide(DIRECT_SUPERVISOR, "APPROVE", status(SC_BAD_REQUEST),
-                field(ERROR_MESSAGE, "Performed action not allowed"));
+                field(ERROR_MESSAGE, LEAVE_ACTION_NOT_ALLOWED));
     }
 
     public LeaveService approveAsUnrelatedSupervisor() {
@@ -188,15 +188,15 @@ public class LeaveService extends FluentService {
 
     public LeaveService verifyScheduledWithOriginalReservation() {
         Scenario scenario = scenario();
-        validateListing(SCHEDULED, 1);
-        validateBalance(scenario.fixture.entitledDays() - 1);
+        validateListing(SCHEDULED);
+        validateBalance(scenario.fixture.entitledDays() - scenario.expectedReservationDays());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyScheduledReservation(scenario, scenario.baseline);
         return this;
     }
 
     public LeaveService verifyRejectedAndRememberState() {
         Scenario scenario = scenario();
-        validateListing(REJECTED, 1);
+        validateListing(REJECTED);
         validateBalance(scenario.fixture.entitledDays());
         scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyReleasedReservation(scenario, scenario.baseline);
         return this;
@@ -207,12 +207,13 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService verifyPendingUnchanged() {
-        return verifyDecisionDenied(PENDING_APPROVAL, scenario().fixture.entitledDays() - 1);
+        Scenario scenario = scenario();
+        return verifyDecisionDenied(PENDING_APPROVAL, scenario.fixture.entitledDays() - scenario.expectedReservationDays());
     }
 
     private LeaveService verifyDecisionDenied(int originalStatus, int balance) {
         Scenario scenario = scenario();
-        validateListing(originalStatus, 1);
+        validateListing(originalStatus);
         validateBalance(balance);
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.baseline);
         return this;
@@ -236,13 +237,13 @@ public class LeaveService extends FluentService {
 
     public LeaveService rejectOverlap() {
         LocalDate friday = scenario().dates.from();
-        rejectRequest(friday, friday, "Overlapping Leave Request Found");
+        rejectRequest(friday, friday, OVERLAPPING_LEAVE_REQUEST);
         return this;
     }
 
     public LeaveService rejectInsufficientBalance() {
         Dates dates = scenario().dates;
-        rejectRequest(dates.from(), dates.to(), "Leave Balance Exceeded");
+        rejectRequest(dates.from(), dates.to(), LEAVE_BALANCE_EXCEEDED);
         return this;
     }
 
@@ -252,8 +253,8 @@ public class LeaveService extends FluentService {
         if (scenario.requestId == 0) {
             validateEmptyListing();
         } else {
-            validateListing(PENDING_APPROVAL, WORKING_DAYS);
-            balance -= WORKING_DAYS;
+            validateListing(PENDING_APPROVAL);
+            balance -= scenario.expectedReservationDays();
         }
         validateEntitlementBalance(scenario.fixture.entitledDays(), balance);
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.baseline);
@@ -301,11 +302,7 @@ public class LeaveService extends FluentService {
         return this;
     }
 
-    public LeaveService validatePendingListing() {
-        return validateListing(PENDING_APPROVAL, WORKING_DAYS);
-    }
-
-    private LeaveService validateListing(int expectedStatus, int expectedDays) {
+    private LeaveService validateListing(int expectedStatus) {
         Scenario scenario = scenario();
         JsonPath myLeave = myLeave();
         Dates dates = scenario.dates;
@@ -320,7 +317,8 @@ public class LeaveService extends FluentService {
                 () -> Assertions.assertEquals(listingEnd, myLeave.getString(FIRST_REQUEST_END.path()), "List last date"),
                 () -> Assertions.assertEquals(List.of(expectedStatus),
                         myLeave.getList(FIRST_REQUEST_STATUS_IDS.path(), Integer.class), "Only the expected status is shown"),
-                () -> LeavePersistenceService.assertDays(expectedDays, myLeave.get(FIRST_REQUEST_PENDING_DAYS.path()), "Listed days"));
+                () -> LeavePersistenceService.assertDays(scenario.expectedReservationDays(),
+                        myLeave.get(FIRST_REQUEST_PENDING_DAYS.path()), "Listed days"));
         return this;
     }
 
@@ -356,8 +354,19 @@ public class LeaveService extends FluentService {
         return Assertion.builder().target(BODY).key(field.path()).type(IS).expected(expected).build();
     }
 
-    /** Dates selected from the effective leave calendar for one scenario. */
-    public record Dates(LocalDate periodStart, LocalDate periodEnd, LocalDate from, LocalDate to) {
+    /** Effective period and dates selected for a full-day request, if any. */
+    public record Dates(LocalDate periodStart, LocalDate periodEnd, List<LocalDate> workingDates) {
+        public Dates {
+            workingDates = List.copyOf(workingDates);
+        }
+
+        public LocalDate from() {
+            return workingDates.isEmpty() ? periodStart : workingDates.get(0);
+        }
+
+        public LocalDate to() {
+            return workingDates.isEmpty() ? periodEnd : workingDates.get(workingDates.size() - 1);
+        }
     }
 
     /** Invocation data shared by the provisioning, leave and teardown operations. */
@@ -380,6 +389,10 @@ public class LeaveService extends FluentService {
         private Scenario(LeaveFixture fixture, Dates dates) {
             this.fixture = fixture;
             this.dates = dates;
+        }
+
+        int expectedReservationDays() {
+            return dates.workingDates().size();
         }
 
         public void recordEmployee(int employeeNumber) {
