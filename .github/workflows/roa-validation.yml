@@ -22,7 +22,7 @@ on:
       tagsInclude:
         description: JUnit tags to include
         required: false
-        default: ''
+        default: shared
       tagsExclude:
         description: JUnit tags to exclude
         required: false

@@ -57,5 +57,5 @@ Other public operations without end-to-end evidence include action cell lookups 
 
 | Target | Java | Result |
 | --- | --- | --- |
-| Team deployment and its database from the workstation | Corretto 17.0.12 | 73 of 73 passed, with interception. Since then 2 tests were added and 3 extended; the 21 tests of those five classes pass, but the full suite of 75 has not run yet. |
+| Team deployment and its database from the workstation | Corretto 17.0.12 | 75 of 75 passed, with interception and the database tests |
 | Team deployment and its database from GitHub Actions | Temurin 27 | Not run yet with these tests |
