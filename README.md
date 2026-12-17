@@ -22,7 +22,7 @@ Select the tests by tag with `-Dinclude.tags` and `-Dexclude.tags`. Tag names ar
 
 | Tag | Tests | Purpose |
 | --- | --- | --- |
-| `Regression` | 73 | The whole suite |
+| `Regression` | 75 | The whole suite |
 | `shared` | 24 | A smaller set that covers most ROA features; the workflow's default |
 | `Smoke` | 10 | The quickest check of the main features, part of `shared` |
 | `interception` | 2 | Tests that record browser requests; they need a local Chrome |
@@ -47,9 +47,13 @@ The team deployment's database is private. The team guide describes its authoriz
 
 ## GitHub Actions
 
-Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. Staging uses the team deployment and the protected `orangehrm-shared` GitHub environment. Dev requires a runner-reachable deployment and a `ROA_TEST_PROPERTIES` secret in `orangehrm-dev` with its standard ROA URL and credential properties. The workflow runs the `shared` tag and excludes `interception` by default. It has no database access, so database tests are skipped.
+Choose `staging` or `dev` in **Run workflow**. The choice sets the Maven profile, which selects the matching `config-*.properties` and `test_data-*.properties` files. The workflow runs the `shared` tag by default; leave the tag empty to run every test.
 
-The [shared workflow branch](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/orangehrm-test-secrets) owns test discovery, fan-out, Grid, and Allure reporting. It reads the selected GitHub Secret as a JSON object and passes each entry as a separate Maven property. Maven package credentials use their existing inputs.
+The [shared workflow](https://github.com/CyborgCodeSyndicate/roa-github-workflows/tree/rc/december-2026), `roa-tests.yml` on its `rc/december-2026` branch, owns test discovery, fan-out, the optional Selenium Grid, and Allure reporting. Both profiles run in the protected `orangehrm-shared` GitHub environment, which accepts only the branches it allows. The workflow's `mvn_secret_test_args` maps each `ORANGEHRM_*` secret of that environment to a ROA property, such as `password` or `db.default.password`. Maven package credentials use their existing inputs.
+
+The project's own action, `.github/actions/roa-project-setup`, runs inside each job of the shared workflow. It switches the ROA parent to the snapshot given in **Run workflow**, if any, and opens and closes the SSH tunnel to the team database, so database tests can run on GitHub too. The tunnel uses the `ORANGEHRM_DB_SSH_KEY` secret and the `ORANGEHRM_DB_SSH_KNOWN_HOSTS` variable; turn **Open the required SSH tunnel** off only for tests without database access.
+
+Tests run in a local Chrome on each runner by default. With **Use Selenium Grid**, also exclude the `interception` tag. Each job takes up to 4 test methods and runs them on 2 JUnit threads, and at most 2 jobs run at the same time. The report is not published to GitHub Pages until the report of the first run has been checked for credentials.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 
