@@ -20,11 +20,11 @@ on:
           - staging
           - dev
       tagsInclude:
-        description: JUnit tags to include (empty runs all tests)
+        description: JUnit tags to include
         required: false
-        default: shared
+        default: ''
       tagsExclude:
-        description: JUnit tags to exclude (use interception together with Selenium Grid)
+        description: JUnit tags to exclude
         required: false
         default: ''
       parentVersion:
