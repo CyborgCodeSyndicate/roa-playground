@@ -1,0 +1,28 @@
+🤖 CYBORG 🤖 2026-12-17T20:16:37,168 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Executing database query: UPDATE ohrm_skill SET description = 'Maintains automated checks' WHERE name = 'Test Automation 653461532'
+🤖 CYBORG 🤖 2026-12-17T20:16:37,331 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:16:37,359 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T20:16:37,412 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:16:37,416 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Executing database query: SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'
+🤖 CYBORG 🤖 2026-12-17T20:16:37,572 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Query 'SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'' executed in 151ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T20:16:37,585 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Extracting value from query result: 'SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'' using JSONPath expression: '$[0].description' and casting to 'String'.
+🤖 CYBORG 🤖 2026-12-17T20:16:37,601 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T20:16:37,669 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:16:37,676 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Executing database query: SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'
+🤖 CYBORG 🤖 2026-12-17T20:16:37,831 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Query 'SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'' executed in 151ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T20:16:37,843 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:16:37,874 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T20:16:37,885 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [id, name, description], Actual: [name, description, id])
+🤖 CYBORG 🤖 2026-12-17T20:16:38,500 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] VALIDATION [QUEST] - ✔ Validation passed: GREATER_THAN (Expected: 0, Actual: 581)
+🤖 CYBORG 🤖 2026-12-17T20:16:38,545 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:16:38,561 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:16:38,584 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:16:38,731 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T20:16:38,831 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:16:38,849 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Executing database query: DELETE FROM ohrm_skill WHERE name = 'Test Automation 653461532'
+🤖 CYBORG 🤖 2026-12-17T20:16:39,103 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:16:39,126 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Executing database query: SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'
+🤖 CYBORG 🤖 2026-12-17T20:16:39,302 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] STEP  [DB] - Query 'SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 653461532'' executed in 153ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T20:16:39,328 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:16:39,341 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T20:16:39,361 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_SKILLS_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T20:16:39,457 [scenario=SkillDbTests.skillRow_insertedAndUpdated_readBack] INFO  [QUEST] - The quest of 'skillRow_insertedAndUpdated_readBack(Quest, SkillDto)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.

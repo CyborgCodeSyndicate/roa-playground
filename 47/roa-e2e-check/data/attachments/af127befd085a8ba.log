@@ -1,0 +1,78 @@
+🤖 CYBORG 🤖 2026-12-17T20:13:07,436 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T20:13:10,178 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest: 'sortTable_employeeId_ordersRowsBothWays(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:13:10,187 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T20:13:12,612 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:12,844 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:13,028 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:13:15,285 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:13:15,291 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:16,235 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,242 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,462 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,466 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'Automation180034085' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,635 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,639 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'T180034085' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:16,744 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T20:13:16,768 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:13:21,681 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:13:21,684 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:22,464 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,467 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,535 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,538 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'Automation800678317' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,664 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,667 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Inserting value: 'T800678317' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:13:22,745 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T20:13:22,770 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:13:26,873 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:13:26,876 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:27,132 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:13:27,134 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:27,208 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Sorting table for class 'EmployeeEntry' on column 'io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000021f08000@4f63aea7' using sorting strategy 'DESC'
+🤖 CYBORG 🤖 2026-12-17T20:13:28,368 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:13:28,370 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:13:28,372 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:28,378 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Reading table as class 'EmployeeEntry' with fields [io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000021f08000@4f63aea7]
+🤖 CYBORG 🤖 2026-12-17T20:13:28,576 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:28,579 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:13:28,582 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:13:28,584 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:13:28,585 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:28,591 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Sorting table for class 'EmployeeEntry' on column 'io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000021f08000@4f63aea7' using sorting strategy 'ASC'
+🤖 CYBORG 🤖 2026-12-17T20:13:29,249 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:13:29,251 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:13:29,253 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:29,261 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [UI] - Reading table as class 'EmployeeEntry' with fields [io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000021f08000@4f63aea7]
+🤖 CYBORG 🤖 2026-12-17T20:13:29,451 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:13:29,453 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:13:29,454 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:13:29,455 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:13:29,457 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:13:29,537 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - Screenshot taken and stored for: sortTable_employeeId_ordersRowsBothWays(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:13:29,542 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:13:29,567 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:13:29,951 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T20:13:30,842 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 883ms.
+🤖 CYBORG 🤖 2026-12-17T20:13:30,932 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:13:30,948 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:13:31,668 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 716ms.
+🤖 CYBORG 🤖 2026-12-17T20:13:31,678 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:13:31,680 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:13:31,688 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T180034085}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:13:31,696 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T180034085.
+🤖 CYBORG 🤖 2026-12-17T20:13:32,127 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T180034085 in 426ms.
+🤖 CYBORG 🤖 2026-12-17T20:13:32,139 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:13:32,143 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:13:32,466 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:13:32,473 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T800678317}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:13:32,477 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T800678317.
+🤖 CYBORG 🤖 2026-12-17T20:13:32,895 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T800678317 in 413ms.
+🤖 CYBORG 🤖 2026-12-17T20:13:32,900 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:13:32,903 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:13:32,917 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:13:33,057 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T20:13:33,506 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 444ms.
+🤖 CYBORG 🤖 2026-12-17T20:13:33,510 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:13:33,513 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:13:33,515 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T20:13:33,522 [scenario=EmployeeListTableTests.sortTable_employeeId_ordersRowsBothWays] INFO  [QUEST] - The quest of 'sortTable_employeeId_ordersRowsBothWays(Quest)' has concluded with glory. Status: SUCCESS. Duration: 27 seconds.

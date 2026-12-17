@@ -1,0 +1,13 @@
+{
+    "data": {
+        "id": 580,
+        "name": "Test Automation 969302483",
+        "description": "Writes automated checks"
+    },
+    "meta": [
+        
+    ],
+    "rels": [
+        
+    ]
+}

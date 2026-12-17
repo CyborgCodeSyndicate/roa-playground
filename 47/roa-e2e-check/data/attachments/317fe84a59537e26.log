@@ -1,0 +1,15 @@
+🤖 CYBORG 🤖 2026-12-17T20:17:03,756 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:03,765 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,122 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] STEP  [UI] - Checking if input component of type: 'OXD_INPUT_TYPE' is enabled.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,281 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,287 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,291 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:17:04,350 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] STEP  [UI] - Deactivating toggle with locator By.cssSelector: .orangehrm-employee-form .oxd-switch-wrapper for toggle component OXD_TOGGLE_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:17:04,557 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:17:04,591 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] STEP  [UI] - Checking if toggle with locator By.cssSelector: .orangehrm-employee-form .oxd-switch-wrapper is activated for toggle component OXD_TOGGLE_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:17:04,659 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,663 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,672 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:04,675 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:17:04,840 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - Screenshot taken and stored for: addEmployeeForm_switchLoginDetails_onAndOff(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:17:04,858 [scenario=AddEmployeeFormTests.addEmployeeForm_switchLoginDetails_onAndOff] INFO  [QUEST] - The quest of 'addEmployeeForm_switchLoginDetails_onAndOff(Quest)' has concluded with glory. Status: SUCCESS. Duration: 32 seconds.

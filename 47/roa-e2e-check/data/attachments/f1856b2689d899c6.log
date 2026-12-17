@@ -1,0 +1,57 @@
+🤖 CYBORG 🤖 2026-12-17T20:14:55,893 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T20:14:56,062 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T20:15:04,729 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest: 'workShift_assignTwoEmployees_keepsBoth(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:15:04,761 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T20:15:07,554 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:15:07,916 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:15:08,207 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:15:11,009 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:15:12,635 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP 🤖 CYBORG 🤖 2026-12-17T20:15:12,723 [scenario=EmployeeTests.addEmployee_interceptedResponse_returnsEmployeeViaApi] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:15:12,729 [scenario=EmployeeTes🤖 CYBORG 🤖 2026-12-17T20:15:12,934 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:15:12,943 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value: 'Automation959834403' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:15:13,026 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Clicking button using locator: By.cssSe🤖 CYBORG 🤖 2026-12-17T20:15:13,053 [scenar🤖 CYBORG 🤖 2026-12-17T20:15:13,175 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:15:13,187 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Inserting value: 'T959834403' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:15:13,392 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T20:15:13,436 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:15:19,132 [scenario=Empl🤖 CYBORG 🤖 2026-12-17T20:15:19,220 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - I🤖 CYBORG 🤖 2026-12-17T20:15:19,608 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:🤖 CYBORG 🤖 2026-12-17T20:15:24,071 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T20:15:24,074 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:15:24,374 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:15:24,901 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Selecting options [Test Automation959834403, Test Automation924639130] in container with locator By.cssSelector: .oxd-input-group:has(.oxd-autocomplete-wrapper) for select component OXD_AUTOCOMPLETE_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:15:27,716 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:15:27,730 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Getting selected options in container with locator By.cssSelector: .oxd-input-group:has(.oxd-autocomplete-wrapper) for select component OXD_AUTOCOMPLETE_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:15:27,756 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:15:27,759 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:15:27,929 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [UI] - Getting selected options in container with locator By.cssSelector: .oxd-input-group:has(.oxd-autocomplete-wrapper) for select component OXD_AUTOCOMPLETE_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:15:27,953 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:15:27,958 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:15:27,959 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:15:27,960 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:15:28,022 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - Screenshot taken and stored for: workShift_assignTwoEmployees_keepsBoth(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:15:28,025 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:15:28,046 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:15:28,391 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T20:15:29,246 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 849ms.
+🤖 CYBORG 🤖 2026-12-17T20:15:29,331 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:15:29,347 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:15:29,997 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 646ms.
+🤖 CYBORG 🤖 2026-12-17T20:15:30,012 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:15:30,017 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:15:30,029 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T959834403}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:15:30,038 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T959834403.
+🤖 CYBORG 🤖 2026-12-17T20:15:30,455 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T959834403 in 413ms.
+🤖 CYBORG 🤖 2026-12-17T20:15:30,467 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:15:30,470 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:15:30,730 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:15:30,736 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T924639130}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:15:30,740 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T924639130.
+🤖 CYBORG 🤖 2026-12-17T20:15:31,145 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T924639130 in 402ms.
+🤖 CYBORG 🤖 2026-12-17T20:15:31,150 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:15:31,151 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:15:31,163 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:15:31,255 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T20:15:31,672 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 413ms.
+🤖 CYBORG 🤖 2026-12-17T20:15:31,676 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:15:31,677 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:15:31,678 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T20:15:31,681 [scenario=AdminTests.workShift_assignTwoEmployees_keepsBoth] INFO  [QUEST] - The quest of 'workShift_assignTwoEmployees_keepsBoth(Quest)' has concluded with glory. Status: SUCCESS. Duration: 39 seconds.

@@ -1,0 +1,13 @@
+🤖 CYBORG 🤖 2026-12-17T20:13:29,216 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+363 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:07,417 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Clicking link OXD_LINK_TYPE using locator By.cssSelector: [role=menuitem][href$='/auth/logout']
+🤖 CYBORG 🤖 2026-12-17T20:14:07,949 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:09,262 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:14:09,299 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:09,302 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:09,304 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:09,315 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:09,317 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:09,322 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:14:09,408 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - Screenshot taken and stored for: logout_adminSession_requiresLoginAgain(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:14:09,415 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest of 'logout_adminSession_requiresLoginAgain(Quest)' has concluded with glory. Status: SUCCESS. Duration: 48 seconds.

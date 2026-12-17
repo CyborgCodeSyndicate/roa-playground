@@ -1,0 +1,62 @@
+🤖 CYBORG 🤖 2026-12-17T20:17:30,471 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T20:17:30,621 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T20:17:36,898 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest: 'addEmployee_viaUi_returnedByApiAndStored(Quest, Employee)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:17:36,907 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T20:17:39,735 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:17:40,057 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:17:40,189 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:17:42,024 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:17:42,029 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:17:42,985 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:17:42,989 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:17:43,142 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:17:43,148 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value: 'Automation752486508' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:17:43,264 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:17:43,269 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Inserting value: 'T752486508' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:17:43,342 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T20:17:43,368 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:17:47,718 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:47,721 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:17:47,955 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {nameOrId=T752486508}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:17:48,108 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T752486508.
+🤖 CYBORG 🤖 2026-12-17T20:17:48,864 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T752486508 in 745ms.
+🤖 CYBORG 🤖 2026-12-17T20:17:48,894 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Starting response validation with 4 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:17:49,178 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:17:49,202 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T20:17:49,322 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test, Actual: Test)
+🤖 CYBORG 🤖 2026-12-17T20:17:49,326 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Automation752486508, Actual: Automation752486508)
+🤖 CYBORG 🤖 2026-12-17T20:17:49,328 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:49,334 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T20:17:49,357 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [DB] - Registered database driver for type: MARIADB
+🤖 CYBORG 🤖 2026-12-17T20:17:49,943 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [DB] - Successfully created connection for URL: jdbc:mariadb://127.0.0.1:3307/orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:17:49,946 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T20:17:49,948 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T752486508'
+🤖 CYBORG 🤖 2026-12-17T20:17:50,090 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T752486508'' executed in 139ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T20:17:50,093 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:17:50,132 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T20:17:50,136 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test, Actual: Test)
+🤖 CYBORG 🤖 2026-12-17T20:17:50,138 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Automation752486508, Actual: Automation752486508)
+🤖 CYBORG 🤖 2026-12-17T20:17:50,140 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:17:50,142 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:17:50,226 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - Screenshot taken and stored for: addEmployee_viaUi_returnedByApiAndStored(Quest, Employee)
+🤖 CYBORG 🤖 2026-12-17T20:17:50,231 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:17:50,251 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:17:50,262 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T20:17:50,719 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 453ms.
+🤖 CYBORG 🤖 2026-12-17T20:17:50,777 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:17:50,784 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:17:51,472 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 683ms.
+🤖 CYBORG 🤖 2026-12-17T20:17:51,480 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:17:51,482 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:17:51,487 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T752486508}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:17:51,495 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T752486508.
+🤖 CYBORG 🤖 2026-12-17T20:17:51,951 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T752486508 in 452ms.
+🤖 CYBORG 🤖 2026-12-17T20:17:51,957 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:17:51,960 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:17:51,991 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:17:52,036 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T20:17:52,500 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 459ms.
+🤖 CYBORG 🤖 2026-12-17T20:17:52,505 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:17:52,508 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:17:52,509 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T20:17:52,517 [scenario=HrWorkflowE2ETests.addEmployee_viaUi_returnedByApiAndStored] INFO  [QUEST] - The quest of 'addEmployee_viaUi_returnedByApiAndStored(Quest, Employee)' has concluded with glory. Status: SUCCESS. Duration: 24 seconds.

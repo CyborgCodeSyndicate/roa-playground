@@ -1,0 +1,95 @@
+🤖 CYBORG 🤖 2026-12-17T20:13:55,485 [scenario=LoginTest🤖 CYBORG 🤖 2026-12-17T20:13:55,604 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest: 'bulkDelete_cancelConfirmationAndUntick_keepsEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:14:01,610 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:01,999 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:02,499 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:14:06,705 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:14:06,732 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:07,996 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,001 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,207 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,214 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: 'Automation274774407' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,540 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,545 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: 'T274774407' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:08,646 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T20:14:08,699 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:14:13,242 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:14:13,245 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:13,498 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:13,509 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: 'T274774407' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:14,138 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:14:14,730 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:14,808 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T20:14:15,111 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,114 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employee List'
+🤖 CYBORG 🤖 2026-12-17T20:14:15,117 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:15,120 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Selecting checkbox OXD_CHECKBOX_TYPE by locator
+🤖 CYBORG 🤖 2026-12-17T20:14:15,352 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:15,361 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if checkbox OXD_CHECKBOX_TYPE is selected by locator
+🤖 CYBORG 🤖 2026-12-17T20:14:15,389 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,391 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,393 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .orangehrm-horizontal-padding button.oxd-button--label-danger
+🤖 CYBORG 🤖 2026-12-17T20:14:15,408 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,411 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,412 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:15,415 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T20:14:15,496 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:15,499 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:15,523 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .orangehrm-horizontal-padding button.oxd-button--label-danger
+🤖 CYBORG 🤖 2026-12-17T20:14:16,129 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,131 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T20:14:16,144 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:16,161 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,163 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,183 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button with locator By.cssSelector: button.oxd-button--ghost in modal OXD_MODAL_TYPE
+🤖 CYBORG 🤖 2026-12-17T20:14:16,260 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,262 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T20:14:16,269 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:16,271 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,273 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,275 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Deselecting checkbox OXD_CHECKBOX_TYPE by locator
+🤖 CYBORG 🤖 2026-12-17T20:14:16,355 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,358 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if checkbox OXD_CHECKBOX_TYPE is selected by locator
+🤖 CYBORG 🤖 2026-12-17T20:14:16,383 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:14:16,385 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,387 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .orangehrm-horizontal-padding button.oxd-button--label-danger
+🤖 CYBORG 🤖 2026-12-17T20:14:16,395 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,397 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,398 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:16,400 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,401 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,642 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:16,650 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Inserting value: 'T274774407' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:14:17,269 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:14:17,865 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:17,873 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T20:14:18,100 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:18,102 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:14:18,104 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [UI] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:14:18,106 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:14:18,108 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:14:18,110 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: TABLE_ROW_COUNT (Expected: 1, Actual: [[, T274774407, Test, Automation274774407, , , ]])
+🤖 CYBORG 🤖 2026-12-17T20:14:18,112 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: EVERY_ROW_CONTAINS_VALUES (Expected: [T274774407], Actual: [[, T274774407, Test, Automation274774407, , , ]])
+🤖 CYBORG 🤖 2026-12-17T20:14:18,114 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:14:18,117 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:14:18,205 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - Screenshot taken and stored for: bulkDelete_cancelConfirmationAndUntick_keepsEmployee(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:14:18,207 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:14:18,227 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:14:18,717 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T20:14:19,626 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 900ms.
+🤖 CYBORG 🤖 2026-12-17T20:14:19,735 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:14:19,755 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:14:20,515 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 755ms.
+🤖 CYBORG 🤖 2026-12-17T20:14:20,526 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:14:20,528 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:14:20,536 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T274774407}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:14:20,546 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T274774407.
+🤖 CYBORG 🤖 2026-12-17T20:14:21,086 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T274774407 in 535ms.
+🤖 CYBORG 🤖 2026-12-17T20:14:21,102 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:14:21,105 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:14:21,433 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:14:21,575 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T20:14:22,108 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 529ms.
+🤖 CYBORG 🤖 2026-12-17T20:14:22,114 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:14:22,117 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:14:22,119 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T20:14:22,124 [scenario=EmployeeListTests.bulkDelete_cancelConfirmationAndUntick_keepsEmployee] INFO  [QUEST] - The quest of 'bulkDelete_cancelConfirmationAndUntick_keepsEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 62 seconds.

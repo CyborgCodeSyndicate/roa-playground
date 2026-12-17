@@ -1,0 +1,37 @@
+🤖 CYBORG 🤖 2026-12-17T20:16:37,496 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1855ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:37,690 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:16:37,732 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:16:38,822 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 1077ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:38,915 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:16:39,443 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:16:39,979 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T20:16:40,590 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 577ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:40,637 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:16:40,651 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:16:41,362 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:16:41,394 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T20:16:41,962 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 549ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:41,970 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:16:41,978 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:16:41,995 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:16:42,008 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T20:16:42,540 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 523ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:42,565 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T20:16:42,570 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:16:42,574 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:16:42,582 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:16:42,702 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:16:42,718 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T20:16:43,260 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 532ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:43,292 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:16:43,299 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T20:16:44,029 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 723ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:44,043 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T20:16:44,049 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:16:44,057 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:16:44,063 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T20:16:44,568 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 499ms.
+🤖 CYBORG 🤖 2026-12-17T20:16:44,576 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:16:44,579 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:16:44,628 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES'.
+🤖 CYBORG 🤖 2026-12-17T20:16:44,642 [scenario=JobTitleApiTests.deleteJobTitle_viaApi_noLongerListed] INFO  [QUEST] - The quest of 'deleteJobTitle_viaApi_noLongerListed(Quest)' has concluded with glory. Status: SUCCESS. Duration: 10 seconds.
