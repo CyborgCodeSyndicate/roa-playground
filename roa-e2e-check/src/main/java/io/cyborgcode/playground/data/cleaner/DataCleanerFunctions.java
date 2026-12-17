@@ -152,6 +152,7 @@ public final class DataCleanerFunctions {
    private static List<String> createdJobTitles(SuperQuest quest) {
       return Stream.of(
                   craftedValues(quest, DataCreator.JOB_TITLE, JobTitle.class, JobTitle::getTitle),
+                  craftedValues(quest, DataCreator.SECOND_JOB_TITLE, JobTitle.class, JobTitle::getTitle),
                   craftedValues(quest, DataCreator.JOB_TITLE_REQUEST, CreateJobTitleDto.class, CreateJobTitleDto::getTitle))
             .flatMap(Function.identity())
             .distinct()

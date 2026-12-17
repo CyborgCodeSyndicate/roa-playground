@@ -13,7 +13,7 @@ import io.cyborgcode.roa.framework.parameters.Late;
  * <ul>
  *   <li>{@link #EMPLOYEE} — a new employee with a unique name and Employee Id
  *   <li>{@link #PERSONAL_DETAILS} — unique Other Id and Driver's License Number values
- *   <li>{@link #JOB_TITLE} — a new job title with a unique name
+ *   <li>{@link #JOB_TITLE}, {@link #SECOND_JOB_TITLE} — a new job title with a unique name
  *   <li>{@link #ADMIN_WRONG_PASSWORD} — the admin username with a password that is not valid
  *   <li>{@link #EMPLOYEE_LOGIN} — unique login details (username, password and its confirmation)
  *   <li>{@link #JOB_DESCRIPTION} — a new, unique description for an existing job title
@@ -53,6 +53,7 @@ public enum DataCreator implements DataForge<DataCreator> {
    SELECTED_EMPLOYEE_ROW(DataCreatorFunctions::createSelectedEmployeeRow),
    PERSONAL_DETAILS(DataCreatorFunctions::createPersonalDetails),
    JOB_TITLE(DataCreatorFunctions::createJobTitle),
+   SECOND_JOB_TITLE(DataCreatorFunctions::createJobTitle),
    ADMIN_WRONG_PASSWORD(DataCreatorFunctions::createAdminWithWrongPassword),
    EMPLOYEE_LOGIN(DataCreatorFunctions::createEmployeeLogin),
    JOB_DESCRIPTION(DataCreatorFunctions::createJobDescription),
@@ -76,6 +77,7 @@ public enum DataCreator implements DataForge<DataCreator> {
       public static final String SELECTED_EMPLOYEE_ROW = "SELECTED_EMPLOYEE_ROW";
       public static final String PERSONAL_DETAILS = "PERSONAL_DETAILS";
       public static final String JOB_TITLE = "JOB_TITLE";
+      public static final String SECOND_JOB_TITLE = "SECOND_JOB_TITLE";
       public static final String ADMIN_WRONG_PASSWORD = "ADMIN_WRONG_PASSWORD";
       public static final String EMPLOYEE_LOGIN = "EMPLOYEE_LOGIN";
       public static final String JOB_DESCRIPTION = "JOB_DESCRIPTION";

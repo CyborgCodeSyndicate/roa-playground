@@ -11,6 +11,7 @@ import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.playground.ui.model.Employee;
 import io.cyborgcode.playground.ui.model.JobTitle;
 
+import java.util.Arrays;
 import java.util.function.BiConsumer;
 
 import static io.cyborgcode.playground.preconditions.PreconditionFunctions.createEmployee;
@@ -34,8 +35,8 @@ import static io.cyborgcode.playground.preconditions.PreconditionFunctions.valid
  * <ul>
  *   <li>{@link #EMPLOYEE_PRECONDITION} — adds the given employee and leaves the browser on its
  *       Personal Details page
- *   <li>{@link #JOB_TITLE_PRECONDITION} — adds the given job title and leaves the browser on the Job
- *       Titles list
+ *   <li>{@link #JOB_TITLE_PRECONDITION} — adds each given job title, in the order given, and leaves the
+ *       browser on the Job Titles list
  *   <li>{@link #EMPLOYEE_LIST_PRECONDITION} — opens the Employee List and reads the Employee Id and names of
  *       its open page into the table storage, so a test can compare later reads of the same page with it.
  *       It takes no journey data and leaves the browser on the list
@@ -67,7 +68,8 @@ import static io.cyborgcode.playground.preconditions.PreconditionFunctions.valid
 public enum Preconditions implements PreQuestJourney<Preconditions> {
 
    EMPLOYEE_PRECONDITION((quest, objects) -> createEmployee(quest, (Employee) objects[0])),
-   JOB_TITLE_PRECONDITION((quest, objects) -> createJobTitle(quest, (JobTitle) objects[0])),
+   JOB_TITLE_PRECONDITION((quest, objects) -> Arrays.stream(objects)
+         .forEach(jobTitle -> createJobTitle(quest, (JobTitle) jobTitle))),
    EMPLOYEE_LIST_PRECONDITION((quest, objects) -> readEmployeeList(quest)),
    EMPLOYEE_IN_DB_PRECONDITION((quest, objects) -> validateEmployeeInDatabase(quest)),
    EMPLOYEE_API_PRECONDITION((quest, objects) -> createEmployeeViaApi(quest, (CreateEmployeeDto) objects[0])),

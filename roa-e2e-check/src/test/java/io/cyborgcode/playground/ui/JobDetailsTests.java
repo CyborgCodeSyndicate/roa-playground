@@ -30,8 +30,9 @@ import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITL
  * Job tab tests: moving between an employee's tabs with the browser, and the Job Title select.
  *
  * <p>The employee comes from {@code EMPLOYEE_PRECONDITION}, which leaves the browser on its Personal
- * Details. Each test adds a job title of its own, because the app may have none to offer. Job titles are
- * only chosen, never saved on the employee, so the Job details form is not stored.
+ * Details. Each test adds a job title of its own, because the app may have none to offer. The test that
+ * chooses the first offered job title adds two, so the select always has more than one option to choose
+ * from. Job titles are only chosen, never saved on the employee, so the Job details form is not stored.
  *
  * @author Cyborg Code Syndicate 💍👨💻
  */
@@ -45,7 +46,9 @@ class JobDetailsTests extends BaseQuest {
    @Description("Browser back returns from the Job tab to Personal Details and forward reopens the Job tab, "
          + "where the first offered job title can be chosen")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
-   @Journey(value = JOB_TITLE_PRECONDITION, journeyData = {@JourneyData(DataCreator.Data.JOB_TITLE)}, order = 1)
+   @Journey(value = JOB_TITLE_PRECONDITION,
+         journeyData = {@JourneyData(DataCreator.Data.JOB_TITLE), @JourneyData(DataCreator.Data.SECOND_JOB_TITLE)},
+         order = 1)
    @Journey(value = EMPLOYEE_PRECONDITION, journeyData = {@JourneyData(DataCreator.Data.EMPLOYEE)}, order = 2)
    @Ripper(targets = {DataCleaner.Data.DELETE_CREATED_EMPLOYEES, DataCleaner.Data.DELETE_CREATED_JOB_TITLES})
    void jobTab_backAndForward_switchesTabs(Quest quest) {
