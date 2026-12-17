@@ -2,9 +2,9 @@ package io.cyborgcode.roa.usage.api;
 
 import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_PASSWORD;
 import static io.cyborgcode.roa.usage.common.config.OrangeHrmEnvironment.SITE_USER;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.EMP_NUMBER;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.EMP_NUMBER;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
 import static io.restassured.http.Method.DELETE;
 import static io.restassured.http.Method.GET;
 import static io.restassured.http.Method.POST;

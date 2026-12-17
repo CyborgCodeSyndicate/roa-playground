@@ -1,8 +1,8 @@
 package io.cyborgcode.roa.usage.leave;
 
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.NO_WORKING_DAYS_SELECTED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.NO_WORKING_DAYS_SELECTED;
 
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;

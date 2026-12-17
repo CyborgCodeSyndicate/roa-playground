@@ -1,4 +1,4 @@
-package io.cyborgcode.roa.usage.common.constants;
+package io.cyborgcode.roa.usage.common.data.constants;
 
 /** Names the shared OrangeHRM API request parameters. */
 public final class OrangeHrmApiParameters {

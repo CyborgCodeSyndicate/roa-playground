@@ -1,17 +1,20 @@
 package io.cyborgcode.roa.usage.common.service;
 
+import io.cyborgcode.roa.usage.common.data.state.LeaveSnapshot;
+import io.cyborgcode.roa.usage.common.data.state.OwnedLeaveFixtures;
+import io.cyborgcode.roa.usage.common.data.state.OwnedPerson;
 import static io.cyborgcode.roa.db.storage.StorageKeysDb.DB;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.QUERY_RESULT;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.ACTIVE_FLAG;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.CANCELLED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.DAYS_PER_FULL_WORKDAY;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.DIRECT_REPORTING;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.PENDING_APPROVAL;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.REJECTED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SCHEDULED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SOFT_DELETED_FLAG;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.ACTIVE_FLAG;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.CANCELLED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.DAYS_PER_FULL_WORKDAY;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.DIRECT_REPORTING;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.PENDING_APPROVAL;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJECTED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.SCHEDULED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.SOFT_DELETED_FLAG;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.CALENDAR_DATE;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.DELETED;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.EMPLOYEE;
@@ -24,8 +27,8 @@ import static io.cyborgcode.roa.usage.db.LeaveDbFields.LEAVE_TYPE;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.LENGTH_DAYS;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.PERIOD_END;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.PERIOD_START;
-import static io.cyborgcode.roa.usage.db.LeaveDbFields.REQUEST;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.REPORTING_MODE;
+import static io.cyborgcode.roa.usage.db.LeaveDbFields.REQUEST;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.STATUS;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.SUBORDINATE;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.SUPERVISOR;
@@ -45,8 +48,8 @@ import io.cyborgcode.roa.db.query.DbQuery;
 import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.framework.annotation.Ring;
 import io.cyborgcode.roa.framework.chain.FluentService;
-import io.cyborgcode.roa.usage.common.service.LeaveService.Scenario;
-import io.cyborgcode.roa.usage.common.service.LeaveService.TeamMember;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import io.cyborgcode.roa.usage.db.LeaveDbFields;
 import io.cyborgcode.roa.usage.db.queries.LeaveQueries;
 import io.cyborgcode.roa.validator.core.Assertion;
@@ -64,26 +67,6 @@ public class LeavePersistenceService extends FluentService {
     private static final int GRANTED_SCALE = 15;
     private static final int USED_SCALE = 4;
 
-    record Snapshot(List<Map<String, Object>> requests, List<Map<String, Object>> days,
-                    List<Map<String, Object>> allocations, List<Map<String, Object>> entitlements) {
-    }
-
-    /** The confirmed identities and deletion state for a cleanup invocation. */
-    public record OwnedFixtures(int employee, int account, int leaveType, int entitlement,
-                                boolean accountActive, boolean leaveTypeActive, List<Integer> activeEntitlements,
-                                List<Integer> requestIds, Snapshot beforeCancellation) {
-
-        public BigDecimal grantedDays() {
-            return beforeCancellation.entitlements().stream().filter(LeavePersistenceService::isActive)
-                    .map(row -> new BigDecimal(row.get(GRANTED_DAYS.column()).toString()))
-                    .reduce(BigDecimal.ZERO, BigDecimal::add);
-        }
-    }
-
-    /** The IDs recovered for one owned auxiliary employee and account. */
-    public record OwnedPerson(int employee, int account, boolean accountActive) {
-    }
-
     public LocalDate serverDate() {
         return LocalDate.parse(rows(SERVER_DATE).get(0).get(CALENDAR_DATE.column()).toString());
     }
@@ -95,23 +78,23 @@ public class LeavePersistenceService extends FluentService {
         return this;
     }
 
-    Snapshot verifyInitialEntitlement(Scenario scenario) {
-        Snapshot snapshot = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    LeaveSnapshot verifyInitialEntitlement(LeaveScenario scenario) {
+        LeaveSnapshot snapshot = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         validateNoRequests(snapshot);
         validateEntitlement(snapshot, scenario, 0);
         return snapshot;
     }
 
-    Snapshot verifyPendingReservation(Scenario scenario) {
-        Snapshot snapshot = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    LeaveSnapshot verifyPendingReservation(LeaveScenario scenario) {
+        LeaveSnapshot snapshot = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         int days = scenario.expectedReservationDays();
         validateReservation(snapshot, scenario, PENDING_APPROVAL, days);
         validateEntitlement(snapshot, scenario, days);
         return snapshot;
     }
 
-    void verifyScheduledReservation(Scenario scenario, Snapshot baseline) {
-        Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    void verifyScheduledReservation(LeaveScenario scenario, LeaveSnapshot baseline) {
+        LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         int days = scenario.expectedReservationDays();
         validateReservation(current, scenario, SCHEDULED, days);
         validateEntitlement(current, scenario, days);
@@ -121,37 +104,37 @@ public class LeavePersistenceService extends FluentService {
                 () -> Assertions.assertEquals(baseline.entitlements(), current.entitlements(), "Entitlement rows"));
     }
 
-    Snapshot verifyReleasedReservation(Scenario scenario, Snapshot baseline) {
-        Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    LeaveSnapshot verifyReleasedReservation(LeaveScenario scenario, LeaveSnapshot baseline) {
+        LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         validateReservation(current, scenario, REJECTED, 0);
         validateEntitlement(current, scenario, 0);
         verifyOriginalRequestAndDays(baseline, current);
         return current;
     }
 
-    private static void verifyOriginalRequestAndDays(Snapshot baseline, Snapshot current) {
+    private static void verifyOriginalRequestAndDays(LeaveSnapshot baseline, LeaveSnapshot current) {
         Assertions.assertEquals(baseline.requests(), current.requests(), "Original request header");
         Assertions.assertEquals(baseline.days().stream().map(row -> integer(row, ID)).toList(),
                 current.days().stream().map(row -> integer(row, ID)).toList(), "Original request day IDs");
     }
 
-    void verifyEntitlementTopUp(Scenario scenario, Snapshot baseline, int granted) {
-        Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    void verifyEntitlementTopUp(LeaveScenario scenario, LeaveSnapshot baseline, int granted) {
+        LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         int reservedDays = scenario.expectedReservationDays();
         validateEntitlement(current, scenario, granted, reservedDays);
         requireRows(current.allocations(), reservedDays);
         verifyUnchangedRequests(baseline, current);
     }
 
-    LeavePersistenceService verifyRejectionPreservedState(Scenario scenario, Snapshot baseline) {
-        Snapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+    LeavePersistenceService verifyRejectionPreservedState(LeaveScenario scenario, LeaveSnapshot baseline) {
+        LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         requireRows(current.entitlements(), baseline.entitlements().size());
         Assertions.assertEquals(baseline.entitlements(), current.entitlements(), "Entitlement rows and usage");
         verifyUnchangedRequests(baseline, current);
         return this;
     }
 
-    private static void verifyUnchangedRequests(Snapshot baseline, Snapshot current) {
+    private static void verifyUnchangedRequests(LeaveSnapshot baseline, LeaveSnapshot current) {
         Assertions.assertAll("Owned request and reservation rows are unchanged",
                 () -> Assertions.assertEquals(baseline.requests(), current.requests(), "Request headers"),
                 () -> Assertions.assertEquals(baseline.days(), current.days(), "Leave-day rows"),
@@ -159,7 +142,7 @@ public class LeavePersistenceService extends FluentService {
     }
 
     /** Recovers unrecorded IDs and verifies row ownership before cleanup writes. */
-    public OwnedFixtures recoverFixtures(Scenario scenario) {
+    public OwnedLeaveFixtures recoverFixtures(LeaveScenario scenario) {
         String marker = scenario.getFixture().marker();
         Map<String, Object> employeeRow = markerRow(EMPLOYEE_BY_MARKER, marker);
         Map<String, Object> accountRow = markerRow(ACCOUNT_BY_MARKER, marker);
@@ -167,7 +150,7 @@ public class LeavePersistenceService extends FluentService {
         int employee = confirmedId(scenario.getEmployeeNumber(), employeeRow, EMPLOYEE);
         int account = confirmedId(scenario.getAccountId(), accountRow, ID);
         int leaveType = confirmedId(scenario.getLeaveTypeId(), typeRow, ID);
-        Snapshot before = snapshot(employee, leaveType, scenario.getEntitlementId());
+        LeaveSnapshot before = snapshot(employee, leaveType, scenario.getEntitlementId());
         if (account > 0) {
             validateFields(accountRow, value(EMPLOYEE, employee));
         }
@@ -175,13 +158,13 @@ public class LeavePersistenceService extends FluentService {
         List<Integer> activeEntitlements = before.entitlements().stream().filter(LeavePersistenceService::isActive)
                 .map(row -> integer(row, ID)).toList();
         List<Integer> requestIds = before.requests().stream().map(row -> integer(row, ID)).toList();
-        return new OwnedFixtures(employee, account, leaveType, scenario.getEntitlementId(),
+        return new OwnedLeaveFixtures(employee, account, leaveType, scenario.getEntitlementId(),
                 isActive(accountRow), isActive(typeRow), activeEntitlements, requestIds, before);
     }
 
     /** Returns eligible request IDs after verifying they belong to the recovered employee and leave type. */
-    public List<Integer> requestsForCancellation(OwnedFixtures owned) {
-        Snapshot before = owned.beforeCancellation();
+    public List<Integer> requestsForCancellation(OwnedLeaveFixtures owned) {
+        LeaveSnapshot before = owned.beforeCancellation();
         List<Integer> eligible = cancellableDays(before).stream().map(row -> integer(row, REQUEST)).distinct().toList();
         for (int request : eligible) {
             Map<String, Object> header = before.requests().stream()
@@ -191,8 +174,8 @@ public class LeavePersistenceService extends FluentService {
         return eligible;
     }
 
-    public LeavePersistenceService verifyCancellation(OwnedFixtures owned) {
-        Snapshot cancelled = snapshot(owned.employee(), owned.leaveType(), owned.entitlement());
+    public LeavePersistenceService verifyCancellation(OwnedLeaveFixtures owned) {
+        LeaveSnapshot cancelled = snapshot(owned.employee(), owned.leaveType(), owned.entitlement());
         Set<Integer> retainedRequests = cancelled.requests().stream().map(row -> integer(row, ID)).collect(Collectors.toSet());
         Set<Integer> retainedPendingDays = cancellableDays(owned.beforeCancellation()).stream()
                 .filter(row -> retainedRequests.contains(integer(row, REQUEST)))
@@ -206,7 +189,14 @@ public class LeavePersistenceService extends FluentService {
         return this;
     }
 
-    public LeavePersistenceService verifyEntitlementsSoftDeleted(OwnedFixtures owned) {
+    /** Reads the active grant total from the snapshot captured before cancellation. */
+    public BigDecimal grantedDaysBeforeCancellation(OwnedLeaveFixtures owned) {
+        return owned.beforeCancellation().entitlements().stream().filter(LeavePersistenceService::isActive)
+                .map(row -> new BigDecimal(row.get(GRANTED_DAYS.column()).toString()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+    }
+
+    public LeavePersistenceService verifyEntitlementsSoftDeleted(OwnedLeaveFixtures owned) {
         List<Map<String, Object>> remaining = ownedRows(OWNED_ENTITLEMENTS, owned.employee(), owned.leaveType(), owned.entitlement());
         Assertions.assertEquals(owned.beforeCancellation().entitlements().stream().map(row -> integer(row, ID)).toList(),
                 remaining.stream().map(row -> integer(row, ID)).toList(), "Retained entitlement IDs");
@@ -264,22 +254,22 @@ public class LeavePersistenceService extends FluentService {
         return rows(REPORTING_LINKS.withParam("employee", employee));
     }
 
-    public LeavePersistenceService verifyCleanup(String marker, OwnedFixtures owned) {
+    public LeavePersistenceService verifyCleanup(String marker, OwnedLeaveFixtures owned) {
         verifyPersonRemoved(marker, owned.employee());
         if (owned.leaveType() > 0) {
             validateFields(markerRow(LEAVE_TYPE_BY_MARKER, marker), value(ID, owned.leaveType()), value(DELETED, SOFT_DELETED_FLAG));
         }
-        Snapshot after = snapshot(owned.employee(), owned.leaveType(), owned.entitlement());
+        LeaveSnapshot after = snapshot(owned.employee(), owned.leaveType(), owned.entitlement());
         validateNoRequests(after);
         requireRows(after.entitlements(), 0);
         return this;
     }
 
-    private void validateEntitlement(Snapshot snapshot, Scenario scenario, int used) {
+    private void validateEntitlement(LeaveSnapshot snapshot, LeaveScenario scenario, int used) {
         validateEntitlement(snapshot, scenario, scenario.getFixture().entitledDays(), used);
     }
 
-    private void validateEntitlement(Snapshot snapshot, Scenario scenario, int granted, int used) {
+    private void validateEntitlement(LeaveSnapshot snapshot, LeaveScenario scenario, int granted, int used) {
         requireRows(snapshot.entitlements(), 1);
         validateFields(snapshot.entitlements().get(0), value(ID, scenario.getEntitlementId()),
                 value(EMPLOYEE, scenario.getEmployeeNumber()), value(LEAVE_TYPE, scenario.getLeaveTypeId()),
@@ -290,13 +280,13 @@ public class LeavePersistenceService extends FluentService {
                 value(USED_DAYS, fixedDays(used, USED_SCALE)));
     }
 
-    private void validateNoRequests(Snapshot snapshot) {
+    private void validateNoRequests(LeaveSnapshot snapshot) {
         requireRows(snapshot.requests(), 0);
         requireRows(snapshot.days(), 0);
         requireRows(snapshot.allocations(), 0);
     }
 
-    private void validateReservation(Snapshot snapshot, Scenario scenario, int dayStatus, int reservedDays) {
+    private void validateReservation(LeaveSnapshot snapshot, LeaveScenario scenario, int dayStatus, int reservedDays) {
         int request = scenario.getRequestId();
         int employee = scenario.getEmployeeNumber();
         int leaveType = scenario.getLeaveTypeId();
@@ -347,8 +337,8 @@ public class LeavePersistenceService extends FluentService {
         assertDays(reservedDays, total, "Total allocated days");
     }
 
-    private Snapshot snapshot(int employee, int leaveType, int entitlement) {
-        return new Snapshot(ownedRows(OWNED_REQUESTS, employee, leaveType, entitlement),
+    private LeaveSnapshot snapshot(int employee, int leaveType, int entitlement) {
+        return new LeaveSnapshot(ownedRows(OWNED_REQUESTS, employee, leaveType, entitlement),
                 ownedRows(OWNED_DAYS, employee, leaveType, entitlement),
                 ownedRows(OWNED_ALLOCATIONS, employee, leaveType, entitlement),
                 ownedRows(OWNED_ENTITLEMENTS, employee, leaveType, entitlement));
@@ -380,7 +370,7 @@ public class LeavePersistenceService extends FluentService {
         quest.use(RING_OF_DB).validate(new QueryResponse(List.of(row)), assertions);
     }
 
-    private static List<Map<String, Object>> cancellableDays(Snapshot snapshot) {
+    private static List<Map<String, Object>> cancellableDays(LeaveSnapshot snapshot) {
         return snapshot.days().stream()
                 .filter(row -> integer(row, STATUS) == PENDING_APPROVAL || integer(row, STATUS) == SCHEDULED)
                 .toList();

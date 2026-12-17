@@ -2,8 +2,8 @@ package io.cyborgcode.roa.usage.common.preconditions;
 
 import io.cyborgcode.roa.framework.parameters.PreQuestJourney;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
-import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
-import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.SupervisedLeave;
+import io.cyborgcode.roa.usage.common.data.state.LeaveFixture;
+import io.cyborgcode.roa.usage.common.data.state.SupervisedLeaveFixture;
 import java.util.function.BiConsumer;
 
 /** Registers the owned leave preconditions used by test methods. */
@@ -22,7 +22,7 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
     EMPLOYEE_WITH_ONE_PENDING_DAY((quest, arguments) ->
             PreconditionFunctions.prepareEmployeeWithOnePendingDay(quest, (LeaveFixture) arguments[0])),
     SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
-            PreconditionFunctions.prepareSupervisedEmployeeWithPendingLeave(quest, (SupervisedLeave) arguments[0]));
+            PreconditionFunctions.prepareSupervisedEmployeeWithPendingLeave(quest, (SupervisedLeaveFixture) arguments[0]));
 
     /** Provides constant names for journey annotations. */
     public static final class Data {

@@ -1,12 +1,15 @@
 package io.cyborgcode.roa.usage.common.service;
 
+import io.cyborgcode.roa.usage.common.data.state.LeaveDates;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import static io.cyborgcode.roa.api.storage.StorageKeysApi.API;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_LEAVE_BALANCE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_MY_LEAVE_REQUESTS;
-import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_ENTITLEMENT;
+import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_MY_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_TEAM_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.AVAILABLE_BALANCE;
@@ -17,25 +20,28 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_PENDING_
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_START;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_STATUS_IDS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_TYPE;
-import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ID;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.GRANTED_BALANCE;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ID;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.INVALID_PARAMETER_KEYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.LEAVE_TYPE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.TOTAL;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE_PERSISTENCE;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.LEAVE_ACTION_NOT_ALLOWED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.OVERLAPPING_LEAVE_REQUEST;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.PENDING_APPROVAL;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.REJECTED;
-import static io.cyborgcode.roa.usage.common.constants.LeaveConstants.SCHEDULED;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.ENTITLEMENT;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.FROM_DATE;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.TO_DATE;
-import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.DIRECT_SUPERVISOR;
-import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.OUTSIDE_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.APPROVE_ACTION;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.CANCEL_ACTION;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.LEAVE_ACTION_NOT_ALLOWED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.OVERLAPPING_LEAVE_REQUEST;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.PENDING_APPROVAL;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJECTED;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJECT_ACTION;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.SCHEDULED;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.ENTITLEMENT;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.FROM_DATE;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.LEAVE_REQUEST_ID;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.LEAVE_TYPE_ID;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.TO_DATE;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.DIRECT_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_SUPERVISOR;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_FORBIDDEN;
@@ -51,21 +57,15 @@ import io.cyborgcode.roa.usage.api.authentication.OrangeHrmSession;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Entitlement;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveAction;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveRequest;
-import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.LeaveFixture;
-import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor;
-import io.cyborgcode.roa.usage.common.service.LeavePersistenceService.Snapshot;
+import io.cyborgcode.roa.usage.common.data.constants.TeamActor;
+import io.cyborgcode.roa.usage.common.data.state.LeaveFixture;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
-import lombok.AccessLevel;
-import lombok.Getter;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Assertions;
 
@@ -78,30 +78,30 @@ public class LeaveService extends FluentService {
     }
 
     /** Registers the owned marker before any fixture writes. */
-    public LeaveService beginScenario(LeaveFixture fixture, Dates dates) {
-        quest.getStorage().put(Key.OWNED_LEAVE_SCENARIO, new Scenario(fixture, dates));
+    public LeaveService beginScenario(LeaveFixture fixture, LeaveDates dates) {
+        quest.getStorage().put(Key.OWNED_LEAVE_SCENARIO, new LeaveScenario(fixture, dates));
         return this;
     }
 
-    public Optional<Scenario> findScenario() {
-        return Optional.ofNullable(quest.getStorage().get(Key.OWNED_LEAVE_SCENARIO, Scenario.class));
+    public Optional<LeaveScenario> findScenario() {
+        return Optional.ofNullable(quest.getStorage().get(Key.OWNED_LEAVE_SCENARIO, LeaveScenario.class));
     }
 
-    public Scenario scenario() {
+    public LeaveScenario scenario() {
         return findScenario().orElseThrow(() -> new IllegalStateException("The owned leave scenario has not been prepared"));
     }
 
     public LeaveService signInEmployee(String password) {
-        Scenario scenario = scenario();
-        scenario.employeeSession = OrangeHrmSession.login(quest, scenario.fixture.marker(), password);
+        LeaveScenario scenario = scenario();
+        scenario.recordEmployeeSession(OrangeHrmSession.login(quest, scenario.getFixture().marker(), password));
         return this;
     }
 
     public LeaveService verifyEntitledEmployee() {
-        Scenario scenario = scenario();
-        validateEntitlementBalance(scenario.fixture.entitledDays(), scenario.fixture.entitledDays());
+        LeaveScenario scenario = scenario();
+        validateEntitlementBalance(scenario.getFixture().entitledDays(), scenario.getFixture().entitledDays());
         validateEmptyListing();
-        scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyInitialEntitlement(scenario);
+        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyInitialEntitlement(scenario));
         return this;
     }
 
@@ -119,23 +119,23 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService verifyEntitlementTopUp(int addedDays) {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         int reservedDays = scenario.expectedReservationDays();
-        int granted = scenario.fixture.entitledDays() + addedDays;
+        int granted = scenario.getFixture().entitledDays() + addedDays;
         validateEntitlementBalance(granted, granted - reservedDays);
         if (reservedDays == 0) {
             validateEmptyListing();
         } else {
             validateListing(PENDING_APPROVAL);
         }
-        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyEntitlementTopUp(scenario, scenario.baseline, granted);
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyEntitlementTopUp(scenario, scenario.getBaseline(), granted);
         return this;
     }
 
     private Entitlement entitlementAdjustment(int days) {
-        Scenario scenario = scenario();
-        Dates dates = scenario.dates;
-        return new Entitlement(scenario.employeeNumber, scenario.leaveTypeId, days,
+        LeaveScenario scenario = scenario();
+        LeaveDates dates = scenario.getDates();
+        return new Entitlement(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), days,
                 dates.periodStart().toString(), dates.periodEnd().toString());
     }
 
@@ -144,134 +144,133 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService submitFullDayRequest() {
-        Scenario scenario = scenario();
-        Dates dates = scenario.dates;
+        LeaveScenario scenario = scenario();
+        LeaveDates dates = scenario.getDates();
         quest.use(RING_OF_API).requestAndValidate(asEmployee(POST_LEAVE_REQUEST),
-                LeaveRequest.fullDay(scenario.leaveTypeId, dates.from(), dates.to()),
-                status(SC_OK), field(LEAVE_TYPE, scenario.leaveTypeId));
+                LeaveRequest.fullDay(scenario.getLeaveTypeId(), dates.from(), dates.to()),
+                status(SC_OK), field(LEAVE_TYPE, scenario.getLeaveTypeId()));
         int requestId = response(POST_LEAVE_REQUEST).jsonPath().getInt(ID.path());
         Assertions.assertTrue(requestId > 0, "Response contains a positive identity at " + ID.path());
-        scenario.requestId = requestId;
+        scenario.recordRequest(requestId);
         return this;
     }
 
     /** Verifies the expected pending reservation and retains its rows for later comparisons. */
     public LeaveService verifyPendingReservation() {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         int reservedDays = scenario.expectedReservationDays();
-        int grantedDays = scenario.fixture.entitledDays();
+        int grantedDays = scenario.getFixture().entitledDays();
         int remainingBalance = grantedDays - reservedDays;
         validateEntitlementBalance(grantedDays, remainingBalance);
         validateListing(PENDING_APPROVAL);
-        scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyPendingReservation(scenario);
+        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyPendingReservation(scenario));
         log.info("Leave pending employee={} request={} allocatedDays={} remainingBalance={}",
-                scenario.employeeNumber, scenario.requestId, reservedDays, remainingBalance);
+                scenario.getEmployeeNumber(), scenario.getRequestId(), reservedDays, remainingBalance);
         return this;
     }
 
     public LeaveService approveAsDirectSupervisor() {
-        return decide(DIRECT_SUPERVISOR, "APPROVE", status(SC_OK), field(ID, scenario().requestId));
+        return decide(DIRECT_SUPERVISOR, APPROVE_ACTION, status(SC_OK), field(ID, scenario().getRequestId()));
     }
 
     public LeaveService rejectAsDirectSupervisor() {
-        return decide(DIRECT_SUPERVISOR, "REJECT", status(SC_OK), field(ID, scenario().requestId));
+        return decide(DIRECT_SUPERVISOR, REJECT_ACTION, status(SC_OK), field(ID, scenario().getRequestId()));
     }
 
     public LeaveService approveRejectedAsDirectSupervisor() {
-        return decide(DIRECT_SUPERVISOR, "APPROVE", status(SC_BAD_REQUEST),
+        return decide(DIRECT_SUPERVISOR, APPROVE_ACTION, status(SC_BAD_REQUEST),
                 field(ERROR_MESSAGE, LEAVE_ACTION_NOT_ALLOWED));
     }
 
     public LeaveService approveAsUnrelatedSupervisor() {
-        return decide(OUTSIDE_SUPERVISOR, "APPROVE", status(SC_FORBIDDEN));
+        return decide(OUTSIDE_SUPERVISOR, APPROVE_ACTION, status(SC_FORBIDDEN));
     }
 
     public LeaveService verifyScheduledWithOriginalReservation() {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         validateListing(SCHEDULED);
-        validateBalance(scenario.fixture.entitledDays() - scenario.expectedReservationDays());
-        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyScheduledReservation(scenario, scenario.baseline);
+        validateBalance(scenario.getFixture().entitledDays() - scenario.expectedReservationDays());
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyScheduledReservation(scenario, scenario.getBaseline());
         return this;
     }
 
     public LeaveService verifyRejectedAndRememberState() {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         validateListing(REJECTED);
-        validateBalance(scenario.fixture.entitledDays());
-        scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyReleasedReservation(scenario, scenario.baseline);
+        validateBalance(scenario.getFixture().entitledDays());
+        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyReleasedReservation(scenario, scenario.getBaseline()));
         return this;
     }
 
     public LeaveService verifyRejectedUnchanged() {
-        return verifyDecisionDenied(REJECTED, scenario().fixture.entitledDays());
+        return verifyDecisionDenied(REJECTED, scenario().getFixture().entitledDays());
     }
 
     public LeaveService verifyPendingUnchanged() {
-        Scenario scenario = scenario();
-        return verifyDecisionDenied(PENDING_APPROVAL, scenario.fixture.entitledDays() - scenario.expectedReservationDays());
+        LeaveScenario scenario = scenario();
+        return verifyDecisionDenied(PENDING_APPROVAL, scenario.getFixture().entitledDays() - scenario.expectedReservationDays());
     }
 
     private LeaveService verifyDecisionDenied(int originalStatus, int balance) {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         validateListing(originalStatus);
         validateBalance(balance);
-        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.baseline);
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.getBaseline());
         return this;
     }
 
     private LeaveService decide(TeamActor supervisor, String action, Assertion... assertions) {
-        Scenario scenario = scenario();
-        TeamMember actor = scenario.team.get(supervisor);
-        OrangeHrmSession session = Objects.requireNonNull(actor.session, "Supervisor must be signed in");
+        LeaveScenario scenario = scenario();
+        OrangeHrmSession session = scenario.teamMember(supervisor).session();
         quest.use(RING_OF_API).requestAndValidate(
-                session.withSession(PUT_TEAM_LEAVE_REQUEST.withPathParam(LEAVE_REQUEST_ID, scenario.requestId)),
+                session.withSession(PUT_TEAM_LEAVE_REQUEST.withPathParam(LEAVE_REQUEST_ID, scenario.getRequestId())),
                 new LeaveAction(action), assertions);
         return this;
     }
 
     public LeaveService signInSupervisor(TeamActor role, String password) {
-        TeamMember member = scenario().team.get(role);
-        member.session = OrangeHrmSession.login(quest, member.marker, password);
+        TeamMember member = scenario().teamMember(role);
+        member.recordSession(OrangeHrmSession.login(quest, member.getMarker(), password));
         return this;
     }
 
     public LeaveService rejectOverlap() {
-        LocalDate friday = scenario().dates.from();
+        LocalDate friday = scenario().getDates().from();
         rejectRequest(friday, friday, OVERLAPPING_LEAVE_REQUEST);
         return this;
     }
 
     public LeaveService rejectSelectedRange(String expectedMessage) {
-        Dates dates = scenario().dates;
+        LeaveDates dates = scenario().getDates();
         rejectRequest(dates.from(), dates.to(), expectedMessage);
         return this;
     }
 
     public LeaveService verifyRejectionPreservedState() {
-        Scenario scenario = scenario();
-        int balance = scenario.fixture.entitledDays();
-        if (scenario.requestId == 0) {
+        LeaveScenario scenario = scenario();
+        int balance = scenario.getFixture().entitledDays();
+        if (scenario.getRequestId() == 0) {
             validateEmptyListing();
         } else {
             validateListing(PENDING_APPROVAL);
             balance -= scenario.expectedReservationDays();
         }
-        validateEntitlementBalance(scenario.fixture.entitledDays(), balance);
-        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.baseline);
+        validateEntitlementBalance(scenario.getFixture().entitledDays(), balance);
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyRejectionPreservedState(scenario, scenario.getBaseline());
         log.info("Leave rejection employee={} request={} unchangedBalance={} unchangedDB=true",
-                scenario.employeeNumber, scenario.requestId, balance);
+                scenario.getEmployeeNumber(), scenario.getRequestId(), balance);
         return this;
     }
 
     public LeaveService cancelRequest(int requestId) {
         quest.use(RING_OF_API).requestAndValidate(
                 asEmployee(PUT_MY_LEAVE_REQUEST.withPathParam(LEAVE_REQUEST_ID, requestId)),
-                new LeaveAction("CANCEL"), status(SC_OK));
+                new LeaveAction(CANCEL_ACTION), status(SC_OK));
         return this;
     }
 
     public LeaveService validateBalance(int expectedDays) {
-        return validateBalance(scenario().leaveTypeId, BigDecimal.valueOf(expectedDays));
+        return validateBalance(scenario().getLeaveTypeId(), BigDecimal.valueOf(expectedDays));
     }
 
     /** Uses the leave type recovered by cleanup when verifying restored balance. */
@@ -283,7 +282,7 @@ public class LeaveService extends FluentService {
     }
 
     private void validateEntitlementBalance(int granted, int available) {
-        JsonPath balance = employeeBalance(scenario().leaveTypeId);
+        JsonPath balance = employeeBalance(scenario().getLeaveTypeId());
         Assertions.assertAll("Employee leave entitlement balance",
                 () -> LeavePersistenceService.assertDays(granted, balance.get(GRANTED_BALANCE.path()), "Granted days"),
                 () -> LeavePersistenceService.assertDays(available, balance.get(AVAILABLE_BALANCE.path()), "Available days"));
@@ -303,16 +302,16 @@ public class LeaveService extends FluentService {
     }
 
     private LeaveService validateListing(int expectedStatus) {
-        Scenario scenario = scenario();
+        LeaveScenario scenario = scenario();
         JsonPath myLeave = myLeave();
-        Dates dates = scenario.dates;
+        LeaveDates dates = scenario.getDates();
         String listingEnd = dates.from().equals(dates.to()) ? null : dates.to().toString();
         Assertions.assertAll("My Leave Requests shows the original full-day request",
                 () -> Assertions.assertEquals(1, myLeave.getInt(TOTAL.path()), "Exactly one owned request"),
-                () -> Assertions.assertEquals(List.of(scenario.requestId), myLeave.getList(ID.path(), Integer.class),
+                () -> Assertions.assertEquals(List.of(scenario.getRequestId()), myLeave.getList(ID.path(), Integer.class),
                         "Only the original ID"),
-                () -> Assertions.assertEquals(scenario.leaveTypeId, myLeave.getInt(FIRST_REQUEST_TYPE.path()), "List leave type"),
-                () -> Assertions.assertEquals(scenario.employeeNumber, myLeave.getInt(FIRST_REQUEST_EMPLOYEE.path()), "List employee"),
+                () -> Assertions.assertEquals(scenario.getLeaveTypeId(), myLeave.getInt(FIRST_REQUEST_TYPE.path()), "List leave type"),
+                () -> Assertions.assertEquals(scenario.getEmployeeNumber(), myLeave.getInt(FIRST_REQUEST_EMPLOYEE.path()), "List employee"),
                 () -> Assertions.assertEquals(dates.from().toString(), myLeave.getString(FIRST_REQUEST_START.path()), "List first date"),
                 () -> Assertions.assertEquals(listingEnd, myLeave.getString(FIRST_REQUEST_END.path()), "List last date"),
                 () -> Assertions.assertEquals(List.of(expectedStatus),
@@ -324,14 +323,14 @@ public class LeaveService extends FluentService {
 
     private void rejectRequest(LocalDate from, LocalDate to, String expectedMessage) {
         quest.use(RING_OF_API).requestAndValidate(asEmployee(POST_LEAVE_REQUEST),
-                LeaveRequest.fullDay(scenario().leaveTypeId, from, to),
+                LeaveRequest.fullDay(scenario().getLeaveTypeId(), from, to),
                 status(SC_BAD_REQUEST), field(ERROR_MESSAGE, expectedMessage));
     }
 
     private JsonPath myLeave() {
-        Scenario scenario = scenario();
-        Dates dates = scenario.dates;
-        var listing = GET_MY_LEAVE_REQUESTS.withQueryParam(LEAVE_TYPE_ID, scenario.leaveTypeId)
+        LeaveScenario scenario = scenario();
+        LeaveDates dates = scenario.getDates();
+        var listing = GET_MY_LEAVE_REQUESTS.withQueryParam(LEAVE_TYPE_ID, scenario.getLeaveTypeId())
                 .withQueryParam(FROM_DATE, dates.periodStart().toString())
                 .withQueryParam(TO_DATE, dates.periodEnd().toString());
         quest.use(RING_OF_API).requestAndValidate(asEmployee(listing), status(SC_OK));
@@ -339,7 +338,7 @@ public class LeaveService extends FluentService {
     }
 
     private Endpoint<OrangeHrmEndpoints> asEmployee(Endpoint<OrangeHrmEndpoints> endpoint) {
-        return Objects.requireNonNull(scenario().employeeSession, "The owned employee has not signed in").withSession(endpoint);
+        return scenario().employeeSession().withSession(endpoint);
     }
 
     private Response response(OrangeHrmEndpoints endpoint) {
@@ -352,89 +351,5 @@ public class LeaveService extends FluentService {
 
     private static Assertion field(OrangeHrmFields field, Object expected) {
         return Assertion.builder().target(BODY).key(field.path()).type(IS).expected(expected).build();
-    }
-
-    /** Effective leave period, selected request bounds, and working dates within the selection. */
-    public record Dates(LocalDate periodStart, LocalDate periodEnd, LocalDate from, LocalDate to,
-                        List<LocalDate> workingDates) {
-        public Dates {
-            workingDates = List.copyOf(workingDates);
-        }
-    }
-
-    /** Invocation data shared by the provisioning, leave and teardown operations. */
-    @Getter
-    public static final class Scenario {
-        private final LeaveFixture fixture;
-        private final Dates dates;
-        private int employeeNumber;
-        private int accountId;
-        private int leaveTypeId;
-        private int entitlementId;
-        private int requestId;
-        @Getter(AccessLevel.NONE)
-        private final Map<TeamActor, TeamMember> team = new EnumMap<>(TeamActor.class);
-        @Getter(AccessLevel.NONE)
-        private Snapshot baseline;
-        @Getter(AccessLevel.NONE)
-        private OrangeHrmSession employeeSession;
-
-        private Scenario(LeaveFixture fixture, Dates dates) {
-            this.fixture = fixture;
-            this.dates = dates;
-        }
-
-        int expectedReservationDays() {
-            return dates.workingDates().size();
-        }
-
-        public void recordEmployee(int employeeNumber) {
-            this.employeeNumber = employeeNumber;
-        }
-
-        public void recordAccount(int accountId) {
-            this.accountId = accountId;
-        }
-
-        public void recordLeaveType(int leaveTypeId) {
-            this.leaveTypeId = leaveTypeId;
-        }
-
-        public void recordEntitlement(int entitlementId) {
-            this.entitlementId = entitlementId;
-        }
-
-        /** Registers an auxiliary fixture before its first write. */
-        public TeamMember register(TeamActor actor) {
-            TeamMember member = new TeamMember(actor.marker(fixture));
-            team.put(actor, member);
-            return member;
-        }
-
-        public Map<TeamActor, TeamMember> teamMembers() {
-            return Map.copyOf(team);
-        }
-    }
-
-    /** Ownership evidence for one auxiliary employee and optional account. */
-    @Getter
-    public static final class TeamMember {
-        private final String marker;
-        private int employee;
-        private int account;
-        @Getter(AccessLevel.NONE)
-        private OrangeHrmSession session;
-
-        private TeamMember(String marker) {
-            this.marker = marker;
-        }
-
-        public void recordEmployee(int id) {
-            employee = id;
-        }
-
-        public void recordAccount(int id) {
-            account = id;
-        }
     }
 }

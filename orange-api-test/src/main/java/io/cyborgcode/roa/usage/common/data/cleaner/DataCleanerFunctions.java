@@ -9,28 +9,28 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.DELETE_USERS;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_API;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE_PERSISTENCE;
-import static io.cyborgcode.roa.usage.common.constants.OrangeHrmApiParameters.EMP_NUMBER;
-import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.DIRECT_SUPERVISOR;
-import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.OUTSIDE_REPORT;
-import static io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor.OUTSIDE_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParameters.EMP_NUMBER;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.DIRECT_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_REPORT;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_SUPERVISOR;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
 
-import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.api.core.Endpoint;
+import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.usage.api.OrangeHrmEndpoints;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Ids;
-import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions.TeamActor;
+import io.cyborgcode.roa.usage.common.data.constants.TeamActor;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.OwnedLeaveFixtures;
+import io.cyborgcode.roa.usage.common.data.state.OwnedPerson;
+import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import io.cyborgcode.roa.usage.common.service.LeavePersistenceService;
-import io.cyborgcode.roa.usage.common.service.LeavePersistenceService.OwnedFixtures;
-import io.cyborgcode.roa.usage.common.service.LeavePersistenceService.OwnedPerson;
 import io.cyborgcode.roa.usage.common.service.LeaveService;
-import io.cyborgcode.roa.usage.common.service.LeaveService.Scenario;
-import io.cyborgcode.roa.usage.common.service.LeaveService.TeamMember;
 import io.cyborgcode.roa.validator.core.Assertion;
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import lombok.extern.log4j.Log4j2;
 
@@ -44,9 +44,9 @@ final class DataCleanerFunctions {
         leave.findScenario().ifPresent(scenario -> remove(quest, leave, scenario));
     }
 
-    private static void remove(SuperQuest quest, LeaveService leave, Scenario scenario) {
+    private static void remove(SuperQuest quest, LeaveService leave, LeaveScenario scenario) {
         LeavePersistenceService persistence = quest.use(RING_OF_LEAVE_PERSISTENCE);
-        OwnedFixtures owned = persistence.recoverFixtures(scenario);
+        OwnedLeaveFixtures owned = persistence.recoverFixtures(scenario);
         Map<TeamActor, TeamMember> team = scenario.teamMembers();
         String marker = scenario.getFixture().marker();
         if (!owned.requestIds().isEmpty()) {
@@ -73,11 +73,11 @@ final class DataCleanerFunctions {
                 owned.employee(), owned.account(), owned.leaveType(), owned.activeEntitlements(), owned.requestIds());
     }
 
-    private static void cancelAndVerify(LeaveService leave, LeavePersistenceService persistence, OwnedFixtures owned) {
+    private static void cancelAndVerify(LeaveService leave, LeavePersistenceService persistence, OwnedLeaveFixtures owned) {
         List<Integer> eligible = persistence.requestsForCancellation(owned);
         eligible.forEach(leave::cancelRequest);
         persistence.verifyCancellation(owned);
-        BigDecimal granted = owned.grantedDays();
+        BigDecimal granted = persistence.grantedDaysBeforeCancellation(owned);
         if (!owned.activeEntitlements().isEmpty()) {
             leave.validateBalance(owned.leaveType(), granted);
         }
