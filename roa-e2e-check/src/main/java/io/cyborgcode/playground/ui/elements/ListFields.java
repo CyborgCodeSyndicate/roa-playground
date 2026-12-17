@@ -6,10 +6,13 @@ import io.cyborgcode.roa.ui.selenium.ListUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.playground.ui.functions.ContextConsumer;
 import io.cyborgcode.playground.ui.functions.SharedUi;
+import io.cyborgcode.playground.ui.functions.SharedUiFunctions;
 import io.cyborgcode.playground.ui.types.ListFieldTypes;
 import org.openqa.selenium.By;
 
 import java.util.function.Consumer;
+
+import static io.cyborgcode.playground.data.constants.TestConstants.Pages.EMPLOYEE_LIST_PATH;
 
 /**
  * Registry of item list UI elements for the OrangeHRM application.
@@ -17,6 +20,8 @@ import java.util.function.Consumer;
  * <p>Each enum constant defines one list with the locator of its container, component type (see
  * {@link ItemListComponentType}), and optional before/after synchronization hooks. The side menu is a
  * list whose items are selected by the path they open (for example {@code /pim/viewPimModule}).
+ * {@code MAIN_MENU_TO_EMPLOYEE_LIST} is the same menu with an after-hook that waits for the Employee List to
+ * load, for the click that opens it; {@code MAIN_MENU} has none, for checking the menu itself.
  *
  * <pre>{@code
  * quest
@@ -31,7 +36,11 @@ import java.util.function.Consumer;
 public enum ListFields implements ListUiElement {
    MAIN_MENU(By.cssSelector("aside ul.oxd-main-menu"),
          ListFieldTypes.OXD_LIST_TYPE,
-         SharedUi.WAIT_FOR_PRESENCE);
+         SharedUi.WAIT_FOR_PRESENCE),
+   MAIN_MENU_TO_EMPLOYEE_LIST(By.cssSelector("aside ul.oxd-main-menu"),
+         ListFieldTypes.OXD_LIST_TYPE,
+         SharedUi.WAIT_FOR_PRESENCE,
+         ListFields::waitForEmployeeList);
 
    public static final class Data {
 
@@ -52,6 +61,13 @@ public enum ListFields implements ListUiElement {
               ContextConsumer before) {
       this(locator, componentType, before.asConsumer(locator), smartWebDriver -> {
       });
+   }
+
+   ListFields(By locator,
+              ItemListComponentType componentType,
+              ContextConsumer before,
+              Consumer<SmartWebDriver> after) {
+      this(locator, componentType, before.asConsumer(locator), after);
    }
 
    ListFields(By locator,
@@ -87,6 +103,15 @@ public enum ListFields implements ListUiElement {
    @Override
    public Consumer<SmartWebDriver> after() {
       return after;
+   }
+
+   /**
+    * Waits until the menu click has opened the Employee List and its table has loaded. The URL is checked
+    * first, because the page the click starts from has no table loader to wait for.
+    */
+   private static void waitForEmployeeList(SmartWebDriver driver) {
+      SharedUiFunctions.waitForUrlToContain(driver, EMPLOYEE_LIST_PATH);
+      SharedUiFunctions.waitForTableReload(driver);
    }
 
 }

@@ -22,6 +22,7 @@ import static io.cyborgcode.playground.ui.elements.ButtonFields.SEARCH_BUTTON;
 import static io.cyborgcode.playground.ui.elements.CheckboxFields.FIRST_ROW_CHECKBOX;
 import static io.cyborgcode.playground.ui.elements.InputFields.EMPLOYEE_ID_FILTER;
 import static io.cyborgcode.playground.ui.elements.ListFields.MAIN_MENU;
+import static io.cyborgcode.playground.ui.elements.ListFields.MAIN_MENU_TO_EMPLOYEE_LIST;
 import static io.cyborgcode.playground.ui.elements.LoaderFields.TABLE_LOADER;
 import static io.cyborgcode.playground.ui.elements.ModalFields.CANCEL_DELETE;
 import static io.cyborgcode.playground.ui.elements.ModalFields.DELETE_CONFIRMATION;
@@ -56,7 +57,7 @@ public class EmployeeListService extends FluentService {
    public EmployeeListService openFromMainMenu() {
       quest
             .use(RING_OF_UI)
-            .list().select(MAIN_MENU, PIM_MODULE_PATH)
+            .list().select(MAIN_MENU_TO_EMPLOYEE_LIST, PIM_MODULE_PATH)
             .loader().waitToBeRemoved(TABLE_LOADER, LOADER_TIMEOUT_SECONDS);
       return this;
    }
