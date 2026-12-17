@@ -53,7 +53,7 @@ The [shared workflow](https://github.com/CyborgCodeSyndicate/roa-github-workflow
 
 The project's own action, `.github/actions/roa-project-setup`, runs inside each job of the shared workflow. It switches the ROA parent to the snapshot given in **Run workflow**, if any, and opens and closes the SSH tunnel to the team database, so database tests can run on GitHub too. The tunnel uses the `ORANGEHRM_DB_SSH_KEY` secret and the `ORANGEHRM_DB_SSH_KNOWN_HOSTS` variable; turn **Open the required SSH tunnel** off only for tests without database access.
 
-Tests run in a local Chrome on each runner by default. With **Use Selenium Grid**, also exclude the `interception` tag. Each job takes up to 4 test methods and runs them on 2 JUnit threads, and at most 2 jobs run at the same time. The report is not published to GitHub Pages until the report of the first run has been checked for credentials.
+Tests run in a local Chrome on each runner by default. With **Use Selenium Grid**, also exclude the `interception` tag. Each job takes up to 4 test methods and runs them on 2 JUnit threads, and at most 2 jobs run at the same time. The merged report is published to GitHub Pages, at `https://cyborgcodesyndicate.github.io/roa-playground/<run number>/roa-e2e-check/`. Reports from runs on GitHub were checked for credentials before publishing was turned on: they show the app's usernames, but no passwords, tokens or database access details.
 
 Local Surefire and Allure results are under `roa-e2e-check/target`. The shared workflow attaches its merged report as `final-allure-report-roa-e2e-check`.
 

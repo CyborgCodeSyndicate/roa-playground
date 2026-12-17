@@ -90,5 +90,5 @@ jobs:
       grid_hub_image: selenium/hub:4.54.0
       grid_node_image: ${{ inputs.browserType == 'EDGE' && 'selenium/node-edge:4.54.0' || 'selenium/node-chrome:4.54.0' }}
       grid_node_max_sessions: 2
-      pages_publish: false
+      pages_publish: true
     secrets: inherit
