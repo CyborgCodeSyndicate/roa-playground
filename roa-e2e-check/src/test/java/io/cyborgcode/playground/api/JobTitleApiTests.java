@@ -43,6 +43,7 @@ import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_TIMEOUT;
 import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_API_PRECONDITION;
+import static io.cyborgcode.playground.validator.AppAssertionTypes.CONTAINS_ONCE;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtraction;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.statusExtraction;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
@@ -100,7 +101,8 @@ class JobTitleApiTests extends BaseQuest {
 
    @Test
    @Regression
-   @Description("Adding a job title whose title already exists is rejected with 422 naming the title parameter")
+   @Description("Adding a job title whose title already exists is rejected with 422 naming the title parameter "
+         + "and the list keeps the title only once")
    @AuthenticateViaApi(credentials = AdminAuth.class, type = AppAuth.class)
    @Journey(value = JOB_TITLE_API_PRECONDITION, journeyData = {@JourneyData(DataCreator.Data.JOB_TITLE_REQUEST)})
    @Ripper(targets = {DataCleaner.Data.DELETE_CREATED_JOB_TITLES})
@@ -116,6 +118,11 @@ class JobTitleApiTests extends BaseQuest {
                         .type(IS).expected(INVALID_PARAMETER).soft(true).build(),
                   Assertion.builder().target(BODY).key(ERROR_INVALID_PARAMETERS.getJsonPath())
                         .type(CONTAINS_ALL).expected(List.of(TITLE_FIELD)).soft(true).build())
+            .requestAndValidate(
+                  GET_JOB_TITLES.withQueryParam(LIMIT, ALL_RECORDS),
+                  Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build(),
+                  Assertion.builder().target(BODY).key(JOB_TITLE_TITLES.getJsonPath())
+                        .type(CONTAINS_ONCE).expected(existing.getTitle()).soft(true).build())
             .complete();
    }
 

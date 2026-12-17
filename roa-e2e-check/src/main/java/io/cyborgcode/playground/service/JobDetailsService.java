@@ -14,6 +14,7 @@ import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.AssertionMessages.PERSONAL_DETAILS_TAB_INACTIVE;
 import static io.cyborgcode.playground.data.constants.TestConstants.Pages.APP_TITLE;
 import static io.cyborgcode.playground.data.constants.TestConstants.Pages.EMPLOYEE_DETAILS_PATH;
+import static io.cyborgcode.playground.ui.elements.SelectFields.JOB_CATEGORY_SELECT;
 import static io.cyborgcode.playground.ui.elements.SelectFields.JOB_TITLE_SELECT;
 import static io.cyborgcode.playground.ui.elements.TabFields.JOB_TAB;
 import static io.cyborgcode.playground.ui.elements.TabFields.PERSONAL_DETAILS_TAB;
@@ -141,6 +142,20 @@ public class JobDetailsService extends FluentService {
             .use(RING_OF_UI)
             .select().selectOptions(JOB_TITLE_SELECT, Strategy.FIRST)
             .select().validateSelectedOptions(JOB_TITLE_SELECT, true, firstOption);
+      return this;
+   }
+
+   /**
+    * Checks that the Job Category select offers exactly the given categories: all of them, and no more.
+    *
+    * @param categories the expected job category names
+    * @return this service for chaining
+    */
+   public JobDetailsService validateJobCategoriesOffered(List<String> categories) {
+      quest
+            .use(RING_OF_UI)
+            .select().validateAvailableOptions(JOB_CATEGORY_SELECT, categories.size())
+            .select().validateAvailableOptions(JOB_CATEGORY_SELECT, true, categories.toArray(String[]::new));
       return this;
    }
 

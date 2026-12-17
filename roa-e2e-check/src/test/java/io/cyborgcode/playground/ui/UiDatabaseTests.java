@@ -36,6 +36,7 @@ import java.util.List;
 import static io.cyborgcode.playground.base.Rings.RING_OF_ADMIN;
 import static io.cyborgcode.playground.base.Rings.RING_OF_DB;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
+import static io.cyborgcode.playground.base.Rings.RING_OF_JOB_DETAILS;
 import static io.cyborgcode.playground.base.Rings.RING_OF_PERSONAL_DETAILS;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.TestConstants.Retry.RETRY_INTERVAL;
@@ -48,6 +49,7 @@ import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.USER_NAME;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_DELETED_JOB_TITLE;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_EMPLOYEE_BY_EMPLOYEE_ID;
+import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_JOB_CATEGORIES;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_IN_DB_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_PRECONDITION;
@@ -83,6 +85,7 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 @DisplayName("UI changes checked in the database")
 class UiDatabaseTests extends BaseQuest {
 
+   private static final String NAME_COLUMN = "name";
    private static final int FIRST_ROW = 0;
 
    @Test
@@ -193,6 +196,26 @@ class UiDatabaseTests extends BaseQuest {
                   Assertion.builder().target(TABLE_VALUES).type(EVERY_ROW_CONTAINS_VALUES)
                         .expected(List.of(Data.testData().seedUserUsername(), Data.testData().seedUserEmployeeName()))
                         .build())
+            .complete();
+   }
+
+   @Test
+   @Regression
+   @Description("The Job Category select on an employee's Job tab offers exactly the categories in ohrm_job_category")
+   @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
+   @Journey(value = EMPLOYEE_PRECONDITION, journeyData = {@JourneyData(DataCreator.Data.EMPLOYEE)})
+   @Ripper(targets = {DataCleaner.Data.DELETE_CREATED_EMPLOYEES_FROM_DB})
+   void jobCategorySelect_onJobTab_offersEveryCategoryInDatabase(Quest quest) {
+      quest
+            .use(RING_OF_DB)
+            .query(QUERY_JOB_CATEGORIES);
+      List<String> categories = retrieve(StorageKeysDb.DB, QUERY_JOB_CATEGORIES, QueryResponse.class).getRows().stream()
+            .map(row -> String.valueOf(row.get(NAME_COLUMN)))
+            .toList();
+      quest
+            .use(RING_OF_JOB_DETAILS)
+            .openJobTab()
+            .validateJobCategoriesOffered(categories)
             .complete();
    }
 

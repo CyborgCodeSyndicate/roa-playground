@@ -40,9 +40,11 @@ import static io.cyborgcode.roa.ui.components.table.filters.FilterStrategy.SELEC
 import static io.cyborgcode.roa.ui.components.table.filters.FilterStrategy.UNSELECT_ALL;
 import static io.cyborgcode.roa.ui.components.table.sort.SortingStrategy.ASC;
 import static io.cyborgcode.roa.ui.components.table.sort.SortingStrategy.DESC;
+import static io.cyborgcode.roa.ui.storage.DataExtractorsUi.tableRowExtractor;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.ALL_CELLS_CLICKABLE;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.ALL_CELLS_ENABLED;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.NO_EMPTY_CELLS;
+import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.ROW_CONTAINS_VALUES;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.ROW_NOT_EMPTY;
 import static io.cyborgcode.roa.ui.validator.TableAssertionTypes.TABLE_DATA_MATCHES_EXPECTED;
 import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.ROW_VALUES;
@@ -59,6 +61,8 @@ import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.TABLE_VALUE
  *       check covers only the test's own employees, so other employees in the list do not matter
  *   <li>{@code clickElementInCell} on {@code EDIT} clicks the row's pencil button
  *   <li>{@code insertCellValue} and {@code insertCellValueAsData} on {@code SELECTED} tick row checkboxes
+ *   <li>{@code readTable} with a range and {@code readRow} with a row number are compared with the complete
+ *       read of the same open page, so employees added by other tests do not matter
  * </ul>
  *
  * <p>Tests that create employees declare {@code DELETE_CREATED_EMPLOYEES}, which removes them through
@@ -71,6 +75,8 @@ import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.TABLE_VALUE
 @DisplayName("PIM employee list table operations")
 class EmployeeListTableTests extends BaseQuest {
 
+   private static final int SECOND_ROW = 2;
+   private static final int THIRD_ROW = 3;
    private static final String ROW_SELECTED = "true";
 
    @Test
@@ -187,6 +193,42 @@ class EmployeeListTableTests extends BaseQuest {
             .deleteSelectedEmployees()
             .validateEmployeesNotListed(first, second)
             .complete();
+   }
+
+   @Test
+   @Regression
+   @Description("Reading the second to third row, and the second row by its number, returns those rows of the list")
+   @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
+   void readTable_rangeAndRowNumber_returnThoseRows(Quest quest) {
+      quest
+            .use(RING_OF_EMPLOYEES)
+            .openEmployeeList()
+            .drop()
+            .use(RING_OF_UI)
+            .table().readTable(Tables.EMPLOYEES, EMPLOYEE_ID, FIRST_NAME, LAST_NAME);
+      List<String> secondRow = listedRow(SECOND_ROW);
+      List<String> thirdRow = listedRow(THIRD_ROW);
+      quest
+            .use(RING_OF_UI)
+            .table().readTable(Tables.EMPLOYEES, SECOND_ROW, THIRD_ROW, EMPLOYEE_ID, FIRST_NAME, LAST_NAME)
+            .table().validate(
+                  Tables.EMPLOYEES,
+                  Assertion.builder().target(TABLE_VALUES).type(TABLE_DATA_MATCHES_EXPECTED)
+                        .expected(List.of(secondRow, thirdRow)).soft(true).build())
+            .table().readRow(Tables.EMPLOYEES, SECOND_ROW)
+            .table().validate(
+                  Tables.EMPLOYEES,
+                  Assertion.builder().target(ROW_VALUES).type(ROW_CONTAINS_VALUES)
+                        .expected(secondRow).soft(true).build())
+            .complete();
+   }
+
+   /**
+    * The id and names in a row of the last complete read. ROA counts rows from 1, its extractor from 0.
+    */
+   private List<String> listedRow(int rowNumber) {
+      EmployeeEntry row = retrieve(tableRowExtractor(Tables.EMPLOYEES, rowNumber - 1), EmployeeEntry.class);
+      return List.of(row.getEmployeeId().getText(), row.getFirstName().getText(), row.getLastName().getText());
    }
 
 }

@@ -18,6 +18,7 @@ import io.cyborgcode.roa.db.query.DbQuery;
  *   <li>{@code ohrm_user} — system users, linked to an employee through {@code emp_number} and to a
  *       role ({@code ohrm_user_role}) through {@code user_role_id}
  *   <li>{@code hs_hr_employee.job_title_code} — the job title assigned on the employee's Job tab
+ *   <li>{@code ohrm_job_category} — the job categories the Job tab offers; OrangeHRM installs them
  *   <li>{@code ohrm_skill} — skills ({@code id}, a unique {@code name}, {@code description})
  * </ul>
  *
@@ -45,6 +46,7 @@ public enum AppQueries implements DbQuery<AppQueries> {
          + "WHERE job_title = '{title}'"),
    QUERY_EMPLOYEE_JOB_TITLE("SELECT e.employee_id, j.job_title FROM hs_hr_employee e "
          + "JOIN ohrm_job_title j ON j.id = e.job_title_code WHERE e.employee_id = '{employeeId}'"),
+   QUERY_JOB_CATEGORIES("SELECT id, name FROM ohrm_job_category"),
    QUERY_DUPLICATE_EMPLOYEE_IDS("SELECT employee_id, COUNT(*) FROM hs_hr_employee "
          + "WHERE employee_id IS NOT NULL AND employee_id <> '' GROUP BY employee_id HAVING COUNT(*) > 1"),
    QUERY_ACTIVE_USERS_WITHOUT_EMPLOYEE("SELECT u.id, u.user_name FROM ohrm_user u "

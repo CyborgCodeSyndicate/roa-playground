@@ -36,6 +36,9 @@ public enum SelectFields implements SelectUiElement {
    JOB_TITLE_SELECT(By.cssSelector("form.oxd-form > .oxd-form-row:nth-child(1) .oxd-grid-item:nth-child(2) .oxd-select-wrapper"),
          SelectFieldTypes.OXD_SELECT_TYPE,
          SharedUi.WAIT_FOR_PRESENCE),
+   JOB_CATEGORY_SELECT(By.cssSelector("form.oxd-form > .oxd-form-row:nth-child(1) .oxd-grid-item:nth-child(4) .oxd-select-wrapper"),
+         SelectFieldTypes.OXD_SELECT_TYPE,
+         SharedUi.WAIT_FOR_PRESENCE),
    WORK_SHIFT_EMPLOYEES_SELECT(By.cssSelector(".oxd-input-group:has(.oxd-autocomplete-wrapper)"),
          SelectFieldTypes.OXD_AUTOCOMPLETE_TYPE,
          SharedUi.WAIT_FOR_PRESENCE);

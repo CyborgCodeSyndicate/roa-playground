@@ -30,6 +30,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import javax.swing.text.html.HTML;
 
 import static io.cyborgcode.playground.api.AppEndpoints.GET_JOB_TITLES;
 import static io.cyborgcode.playground.api.extractors.ApiResponsesJsonPaths.JOB_TITLE_DESCRIPTION_BY_TITLE;
@@ -107,6 +108,7 @@ class AdminTests extends BaseQuest {
                   Assertion.builder().target(TABLE_VALUES).type(EVERY_ROW_CONTAINS_VALUES)
                         .expected(List.of(Data.testData().seedUserUsername(), Data.testData().seedUserEmployeeName()))
                         .soft(true).build())
+            .validate().validateTextInField(HTML.Tag.DIV, Data.testData().seedUserEmployeeName(), true)
             .complete();
    }
 
