@@ -21,6 +21,7 @@ import static io.cyborgcode.playground.preconditions.PreconditionFunctions.creat
 import static io.cyborgcode.playground.preconditions.PreconditionFunctions.createAndUpdateSkillViaApi;
 import static io.cyborgcode.playground.preconditions.PreconditionFunctions.createSystemUserViaApi;
 import static io.cyborgcode.playground.preconditions.PreconditionFunctions.insertSkillInDatabase;
+import static io.cyborgcode.playground.preconditions.PreconditionFunctions.readEmployeeList;
 import static io.cyborgcode.playground.preconditions.PreconditionFunctions.validateEmployeeInDatabase;
 
 /**
@@ -35,6 +36,9 @@ import static io.cyborgcode.playground.preconditions.PreconditionFunctions.valid
  *       Personal Details page
  *   <li>{@link #JOB_TITLE_PRECONDITION} — adds the given job title and leaves the browser on the Job
  *       Titles list
+ *   <li>{@link #EMPLOYEE_LIST_PRECONDITION} — opens the Employee List and reads the Employee Id and names of
+ *       its open page into the table storage, so a test can compare later reads of the same page with it.
+ *       It takes no journey data and leaves the browser on the list
  *   <li>{@link #EMPLOYEE_IN_DB_PRECONDITION} — checks that the employee created by an earlier
  *       {@code EMPLOYEE_PRECONDITION} journey is stored in the database with its names. It takes no
  *       journey data (new data would be a different employee), is ordered after that journey, and
@@ -64,6 +68,7 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
 
    EMPLOYEE_PRECONDITION((quest, objects) -> createEmployee(quest, (Employee) objects[0])),
    JOB_TITLE_PRECONDITION((quest, objects) -> createJobTitle(quest, (JobTitle) objects[0])),
+   EMPLOYEE_LIST_PRECONDITION((quest, objects) -> readEmployeeList(quest)),
    EMPLOYEE_IN_DB_PRECONDITION((quest, objects) -> validateEmployeeInDatabase(quest)),
    EMPLOYEE_API_PRECONDITION((quest, objects) -> createEmployeeViaApi(quest, (CreateEmployeeDto) objects[0])),
    JOB_TITLE_API_PRECONDITION((quest, objects) -> createJobTitleViaApi(quest, (CreateJobTitleDto) objects[0])),
@@ -77,6 +82,7 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
 
       public static final String EMPLOYEE_PRECONDITION = "EMPLOYEE_PRECONDITION";
       public static final String JOB_TITLE_PRECONDITION = "JOB_TITLE_PRECONDITION";
+      public static final String EMPLOYEE_LIST_PRECONDITION = "EMPLOYEE_LIST_PRECONDITION";
       public static final String EMPLOYEE_IN_DB_PRECONDITION = "EMPLOYEE_IN_DB_PRECONDITION";
       public static final String EMPLOYEE_API_PRECONDITION = "EMPLOYEE_API_PRECONDITION";
       public static final String JOB_TITLE_API_PRECONDITION = "JOB_TITLE_API_PRECONDITION";

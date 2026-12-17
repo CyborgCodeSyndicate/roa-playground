@@ -57,6 +57,7 @@ public class TestConstants {
       public static final List<String> SKILL_COLUMNS = List.of("id", "name", "description");
       public static final String SKILL_TABLE = "ohrm_skill";
       public static final String ID_COLUMN = "id";
+      public static final String NAME_COLUMN = "name";
 
    }
 

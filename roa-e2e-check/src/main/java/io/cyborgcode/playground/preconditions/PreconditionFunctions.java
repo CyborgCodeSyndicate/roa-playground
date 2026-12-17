@@ -10,6 +10,7 @@ import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.cyborgcode.playground.data.creator.DataCreator;
 import io.cyborgcode.playground.db.queries.AppQueries.Params;
+import io.cyborgcode.playground.ui.elements.Tables;
 import io.cyborgcode.playground.ui.model.Employee;
 import io.cyborgcode.playground.ui.model.JobTitle;
 
@@ -25,6 +26,7 @@ import static io.cyborgcode.playground.base.Rings.RING_OF_ADMIN;
 import static io.cyborgcode.playground.base.Rings.RING_OF_API;
 import static io.cyborgcode.playground.base.Rings.RING_OF_DB;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
+import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.PathVariables.ID;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_FIRST_NAME;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.EMPLOYEE_LAST_NAME;
@@ -32,6 +34,9 @@ import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.UPDATED_ROWS;
 import static io.cyborgcode.playground.db.queries.AppQueries.INSERT_SKILL;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_EMPLOYEE_BY_EMPLOYEE_ID;
+import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.EMPLOYEE_ID;
+import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.FIRST_NAME;
+import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.LAST_NAME;
 import static io.cyborgcode.roa.api.storage.DataExtractorsApi.responseBodyExtraction;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
@@ -61,6 +66,15 @@ public final class PreconditionFunctions {
       quest
             .use(RING_OF_EMPLOYEES)
             .addEmployee(employee);
+   }
+
+   public static void readEmployeeList(SuperQuest quest) {
+      quest
+            .use(RING_OF_EMPLOYEES)
+            .openEmployeeList()
+            .drop()
+            .use(RING_OF_UI)
+            .table().readTable(Tables.EMPLOYEES, EMPLOYEE_ID, FIRST_NAME, LAST_NAME);
    }
 
    public static void createJobTitle(SuperQuest quest, JobTitle jobTitle) {

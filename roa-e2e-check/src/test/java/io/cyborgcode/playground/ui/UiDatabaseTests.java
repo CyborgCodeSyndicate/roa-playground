@@ -49,7 +49,6 @@ import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.USER_NAME;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_DELETED_JOB_TITLE;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_EMPLOYEE_BY_EMPLOYEE_ID;
-import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_JOB_CATEGORIES;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_IN_DB_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.JOB_TITLE_PRECONDITION;
@@ -67,7 +66,8 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
  * <p>They show the database features of ROA on this application:
  *
  * <ul>
- *   <li>{@code @DbHook} loading the seeded user once for the class, read with {@code hookData}
+ *   <li>{@code @DbHook} loading the seeded user and the job categories once for the class, read with
+ *       {@code hookData}
  *   <li>querying and validating rows with {@code RING_OF_DB} inside the test flow
  *   <li>a {@code @Journey} precondition that checks the database before the test body runs
  *   <li>{@code retryUntil} waiting for a row to reach the expected state
@@ -81,11 +81,11 @@ import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 @UI
 @DB
 @DbHook(when = BEFORE, type = DbHookFlows.Data.LOAD_SEED_USER)
+@DbHook(when = BEFORE, type = DbHookFlows.Data.LOAD_JOB_CATEGORIES)
 @RequiresDatabase
 @DisplayName("UI changes checked in the database")
 class UiDatabaseTests extends BaseQuest {
 
-   private static final String NAME_COLUMN = "name";
    private static final int FIRST_ROW = 0;
 
    @Test
@@ -206,12 +206,7 @@ class UiDatabaseTests extends BaseQuest {
    @Journey(value = EMPLOYEE_PRECONDITION, journeyData = {@JourneyData(DataCreator.Data.EMPLOYEE)})
    @Ripper(targets = {DataCleaner.Data.DELETE_CREATED_EMPLOYEES_FROM_DB})
    void jobCategorySelect_onJobTab_offersEveryCategoryInDatabase(Quest quest) {
-      quest
-            .use(RING_OF_DB)
-            .query(QUERY_JOB_CATEGORIES);
-      List<String> categories = retrieve(StorageKeysDb.DB, QUERY_JOB_CATEGORIES, QueryResponse.class).getRows().stream()
-            .map(row -> String.valueOf(row.get(NAME_COLUMN)))
-            .toList();
+      List<String> categories = List.of(hookData(DbHookFlows.Data.JOB_CATEGORIES_KEY, String[].class));
       quest
             .use(RING_OF_JOB_DETAILS)
             .openJobTab()

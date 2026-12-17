@@ -29,6 +29,7 @@ import java.util.List;
 import static io.cyborgcode.playground.base.Rings.RING_OF_EMPLOYEES;
 import static io.cyborgcode.playground.base.Rings.RING_OF_UI;
 import static io.cyborgcode.playground.data.constants.TestConstants.Tags.SHARED;
+import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_LIST_PRECONDITION;
 import static io.cyborgcode.playground.preconditions.Preconditions.Data.EMPLOYEE_PRECONDITION;
 import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.EDIT;
 import static io.cyborgcode.playground.ui.model.tables.EmployeeEntry.Columns.EMPLOYEE_ID;
@@ -62,7 +63,8 @@ import static io.cyborgcode.roa.ui.validator.UiTablesAssertionTarget.TABLE_VALUE
  *   <li>{@code clickElementInCell} on {@code EDIT} clicks the row's pencil button
  *   <li>{@code insertCellValue} and {@code insertCellValueAsData} on {@code SELECTED} tick row checkboxes
  *   <li>{@code readTable} with a range and {@code readRow} with a row number are compared with the complete
- *       read of the same open page, so employees added by other tests do not matter
+ *       read of the same open page, which {@code EMPLOYEE_LIST_PRECONDITION} makes, so employees added by
+ *       other tests do not matter
  * </ul>
  *
  * <p>Tests that create employees declare {@code DELETE_CREATED_EMPLOYEES}, which removes them through
@@ -199,13 +201,8 @@ class EmployeeListTableTests extends BaseQuest {
    @Regression
    @Description("Reading the second to third row, and the second row by its number, returns those rows of the list")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = AppUiLogin.class)
+   @Journey(value = EMPLOYEE_LIST_PRECONDITION)
    void readTable_rangeAndRowNumber_returnThoseRows(Quest quest) {
-      quest
-            .use(RING_OF_EMPLOYEES)
-            .openEmployeeList()
-            .drop()
-            .use(RING_OF_UI)
-            .table().readTable(Tables.EMPLOYEES, EMPLOYEE_ID, FIRST_NAME, LAST_NAME);
       List<String> secondRow = listedRow(SECOND_ROW);
       List<String> thirdRow = listedRow(THIRD_ROW);
       quest
@@ -224,7 +221,8 @@ class EmployeeListTableTests extends BaseQuest {
    }
 
    /**
-    * The id and names in a row of the last complete read. ROA counts rows from 1, its extractor from 0.
+    * The id and names in a row of the complete read made by {@code EMPLOYEE_LIST_PRECONDITION}. ROA counts rows
+    * from 1, its extractor from 0.
     */
    private List<String> listedRow(int rowNumber) {
       EmployeeEntry row = retrieve(tableRowExtractor(Tables.EMPLOYEES, rowNumber - 1), EmployeeEntry.class);

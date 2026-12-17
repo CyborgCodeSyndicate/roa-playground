@@ -11,10 +11,12 @@ import java.util.Map;
 
 import static io.cyborgcode.playground.data.constants.AssertionMessages.seedUserNotActive;
 import static io.cyborgcode.playground.data.constants.TestConstants.Db.ID_COLUMN;
+import static io.cyborgcode.playground.data.constants.TestConstants.Db.NAME_COLUMN;
 import static io.cyborgcode.playground.db.extractors.DbResponsesJsonPaths.NUMBER_OF_ROWS;
 import static io.cyborgcode.playground.db.queries.AppQueries.Params.USERNAME;
 import static io.cyborgcode.playground.db.queries.AppQueries.Params.TABLE;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_ACTIVE_USER_WITH_EMPLOYEE;
+import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_JOB_CATEGORIES;
 import static io.cyborgcode.playground.db.queries.AppQueries.QUERY_LATEST_ID;
 import static io.cyborgcode.roa.db.validator.DbAssertionTarget.NUMBER_ROWS;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
@@ -75,6 +77,20 @@ public final class DbHookFunctions {
    public static void loadLatestId(DatabaseService service, Map<Object, Object> storage, String table) {
       List<Map<String, Object>> rows = service.query(QUERY_LATEST_ID.withParam(TABLE, table)).getRows();
       storage.put(table, rows.isEmpty() ? 0 : rows.get(0).get(ID_COLUMN));
+   }
+
+   /**
+    * Stores the names of all job categories as a {@code String[]} under
+    * {@link DbHookFlows.Data#JOB_CATEGORIES_KEY}. Job categories are reference data that tests do not change.
+    *
+    * @param service the database service of the hook
+    * @param storage the hook storage shared with the test class
+    */
+   public static void loadJobCategories(DatabaseService service, Map<Object, Object> storage) {
+      String[] names = service.query(QUERY_JOB_CATEGORIES).getRows().stream()
+            .map(row -> String.valueOf(row.get(NAME_COLUMN)))
+            .toArray(String[]::new);
+      storage.put(DbHookFlows.Data.JOB_CATEGORIES_KEY, names);
    }
 
 }

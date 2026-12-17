@@ -19,6 +19,8 @@ import java.util.Map;
  *       {@link Data#SEED_USER_KEY}
  *   <li>{@link #LOAD_LATEST_ID} — takes a table name as its argument and stores the table's highest
  *       {@code id} (0 for an empty table) under that table name
+ *   <li>{@link #LOAD_JOB_CATEGORIES} — loads the names of all job categories, stored as a {@code String[]}
+ *       under {@link Data#JOB_CATEGORIES_KEY}
  * </ul>
  *
  * <p>Hook arguments ({@code arguments} on the annotation) are code constants, such as a table name or a
@@ -30,14 +32,17 @@ import java.util.Map;
 public enum DbHookFlows implements DbHookFlow<DbHookFlows> {
    LOAD_SEED_USER((service, storage, args) -> DbHookFunctions.loadSeedUser(service, storage)),
    VERIFY_SEED_USER_ACTIVE((service, storage, args) -> DbHookFunctions.verifySeedUserActive(service)),
-   LOAD_LATEST_ID((service, storage, args) -> DbHookFunctions.loadLatestId(service, storage, args[0]));
+   LOAD_LATEST_ID((service, storage, args) -> DbHookFunctions.loadLatestId(service, storage, args[0])),
+   LOAD_JOB_CATEGORIES((service, storage, args) -> DbHookFunctions.loadJobCategories(service, storage));
 
    public static final class Data {
 
       public static final String LOAD_SEED_USER = "LOAD_SEED_USER";
       public static final String VERIFY_SEED_USER_ACTIVE = "VERIFY_SEED_USER_ACTIVE";
       public static final String LOAD_LATEST_ID = "LOAD_LATEST_ID";
+      public static final String LOAD_JOB_CATEGORIES = "LOAD_JOB_CATEGORIES";
       public static final String SEED_USER_KEY = "SEED_USER";
+      public static final String JOB_CATEGORIES_KEY = "JOB_CATEGORIES";
 
       private Data() {
       }

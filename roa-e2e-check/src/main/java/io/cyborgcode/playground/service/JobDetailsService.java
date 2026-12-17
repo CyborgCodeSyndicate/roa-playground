@@ -136,12 +136,9 @@ public class JobDetailsService extends FluentService {
    public JobDetailsService chooseFirstJobTitle() {
       quest
             .use(RING_OF_UI)
-            .select().getAvailableOptions(JOB_TITLE_SELECT);
-      String firstOption = offeredJobTitles().get(0);
-      quest
-            .use(RING_OF_UI)
+            .select().getAvailableOptions(JOB_TITLE_SELECT)
             .select().selectOptions(JOB_TITLE_SELECT, Strategy.FIRST)
-            .select().validateSelectedOptions(JOB_TITLE_SELECT, true, firstOption);
+            .select().validateSelectedOptions(JOB_TITLE_SELECT, true, offeredJobTitles().get(0));
       return this;
    }
 
