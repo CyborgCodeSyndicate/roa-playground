@@ -1,0 +1,10 @@
+Alt-Svc=h3=":443"; ma=2592000
+Cache-Control=no-cache, private
+Content-Type=text/html; charset=utf-8
+Date=Thu, 17 Dec 2026 20:46:24 GMT
+Location=https://78-18-4-18.sslip.io/web/index.php/dashboard/index
+Server=Apache/2.4.71 (Debian)
+Set-Cookie="[REDACTED]"
+Via=1.0 Caddy
+X-Powered-By=PHP/8.5.13
+Transfer-Encoding=chunked

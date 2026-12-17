@@ -1,0 +1,19 @@
+🤖 CYBORG 🤖 2026-12-17T20:45:09,776 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest: 'logout_adminSession_requiresLoginAgain(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:45:09,795 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T20:45:16,725 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-userdropdown-tab
+🤖 CYBORG 🤖 2026-12-17T20:45:17,411 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:17,545 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Checking if link OXD_LINK_TYPE is visible using locator By.cssSelector: [role=menuitem][href$='/auth/logout']
+🤖 CYBORG 🤖 2026-12-17T20:45:17,764 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:17,769 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:17,776 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:17,812 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Clicking link OXD_LINK_TYPE using locator By.cssSelector: [role=menuitem][href$='/auth/logout']
+🤖 CYBORG 🤖 2026-12-17T20:45:18,284 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:19,245 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:45:19,276 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:19,280 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:19,300 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:19,312 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:19,316 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:19,318 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:45:19,402 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - Screenshot taken and stored for: logout_adminSession_requiresLoginAgain(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:45:19,408 [scenario=LoginTests.logout_adminSession_requiresLoginAgain] INFO  [QUEST] - The quest of 'logout_adminSession_requiresLoginAgain(Quest)' has concluded with glory. Status: SUCCESS. Duration: 24 seconds.

@@ -1,0 +1,7 @@
+Processed Journey Data:
+-------------------
+Journey: SKILL_REQUEST
+  {
+    "name" : "Test Automation 709788799",
+    "description" : "Writes automated checks"
+  }

@@ -1,0 +1,7 @@
+🤖 CYBORG 🤖 2026-12-17T20:46:18,866 STEP  [API] - Response with st🤖 CYBORG 🤖 2026-12-17T20:46:19,306 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest: 'seedUser_loadedByHook_linkedToEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:46:19,351 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T20:46:19,359 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [DB] - Starting query response validation with 2 assertion🤖 CYBORG 🤖 2026-12-17T20:46:19,682 STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=B002 in 656ms.
+🤖 2026-12-17T20:46:19,483 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: sam.supervisor, Actual: sam.supervisor)
+🤖 CYBORG 🤖 2026-12-17T20:46:19,651 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:46:19,660 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:46:19,688 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest of 'seedUser_loadedByHook_linkedToEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

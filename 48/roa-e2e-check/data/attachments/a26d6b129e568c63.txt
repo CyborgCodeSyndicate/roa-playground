@@ -1,0 +1,26 @@
+{
+    "data": {
+        "empNumber": 1586,
+        "lastName": "Automation239294741",
+        "firstName": "Test",
+        "middleName": "",
+        "employeeId": "T239294741",
+        "otherId": "",
+        "drivingLicenseNo": "",
+        "drivingLicenseExpiredDate": null,
+        "gender": null,
+        "maritalStatus": null,
+        "birthday": null,
+        "terminationId": null,
+        "nationality": {
+            "id": null,
+            "name": null
+        }
+    },
+    "meta": [
+        
+    ],
+    "rels": [
+        
+    ]
+}

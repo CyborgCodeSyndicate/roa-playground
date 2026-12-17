@@ -1,0 +1,10 @@
+🤖 CYBORG 🤖 2026-12-17T20:45:03,584 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {nameOrId=T006544485}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:45:03,595 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T006544485.
+🤖 CYBORG 🤖 2026-12-17T20:45:04,060 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T006544485 in 456ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:04,072 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:04,256 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:04,287 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] VALIDATION [QUEST] - ✔ Validation passed: EMPTY (Expected: true, Actual: [])
+🤖 CYBORG 🤖 2026-12-17T20:45:04,587 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T20:45:04,593 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:04,601 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:45:04,643 [scenario=EmployeeSearchApiTests.searchEmployees_unusedEmployeeId_listsNothing] INFO  [QUEST] - The quest of 'searchEmployees_unusedEmployeeId_listsNothing(Quest, CreateEmployeeDto)' has concluded with glory. Status: SUCCESS. Duration: 4 seconds.

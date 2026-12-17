@@ -1,0 +1,1 @@
+SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 669412932'

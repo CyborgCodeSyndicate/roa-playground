@@ -1,0 +1,33 @@
+🤖 CYBORG 🤖 2026-12-17T20:45:00,695 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T20:45:09,934 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The🤖 CYBORG 🤖 2026-12-17T20:45:12,024 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:45:12,829 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:45:13,235 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:45:16,527 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T20:45:16,553 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:17,262 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:45:18,012 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T20:45:18,965 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Reading entire table as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T20:45:19,180 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:19,209 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button.oxd-button--ghost
+🤖 CYBORG 🤖 2026-12-17T20:45:19,865 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Reading entire table as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T20:45:20,177 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:20,196 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:20,200 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:20,215 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:45:20,219 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:45:20,221 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:45:20,225 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] VALIDATION [QUEST] - ✔ Validation passed: TABLE_NOT_EMPTY (Expected: true, Actual: [[Admin, Bench Admin], [ed.employee, Ed Employee], [eva.employee, Eva Employee], [sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T20:45:20,443 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] VALIDATION [QUEST] - ✔ Validation passed: ALL_ROWS_ARE_UNIQUE (Expected: true, Actual: [[Admin, Bench Admin], [ed.employee, Ed Employee], [eva.employee, Eva Employee], [sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T20:45:20,446 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] VALIDATION [QUEST] - ✔ Validation passed: COLUMN_VALUES_ARE_UNIQUE (Expected: 1, Actual: [[Admin, Bench Admin], [ed.employee, Ed Employee], [eva.employee, Eva Employee], [sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T20:45:20,468 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Reading row matching criteria [Admin] as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T20:45:20,628 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:20,632 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Processing assertion for target: ROW_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:45:20,636 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] VALIDATION [QUEST] - ✔ Validation passed: ROW_CONTAINS_VALUES (Expected: [Admin], Actual: [Admin, Bench Admin])
+🤖 CYBORG 🤖 2026-12-17T20:45:20,650 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Reading row matching criteria [sam.supervisor] as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T20:45:20,849 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:20,852 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [UI] - Processing assertion for target: ROW_VALUES
+🤖 CYBORG 🤖 2026-12-17T20:45:20,855 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] VALIDATION [QUEST] - ✔ Validation passed: ROW_CONTAINS_VALUES (Expected: [sam.supervisor, Sam Supervisor], Actual: [sam.supervisor, Sam Supervisor])
+🤖 CYBORG 🤖 2026-12-17T20:45:20,858 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:20,860 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:45:20,957 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - Screenshot taken and stored for: systemUsers_resetSearch_listsEveryUser(Quest)
+🤖 CYBORG 🤖 2026-12-17T20:45:20,970 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] INFO  [QUEST] - The quest of 'systemUsers_resetSearch_listsEveryUser(Quest)' has concluded with glory. Status: SUCCESS. Duration: 23 seconds.

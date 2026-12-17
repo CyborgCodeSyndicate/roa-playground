@@ -1,0 +1,42 @@
+🤖 CYBORG 🤖 2026-12-17T20:45:00,509 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest: 'updateSkill_lateJourneyData_storedAndReadBack(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:45:00,565 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:03,764 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:03,899 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T20:45:04,351 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 441ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:04,377 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:04,390 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:04,938 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:04,955 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Prepared RequestSpecification with pathParams: {id=589}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:45:04,964 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Sending request to endpoint PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/589.
+🤖 CYBORG 🤖 2026-12-17T20:45:05,406 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Response with status: 200 received from endpoint: PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/589 in 436ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:05,411 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:05,412 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,421 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:05,423 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:05,434 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,436 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test Automation 267351299, Actual: Test Automation 267351299)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,558 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Maintains automated checks 451656215, Actual: Maintains automated checks 451656215)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,563 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Prepared RequestSpecification with pathParams: {id=589}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:45:05,566 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/589.
+🤖 CYBORG 🤖 2026-12-17T20:45:05,975 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/589 in 406ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:05,981 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:05,992 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,994 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 589, Actual: 589)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,996 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Maintains automated checks 451656215, Actual: Maintains automated checks 451656215)
+🤖 CYBORG 🤖 2026-12-17T20:45:05,998 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,000 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:45:06,005 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T20:45:06,065 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:06,071 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:06,075 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T20:45:06,080 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,505 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 422ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,509 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:06,510 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:06,543 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T20:45:06,555 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,983 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 424ms.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,986 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T20:45:06,988 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T20:45:06,989 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-17T20:45:06,995 [scenario=SkillApiTests.updateSkill_lateJourneyData_storedAndReadBack] INFO  [QUEST] - The quest of 'updateSkill_lateJourneyData_storedAndReadBack(Quest)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

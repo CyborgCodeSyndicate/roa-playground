@@ -1,0 +1,19 @@
+🤖 🤖 CYBORG 🤖 2026-12-17T20:45:09,778 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest: 'login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T20:45:09,934 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The🤖 CYBORG 🤖 2026-12-17T20:45:12,024 [scenario=AdminTests.systemUsers_resetSearch_listsEveryUser] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T20:45:13,273 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:45:13,699 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:13,710 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T20:45:15,943 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Checking if alert is visible at: By.cssSelector: .orangehrm-login-error [role=alert]
+🤖 CYBORG 🤖 2026-12-17T20:45:16,078 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:16,117 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:16,161 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Getting value from alert located by: By.cssSelector: .orangehrm-login-error [role=alert]
+🤖 CYBORG 🤖 2026-12-17T20:45:16,301 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:16,320 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:16,427 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T20:45:16,522 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T20:45:16,538 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:16,552 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T20:45:16,571 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T20:45:16,924 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - Screenshot taken and stored for: login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)
+🤖 CYBORG 🤖 2026-12-17T20:45:17,159 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-17T20:45:17,243 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest of 'login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)' has concluded with glory. Status: SUCCESS. Duration: 20 seconds.
