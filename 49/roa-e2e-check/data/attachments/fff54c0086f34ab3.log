@@ -1,0 +1,10 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:52,279 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [QUEST] - The quest: 'employeeIds_haveNoDuplicates(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,285 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:52,342 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:52,347 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] STEP  [DB] - Executing database query: SELECT employee_id, COUNT(*) FROM hs_hr_employee WHERE employee_id IS NOT NULL AND employee_id <> '' GROUP BY employee_id HAVING COUNT(*) > 1
+🤖 CYBORG 🤖 2026-12-17T21:09:52,446 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] STEP  [DB] - Query 'SELECT employee_id, COUNT(*) FROM hs_hr_employee WHERE employee_id IS NOT NULL AND employee_id <> '' GROUP BY employee_id HAVING COUNT(*) > 1' executed in 95ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T21:09:52,452 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:52,455 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,459 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,462 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:52,470 [scenario=SeedDataDbTests.employeeIds_haveNoDuplicates] INFO  [QUEST] - The quest of 'employeeIds_haveNoDuplicates(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

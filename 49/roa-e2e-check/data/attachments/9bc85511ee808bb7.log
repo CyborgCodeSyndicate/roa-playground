@@ -1,0 +1,25 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:29,284 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:09:39,961 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest: 'systemUsers_seedUserFromDatabase_listedWithEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:39,968 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:09:42,497 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:42,808 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:42,950 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:09:44,970 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:44,975 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [DB] - Starting query response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:45,056 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:09:45,112 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: sam.supervisor, Actual: sam.supervisor)
+🤖 CYBORG 🤖 2026-12-17T21:09:45,291 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:45,298 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:09:45,302 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:09:45,638 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:46,345 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:09:47,077 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] STEP  [UI] - Reading entire table as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T21:09:47,224 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:47,227 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:09:47,229 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:47,231 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:09:47,235 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] VALIDATION [QUEST] - ✔ Validation passed: EVERY_ROW_CONTAINS_VALUES (Expected: [sam.supervisor, Sam Supervisor], Actual: [[sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T21:09:47,238 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:47,240 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:47,347 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - Screenshot taken and stored for: systemUsers_seedUserFromDatabase_listedWithEmployee(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:09:47,355 [scenario=UiDatabaseTests.systemUsers_seedUserFromDatabase_listedWithEmployee] INFO  [QUEST] - The quest of 'systemUsers_seedUserFromDatabase_listedWithEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 34 seconds.

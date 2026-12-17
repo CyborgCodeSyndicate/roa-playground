@@ -1,0 +1,8 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:52,284 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest: 'seedUser_loadedByHook_linkedToEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,290 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:52,297 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [DB] - Starting query response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:52,306 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,311 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: sam.supervisor, Actual: sam.supervisor)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,315 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,318 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:52,327 [scenario=SeedDataDbTests.seedUser_loadedByHook_linkedToEmployee] INFO  [QUEST] - The quest of 'seedUser_loadedByHook_linkedToEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

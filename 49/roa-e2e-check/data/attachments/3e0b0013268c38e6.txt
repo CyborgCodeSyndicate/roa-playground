@@ -1,0 +1,29 @@
+{
+    "data": [
+        {
+            "id": 382,
+            "userName": "[REDACTED]",
+            "deleted": false,
+            "status": true,
+            "employee": {
+                "empNumber": 1628,
+                "employeeId": "T348178115",
+                "firstName": "Test",
+                "middleName": "",
+                "lastName": "Automation348178115",
+                "terminationId": null
+            },
+            "userRole": {
+                "id": 2,
+                "name": "ESS",
+                "displayName": "ESS"
+            }
+        }
+    ],
+    "meta": {
+        "total": 1
+    },
+    "rels": [
+        
+    ]
+}

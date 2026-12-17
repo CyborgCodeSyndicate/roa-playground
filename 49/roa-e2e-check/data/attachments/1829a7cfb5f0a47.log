@@ -1,0 +1,80 @@
+🤖 CYBORG 🤖 2026-12-17T21:11:56,041 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T21:11:56,183 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:12:07,158 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest: 'bulkDelete_closeConfirmation_keepsEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:12:07,170 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:12:12,730 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:14,089 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:14,290 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:12:17,086 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:12:17,091 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:18,420 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:12:18,423 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:18,625 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:12:18,632 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: 'Automation105166865' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:18,980 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:12:18,983 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: 'T105166865' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:19,311 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:12:19,352 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:12:24,295 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:12:24,301 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:24,690 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:24,715 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: 'T105166865' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:25,395 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:12:25,994 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,083 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,413 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:12:26,417 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employee List'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,419 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,422 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Selecting checkbox OXD_CHECKBOX_TYPE by locator
+🤖 CYBORG 🤖 2026-12-17T21:12:26,611 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,615 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T21:12:26,730 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:12:26,740 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:12:26,796 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .orangehrm-horizontal-padding button.oxd-button--label-danger
+🤖 CYBORG 🤖 2026-12-17T21:12:26,940 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:26,947 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T21:12:26,983 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:12:27,025 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:12:27,029 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:27,031 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Closing modal OXD_MODAL_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:12:27,129 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:27,132 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Checking if modal OXD_MODAL_TYPE is opened
+🤖 CYBORG 🤖 2026-12-17T21:12:27,146 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:12:27,150 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:12:27,152 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:12:27,154 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:12:27,155 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:27,562 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:27,569 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Inserting value: 'T105166865' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:12:28,167 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:12:28,782 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:28,790 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T21:12:29,099 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:12:29,101 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:12:29,104 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:12:29,105 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:12:29,108 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: TABLE_ROW_COUNT (Expected: 1, Actual: [[, T105166865, Test, Automation105166865, , , ]])
+🤖 CYBORG 🤖 2026-12-17T21:12:29,109 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:12:29,110 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:12:29,263 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - Screenshot taken and stored for: bulkDelete_closeConfirmation_keepsEmployee(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:12:29,267 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:12:29,292 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:12:29,692 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:12:30,696 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 993ms.
+🤖 CYBORG 🤖 2026-12-17T21:12:30,782 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:12:30,797 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:12:31,841 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 1039ms.
+🤖 CYBORG 🤖 2026-12-17T21:12:31,850 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:12:31,852 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:12:31,858 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T105166865}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:12:31,866 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T105166865.
+🤖 CYBORG 🤖 2026-12-17T21:12:32,405 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T105166865 in 535ms.
+🤖 CYBORG 🤖 2026-12-17T21:12:32,416 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:12:32,418 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:12:32,738 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:12:32,868 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:12:33,407 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 535ms.
+🤖 CYBORG 🤖 2026-12-17T21:12:33,410 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:12:33,412 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:12:33,413 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:12:33,418 [scenario=EmployeeListTests.bulkDelete_closeConfirmation_keepsEmployee] INFO  [QUEST] - The quest of 'bulkDelete_closeConfirmation_keepsEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 41 seconds.

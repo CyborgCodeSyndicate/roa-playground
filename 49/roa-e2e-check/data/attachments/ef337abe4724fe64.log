@@ -1,0 +1,24 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:53,744 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:54,019 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest: 'systemUsers_searchByUsername_showsLinkedEmployee(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:54,022 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:56,100 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:56,213 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:56,291 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:57,871 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:07:57,873 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:58,295 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:58,949 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:59,615 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] STEP  [UI] - Reading entire table as class 'SystemUserEntry'
+🤖 CYBORG 🤖 2026-12-17T21:07:59,689 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:59,691 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:59,692 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [UI] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:59,693 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:59,695 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:59,696 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] VALIDATION [QUEST] - ✔ Validation passed: TABLE_ROW_COUNT (Expected: 1, Actual: [[sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T21:07:59,796 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] VALIDATION [QUEST] - ✔ Validation passed: EVERY_ROW_CONTAINS_VALUES (Expected: [sam.supervisor, Sam Supervisor], Actual: [[sam.supervisor, Sam Supervisor]])
+🤖 CYBORG 🤖 2026-12-17T21:07:59,818 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:59,820 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:59,821 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:59,822 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:59,865 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - Screenshot taken and stored for: systemUsers_searchByUsername_showsLinkedEmployee(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:07:59,869 [scenario=AdminTests.systemUsers_searchByUsername_showsLinkedEmployee] INFO  [QUEST] - The quest of 'systemUsers_searchByUsername_showsLinkedEmployee(Quest)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

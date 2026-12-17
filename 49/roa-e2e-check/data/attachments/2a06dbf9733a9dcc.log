@@ -1,0 +1,32 @@
+🤖 CYBORG 🤖 2026-12-17T21:17:55,726 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:17:57,736 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1977ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:57,872 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:57,893 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:17:58,559 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 658ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:58,573 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:17:58,708 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:17:58,758 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:17:58,762 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [DB] - Executing database query: INSERT INTO ohrm_skill (name, description) VALUES ('Test Automation 064581067', 'Writes automated checks')
+🤖 CYBORG 🤖 2026-12-17T21:17:58,881 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:58,888 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:17:58,897 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:58,914 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:58,929 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:17:59,355 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 419ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:59,401 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:00,138 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:00,145 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:18:00,149 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Writes automated checks, Actual: Writes automated checks)
+🤖 CYBORG 🤖 2026-12-17T21:18:00,159 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:00,163 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:18:00,170 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:18:00,324 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:18:00,381 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:18:00,385 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [DB] - Executing database query: DELETE FROM ohrm_skill WHERE name = 'Test Automation 064581067'
+🤖 CYBORG 🤖 2026-12-17T21:18:00,554 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:18:00,561 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [DB] - Executing database query: SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 064581067'
+🤖 CYBORG 🤖 2026-12-17T21:18:00,680 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] STEP  [DB] - Query 'SELECT id, name, description FROM ohrm_skill WHERE name = 'Test Automation 064581067'' executed in 114ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T21:18:00,685 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:00,688 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T21:18:00,691 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_SKILLS_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T21:18:00,698 [scenario=SkillDbTests.skillRow_insertedByJourney_listedByApi] INFO  [QUEST] - The quest of 'skillRow_insertedByJourney_listedByApi(Quest)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

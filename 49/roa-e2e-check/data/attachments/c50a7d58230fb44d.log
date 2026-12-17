@@ -1,0 +1,22 @@
+🤖 CYBORG 🤖 2026-12-17T21:13:54,639 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:14:07,204 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest: 'login_emptyCredentials_marksFieldsRequired(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:14:07,264 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has used the ring: 'Login'
+🤖 CYBORG 🤖 2026-12-17T21:14:07,275 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:10,005 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:10,666 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:14:10,927 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:10,932 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:10,970 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] STEP  [UI] - Fetching error message from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:14:31,514 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:31,516 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:14:31,730 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] STEP  [UI] - Fetching error message from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,048 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,050 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,052 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] STEP  [UI] - Checking if alert is visible at: By.cssSelector: .orangehrm-login-error [role=alert]
+🤖 CYBORG 🤖 2026-12-17T21:14:52,126 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:14:52,129 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,131 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,132 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:14:52,177 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - Screenshot taken and stored for: login_emptyCredentials_marksFieldsRequired(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:14:52,253 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:52,257 [scenario=LoginTests.login_emptyCredentials_marksFieldsRequired] INFO  [QUEST] - The quest of 'login_emptyCredentials_marksFieldsRequired(Quest)' has concluded with glory. Status: SUCCESS. Duration: 64 seconds.

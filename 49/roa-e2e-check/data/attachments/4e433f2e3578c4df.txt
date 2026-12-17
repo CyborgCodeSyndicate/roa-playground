@@ -1,0 +1,20 @@
+{
+    "data": {
+        "id": 415,
+        "title": "QA Analyst 466894661",
+        "description": "Verifies product quality",
+        "note": null,
+        "jobSpecification": {
+            "id": null,
+            "filename": null,
+            "fileType": null,
+            "fileSize": null
+        }
+    },
+    "meta": [
+        
+    ],
+    "rels": [
+        
+    ]
+}

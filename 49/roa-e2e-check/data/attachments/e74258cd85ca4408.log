@@ -1,0 +1,10 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:52,343 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [QUEST] - The quest: 'activeUsers_allLinkedToEmployees(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,347 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:52,392 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:52,397 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] STEP  [DB] - Executing database query: SELECT u.id, u.user_name FROM ohrm_user u LEFT JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.deleted = 0 AND e.emp_number IS NULL
+🤖 CYBORG 🤖 2026-12-17T21:09:52,543 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] STEP  [DB] - Query 'SELECT u.id, u.user_name FROM ohrm_user u LEFT JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.deleted = 0 AND e.emp_number IS NULL' executed in 143ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T21:09:52,549 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:52,552 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,555 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,558 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:52,566 [scenario=SeedDataDbTests.activeUsers_allLinkedToEmployees] INFO  [QUEST] - The quest of 'activeUsers_allLinkedToEmployees(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

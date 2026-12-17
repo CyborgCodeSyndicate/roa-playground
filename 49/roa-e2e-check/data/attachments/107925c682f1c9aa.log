@@ -1,0 +1,77 @@
+🤖 CYBORG 🤖 2026-12-17T21:13:35,928 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest: 'essUser_adminUserList_isForbidden(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:13:36,182 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:36,780 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:38,000 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1211ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:38,108 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:38,135 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:38,961 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 816ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:38,981 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:13:39,132 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:39,291 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:13:39,643 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 346ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:39,658 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:39,669 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:39,825 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:39,859 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,459 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 589ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,466 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:40,468 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:40,471 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:40,477 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,836 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 355ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,850 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:40,854 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,462 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 605ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,469 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Successfully authenticated user: qa.user677167916
+🤖 CYBORG 🤖 2026-12-17T21:13:41,475 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {empNumber=1621}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:41,483 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/1621/personal-details.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,844 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/1621/personal-details in 357ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,851 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:42,110 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:42,113 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1621, Actual: 1621)
+🤖 CYBORG 🤖 2026-12-17T21:13:42,119 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,448 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 403 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 325ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,452 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:42,454 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 403, Actual: 403)
+🤖 CYBORG 🤖 2026-12-17T21:13:42,455 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,457 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:13:42,458 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:13:42,491 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:42,497 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,835 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 335ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,848 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:42,852 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,411 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 555ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,417 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:13:43,419 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:43,423 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {username=[REDACTED]}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:43,427 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users?username="[REDACTED]".
+🤖 CYBORG 🤖 2026-12-17T21:13:43,757 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users?username="[REDACTED]" in 326ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,762 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:43,763 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:43,776 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:43,784 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:13:44,105 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 317ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:44,109 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:44,111 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:44,112 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_USERS'.
+🤖 CYBORG 🤖 2026-12-17T21:13:44,133 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:44,137 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:44,459 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 319ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:44,469 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:44,472 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,056 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 581ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,062 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:13:45,063 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:45,066 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T512478636}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:45,068 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T512478636.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,396 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T512478636 in 325ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,401 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:45,403 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:45,415 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:45,422 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,744 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 319ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,748 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:45,749 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:45,750 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:13:45,753 [scenario=SystemUserApiTests.essUser_adminUserList_isForbidden] INFO  [QUEST] - The quest of 'essUser_adminUserList_isForbidden(Quest)' has concluded with glory. Status: SUCCESS. Duration: 9 seconds.

@@ -1,0 +1,49 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:53,102 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:09:53,456 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest: 'addEmployee_validNames_storedInEmployeeTable(Quest, Employee)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:53,459 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:09:55,739 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:55,858 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:55,946 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:09:57,521 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:09:57,524 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:09:58,437 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,439 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,565 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,568 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value: 'Automation550879803' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,659 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,661 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Inserting value: 'T550879803' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,722 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:09:58,739 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:10:03,472 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:10:03,484 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,497 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,499 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,641 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,653 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,655 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,657 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,668 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,669 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,670 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,671 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:10:03,687 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:03,689 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T550879803'
+🤖 CYBORG 🤖 2026-12-17T21:10:03,803 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T550879803'' executed in 112ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:10:03,806 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:10:03,808 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:10:03,810 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test, Actual: Test)
+🤖 CYBORG 🤖 2026-12-17T21:10:03,812 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Automation550879803, Actual: Automation550879803)
+🤖 CYBORG 🤖 2026-12-17T21:10:03,813 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:03,817 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:10:03,892 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - Screenshot taken and stored for: addEmployee_validNames_storedInEmployeeTable(Quest, Employee)
+🤖 CYBORG 🤖 2026-12-17T21:10:03,894 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:10:03,909 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:10:03,926 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:03,927 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [DB] - Executing database query: DELETE FROM hs_hr_employee WHERE employee_id = 'T550879803'
+🤖 CYBORG 🤖 2026-12-17T21:10:04,055 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:04,056 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T550879803'
+🤖 CYBORG 🤖 2026-12-17T21:10:04,167 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T550879803'' executed in 110ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T21:10:04,169 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:10:04,172 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T21:10:04,173 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T21:10:04,177 [scenario=UiDatabaseTests.addEmployee_validNames_storedInEmployeeTable] INFO  [QUEST] - The quest of 'addEmployee_validNames_storedInEmployeeTable(Quest, Employee)' has concluded with glory. Status: SUCCESS. Duration: 11 seconds.

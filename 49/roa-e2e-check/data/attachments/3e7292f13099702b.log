@@ -1,0 +1,13 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:51,259 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [QUEST] - The quest: 'adminUser_enabledWithAdminRole(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:51,372 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:51,476 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:51,484 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] STEP  [DB] - Executing database query: SELECT u.user_name, u.status, u.deleted, r.name, e.employee_id FROM ohrm_user u JOIN ohrm_user_role r ON r.id = u.user_role_id JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:09:51,609 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] STEP  [DB] - Query 'SELECT u.user_name, u.status, u.deleted, r.name, e.employee_id FROM ohrm_user u JOIN ohrm_user_role r ON r.id = u.user_role_id JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = 'Admin'' executed in 106ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:09:51,638 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [DB] - Starting query response validation with 4 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:51,757 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:09:51,799 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Admin, Actual: Admin)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,162 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: true, Actual: true)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,186 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: false, Actual: false)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,193 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,199 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:52,209 [scenario=SeedDataDbTests.adminUser_enabledWithAdminRole] INFO  [QUEST] - The quest of 'adminUser_enabledWithAdminRole(Quest)' has concluded with glory. Status: SUCCESS. Duration: 1 seconds.

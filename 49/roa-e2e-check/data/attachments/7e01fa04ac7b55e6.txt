@@ -1,0 +1,1 @@
+SELECT u.id, u.user_name FROM ohrm_user u LEFT JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.deleted = 0 AND e.emp_number IS NULL

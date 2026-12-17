@@ -1,0 +1,26 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:04,116 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:04,591 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest: 'employeeList_searchByEmployeeId_listsOnlyMatch(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:04,634 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:06,766 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:06,971 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:07,111 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:08,819 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:08,821 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:09,240 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:09,273 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Inserting value: 'B002' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:09,627 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:10,349 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:10,440 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T21:07:10,693 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:10,695 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:10,697 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [UI] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:10,698 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:10,699 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:10,701 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: TABLE_ROW_COUNT (Expected: 1, Actual: [[, B002, Eva, Employee, , Sam Supervisor, ]])
+🤖 CYBORG 🤖 2026-12-17T21:07:10,702 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: EVERY_ROW_CONTAINS_VALUES (Expected: [B002, Eva, Employee, Sam Supervisor], Actual: [[, B002, Eva, Employee, , Sam Supervisor, ]])
+🤖 CYBORG 🤖 2026-12-17T21:07:10,704 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:10,708 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:10,709 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:10,710 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:10,798 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - Screenshot taken and stored for: employeeList_searchByEmployeeId_listsOnlyMatch(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:07:10,804 [scenario=EmployeeTests.employeeList_searchByEmployeeId_listsOnlyMatch] INFO  [QUEST] - The quest of 'employeeList_searchByEmployeeId_listsOnlyMatch(Quest)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

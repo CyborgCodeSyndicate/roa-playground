@@ -1,0 +1,46 @@
+{
+    "data": [
+        {
+            "id": 420,
+            "title": "QA Analyst 010596520",
+            "description": "Verifies product quality",
+            "note": null,
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        },
+        {
+            "id": 419,
+            "title": "QA Analyst 155497757",
+            "description": "Verifies product quality",
+            "note": null,
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        },
+        {
+            "id": 421,
+            "title": "QA Analyst 551290404",
+            "description": "Verifies product quality",
+            "note": null,
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        }
+    ],
+    "meta": {
+        "total": 3
+    },
+    "rels": [
+        
+    ]
+}

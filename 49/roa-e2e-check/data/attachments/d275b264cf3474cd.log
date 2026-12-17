@@ -1,0 +1,105 @@
+🤖 CYBORG 🤖 2026-12-17T21:17:52,191 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T21:17:52,371 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:17:52,371 [scenario=JobDetailsTests.jobTab_jobTitleAddedInSecondTab_offeredAfterReload] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headles🤖 CYBORG 🤖 2026-12-17T21:17:53,014 [s🤖 CYBORG 🤖 2026-12-17T21:17:56,413 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest: 'jobTab_backAndForward_switchesTabs(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:17:56,443 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:17:59,503 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:17:59,948 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:00,342 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:18:02,701 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:18:02,709 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:03,703 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:03,707 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'QA Analyst 155497757' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:03,977 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:03,983 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'Verifies product quality' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:04,146 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [UI] - Finished data insertion for [JobTitle].
+🤖 CYBORG 🤖 2026-12-17T21:18:04,200 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:18:08,210 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:18:08,218 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:09,009 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:09,012 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'QA Analyst 010596520' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:09,114 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:09,117 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'Verifies product quality' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:09,249 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [UI] - Finished data insertion for [JobTitle].
+🤖 CYBORG 🤖 2026-12-17T21:18:09,275 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:18:12,956 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:18:12,959 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:13,786 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:13,789 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:13,867 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:13,871 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'Automation724995469' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:14,024 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:18:14,028 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Inserting value: 'T724995469' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:18:14,116 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:18:14,142 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:18:18,264 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'Job Details'
+🤖 CYBORG 🤖 2026-12-17T21:18:18,268 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:19,740 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:21,818 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:21,820 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:21,853 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:21,856 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:21,858 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:23,974 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:24,001 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:24,003 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:24,004 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:24,021 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:26,083 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,085 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,112 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,113 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,115 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:18:26,133 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Getting available options in container with locator By.cssSelector: form.oxd-form > .oxd-form-row:nth-child(1) .oxd-grid-item:nth-child(2) .oxd-select-wrapper for select component OXD_SELECT_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:18:26,378 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Selecting options with strategy FIRST in container with locator By.cssSelector: form.oxd-form > .oxd-form-row:nth-child(1) .oxd-grid-item:nth-child(2) .oxd-select-wrapper for select component OXD_SELECT_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:18:26,526 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [UI] - Getting selected options in container with locator By.cssSelector: form.oxd-form > .oxd-form-row:nth-child(1) .oxd-grid-item:nth-child(2) .oxd-select-wrapper for select component OXD_SELECT_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:18:26,554 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,555 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,557 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:18:26,559 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:18:26,713 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - Screenshot taken and stored for: jobTab_backAndForward_switchesTabs(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:18:26,716 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:18:26,752 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:26,760 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:18:27,144 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 380ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:27,158 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:18:27,161 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:18:27,757 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 592ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:27,764 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:18:27,765 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:27,769 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T724995469}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:18:27,773 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T724995469.
+🤖 CYBORG 🤖 2026-12-17T21:18:28,166 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T724995469 in 390ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:28,171 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:28,173 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:28,190 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:28,199 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:18:28,585 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 382ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:28,592 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:28,594 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:28,596 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:18:28,621 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:28,626 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:18:29,009 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 380ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:29,020 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:18:29,022 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:18:29,634 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 610ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:29,640 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:18:29,641 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:29,645 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:18:29,648 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,037 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 386ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,041 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:30,043 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:30,054 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:30,057 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:18:30,060 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,453 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 390ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,459 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:30,460 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:30,474 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:18:30,483 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,867 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 380ms.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,871 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:18:30,873 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:18:30,874 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES'.
+🤖 CYBORG 🤖 2026-12-17T21:18:30,878 [scenario=JobDetailsTests.jobTab_backAndForward_switchesTabs] INFO  [QUEST] - The quest of 'jobTab_backAndForward_switchesTabs(Quest)' has concluded with glory. Status: SUCCESS. Duration: 41 seconds.

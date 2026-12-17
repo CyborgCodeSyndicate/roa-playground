@@ -1,0 +1,1 @@
+SELECT employee_id, COUNT(*) FROM hs_hr_employee WHERE employee_id IS NOT NULL AND employee_id <> '' GROUP BY employee_id HAVING COUNT(*) > 1

@@ -1,0 +1,55 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:30,745 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:31,289 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest: 'personalDetails_updateIds_persistAfterReload(Quest, PersonalDetails)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,291 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:33,432 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,678 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:34,020 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:36,089 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:36,091 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:37,066 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,068 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,238 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,241 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: 'Automation379615521' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,354 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,356 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: 'T379615521' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:37,441 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:07:37,462 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:42,193 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'Personal Details'
+🤖 CYBORG 🤖 2026-12-17T21:07:42,195 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:42,210 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:42,212 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: 'OTH720931646' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:42,328 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:42,330 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Inserting value: 'DL720931646' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:42,421 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [UI] - Finished data insertion for [PersonalDetails].
+🤖 CYBORG 🤖 2026-12-17T21:07:42,473 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:43,052 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:43,805 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,333 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,334 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,347 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,360 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,362 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,363 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,364 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:44,464 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - Screenshot taken and stored for: personalDetails_updateIds_persistAfterReload(Quest, PersonalDetails)
+🤖 CYBORG 🤖 2026-12-17T21:07:44,467 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:44,494 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,499 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,881 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 380ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,895 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:44,899 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,542 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 636ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,549 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:45,551 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:45,555 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T379615521}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:45,559 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T379615521.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,960 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T379615521 in 397ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,966 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:45,968 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:45,991 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,001 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,418 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 412ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,426 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:46,429 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:46,431 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,434 [scenario=EmployeeTests.personalDetails_updateIds_persistAfterReload] INFO  [QUEST] - The quest of 'personalDetails_updateIds_persistAfterReload(Quest, PersonalDetails)' has concluded with glory. Status: SUCCESS. Duration: 15 seconds.

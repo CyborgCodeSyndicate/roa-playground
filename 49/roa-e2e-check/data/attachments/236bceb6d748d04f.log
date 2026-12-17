@@ -1,0 +1,27 @@
+🤖 CYBORG 🤖 2026-12-17T21:14:15,908 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:14:16,177 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest: 'login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:14:16,243 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has used the ring: 'Login'
+🤖 CYBORG 🤖 2026-12-17T21:14:16,247 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:19,013 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:19,560 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:14:19,563 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:14:19,695 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:14:19,698 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:14:19,776 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [UI] - Finished data insertion for [LoginUser].
+🤖 CYBORG 🤖 2026-12-17T21:14:19,797 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:14:19,908 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:19,912 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:14:21,946 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Checking if alert is visible at: By.cssSelector: .orangehrm-login-error [role=alert]
+🤖 CYBORG 🤖 2026-12-17T21:14:22,031 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:14:22,034 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:22,047 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Getting value from alert located by: By.cssSelector: .orangehrm-login-error [role=alert]
+🤖 CYBORG 🤖 2026-12-17T21:14:22,075 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:14:22,078 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:22,095 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:14:22,108 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:14:22,109 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:22,111 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:22,114 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:14:22,160 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - Screenshot taken and stored for: login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)
+🤖 CYBORG 🤖 2026-12-17T21:14:22,236 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:14:22,241 [scenario=LoginTests.login_wrongPassword_showsInvalidCredentials] INFO  [QUEST] - The quest of 'login_wrongPassword_showsInvalidCredentials(Quest, LoginUser)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

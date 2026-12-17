@@ -1,0 +1,54 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:47,392 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:09:47,676 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest: 'personalDetails_updateIds_storedInDatabase(Quest, PersonalDetails)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:47,679 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:09:49,845 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:50,012 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:50,105 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:09:51,967 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:09:51,971 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:09:52,815 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,817 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,945 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,949 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: 'Automation105456624' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:53,041 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:53,043 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: 'T105456624' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:53,137 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:09:53,156 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:09:58,088 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:58,105 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:58,106 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'
+🤖 CYBORG 🤖 2026-12-17T21:09:58,218 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'' executed in 111ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:09:58,220 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:58,224 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:09:58,225 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test, Actual: Test)
+🤖 CYBORG 🤖 2026-12-17T21:09:58,226 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Automation105456624, Actual: Automation105456624)
+🤖 CYBORG 🤖 2026-12-17T21:09:58,227 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'Personal Details'
+🤖 CYBORG 🤖 2026-12-17T21:09:58,229 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:09:58,241 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,243 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: 'OTH035830596' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,321 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,323 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Inserting value: 'DL035830596' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,396 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [UI] - Finished data insertion for [PersonalDetails].
+🤖 CYBORG 🤖 2026-12-17T21:09:58,412 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:09:58,984 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:58,987 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:59,004 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:59,006 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'
+🤖 CYBORG 🤖 2026-12-17T21:09:59,118 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'' executed in 111ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:09:59,120 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Starting query response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:59,122 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: OTH035830596, Actual: OTH035830596)
+🤖 CYBORG 🤖 2026-12-17T21:09:59,124 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: DL035830596, Actual: DL035830596)
+🤖 CYBORG 🤖 2026-12-17T21:09:59,126 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:59,127 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:59,233 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - Screenshot taken and stored for: personalDetails_updateIds_storedInDatabase(Quest, PersonalDetails)
+🤖 CYBORG 🤖 2026-12-17T21:09:59,235 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:09:59,251 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:59,266 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:59,267 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Executing database query: DELETE FROM hs_hr_employee WHERE employee_id = 'T105456624'
+🤖 CYBORG 🤖 2026-12-17T21:09:59,394 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:59,396 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'
+🤖 CYBORG 🤖 2026-12-17T21:09:59,507 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'T105456624'' executed in 110ms, result count: 0
+🤖 CYBORG 🤖 2026-12-17T21:09:59,509 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:59,511 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 0, Actual: 0)
+🤖 CYBORG 🤖 2026-12-17T21:09:59,512 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T21:09:59,516 [scenario=UiDatabaseTests.personalDetails_updateIds_storedInDatabase] INFO  [QUEST] - The quest of 'personalDetails_updateIds_storedInDatabase(Quest, PersonalDetails)' has concluded with glory. Status: SUCCESS. Duration: 12 seconds.

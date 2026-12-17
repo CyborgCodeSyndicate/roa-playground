@@ -1,0 +1,46 @@
+🤖 CYBORG 🤖 2026-12-17T21:06:39,222 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest: 'deleteEmployee_viaApi_noLongerFound(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:06:39,284 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:39,303 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:06:39,739 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 425ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:39,774 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:39,789 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:06:40,419 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 622ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:40,429 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:06:40,649 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:40,859 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:06:41,267 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 401ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:41,277 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:41,282 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:06:41,362 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:41,378 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:06:41,803 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 418ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:41,813 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:41,817 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:06:41,827 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {nameOrId=T621463291}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:41,833 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T621463291.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,250 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=T621463291 in 411ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,266 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,272 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Prepared RequestSpecification with pathParams: {empNumber=1595}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:42,277 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/1595/personal-details.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,696 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 422 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees/1595/personal-details in 414ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,703 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:42,715 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 422, Actual: 422)
+🤖 CYBORG 🤖 2026-12-17T21:06:42,717 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [empNumber], Actual: [empNumber])
+🤖 CYBORG 🤖 2026-12-17T21:06:42,720 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,722 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:06:42,724 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:06:42,766 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:42,775 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:06:43,177 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 397ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:43,196 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:43,200 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:06:43,994 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 790ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:44,001 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:06:44,003 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:44,007 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T621463291}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:44,010 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T621463291.
+🤖 CYBORG 🤖 2026-12-17T21:06:44,414 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T621463291 in 400ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:44,419 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:44,420 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:06:44,436 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:06:44,445 [scenario=EmployeeApiTests.deleteEmployee_viaApi_noLongerFound] INFO  [QUEST] - The quest of 'deleteEmployee_viaApi_noLongerFound(Quest)' has concluded with glory. Status: SUCCESS. Duration: 5 seconds.

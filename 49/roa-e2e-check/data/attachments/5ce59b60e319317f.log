@@ -1,0 +1,21 @@
+🤖 CYBORG 🤖 2026-12-17T21:06:48,394 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest: 'searchEmployees_bySeedEmployeeId_returnsOnlyMatch(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:06:48,396 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:48,402 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:06:48,789 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 383ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:48,799 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:48,802 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,443 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 638ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,449 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:06:49,450 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:49,453 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {nameOrId=B002}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:06:49,455 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=B002.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,865 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?nameOrId=B002 in 406ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,869 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [API] - Starting response validation with 5 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:49,895 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:06:49,897 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:06:49,898 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: B002, Actual: B002)
+🤖 CYBORG 🤖 2026-12-17T21:06:49,899 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Eva, Actual: Eva)
+🤖 CYBORG 🤖 2026-12-17T21:06:49,900 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Employee, Actual: Employee)
+🤖 CYBORG 🤖 2026-12-17T21:06:49,902 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,903 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:06:49,907 [scenario=EmployeeApiTests.searchEmployees_bySeedEmployeeId_returnsOnlyMatch] INFO  [QUEST] - The quest of 'searchEmployees_bySeedEmployeeId_returnsOnlyMatch(Quest)' has concluded with glory. Status: SUCCESS. Duration: 1 seconds.

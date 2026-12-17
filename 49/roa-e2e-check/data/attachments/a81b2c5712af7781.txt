@@ -1,0 +1,22 @@
+{
+    "data": [
+        {
+            "id": 410,
+            "title": "QA Analyst 407400562",
+            "description": "Owns release quality 266307986",
+            "note": null,
+            "jobSpecification": {
+                "id": null,
+                "filename": null,
+                "fileType": null,
+                "fileSize": null
+            }
+        }
+    ],
+    "meta": {
+        "total": 1
+    },
+    "rels": [
+        
+    ]
+}

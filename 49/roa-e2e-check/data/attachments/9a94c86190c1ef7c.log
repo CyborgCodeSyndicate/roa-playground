@@ -1,0 +1,49 @@
+🤖 CYBORG 🤖 2026-12-17T21:14:32,854 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest: 'createJobTitle_duplicateTitle_isRejected(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:14:33,059 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:33,701 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:14:34,979 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1264ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:35,087 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:14:35,109 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:14:36,086 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 964ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:36,099 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:14:36,260 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:36,422 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:14:36,916 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 485ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:36,926 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:14:36,931 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:14:36,975 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:36,989 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:14:37,482 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 422 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 483ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:37,488 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:14:37,506 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 422, Actual: 422)
+🤖 CYBORG 🤖 2026-12-17T21:14:37,510 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Invalid Parameter, Actual: Invalid Parameter)
+🤖 CYBORG 🤖 2026-12-17T21:14:37,689 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [title], Actual: [title])
+🤖 CYBORG 🤖 2026-12-17T21:14:37,699 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:14:37,705 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:14:38,169 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 459ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:38,176 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:14:38,187 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:14:38,190 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ONCE (Expected: QA Analyst 598668912, Actual: [QA Analyst 598668912])
+🤖 CYBORG 🤖 2026-12-17T21:14:38,192 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:14:38,194 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:14:38,199 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:14:38,240 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:38,249 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:14:38,702 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 449ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:38,715 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:14:38,719 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:14:39,538 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 816ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:39,546 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:14:39,548 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:39,553 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:14:39,557 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:14:40,014 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 453ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:40,019 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:14:40,021 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:14:40,050 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:14:40,057 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:14:40,511 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 450ms.
+🤖 CYBORG 🤖 2026-12-17T21:14:40,516 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:14:40,518 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:14:40,520 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES'.
+🤖 CYBORG 🤖 2026-12-17T21:14:40,524 [scenario=JobTitleApiTests.createJobTitle_duplicateTitle_isRejected] INFO  [QUEST] - The quest of 'createJobTitle_duplicateTitle_isRejected(Quest)' has concluded with glory. Status: SUCCESS. Duration: 7 seconds.

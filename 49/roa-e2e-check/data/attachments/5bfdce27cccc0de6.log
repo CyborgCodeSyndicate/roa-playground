@@ -1,0 +1,46 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:30,599 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T21:07:30,740 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:32,780 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest: 'jobTitle_addUnique_listedInJobTitles(Quest, JobTitle)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:32,789 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:35,148 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:35,381 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:35,531 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:37,898 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:07:37,908 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:38,866 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:38,869 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value: 'QA Analyst 419959598' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,031 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,036 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Inserting value: 'Verifies product quality' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,152 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [UI] - Finished data insertion for [JobTitle].
+🤖 CYBORG 🤖 2026-12-17T21:07:39,193 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:43,896 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:43,937 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:43,995 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,075 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [UI] - Reading row matching criteria [QA Analyst 419959598] as class 'JobTitleEntry'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,300 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:44,305 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [UI] - Processing assertion for target: ROW_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:44,309 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] VALIDATION [QUEST] - ✔ Validation passed: ROW_CONTAINS_VALUES (Expected: [QA Analyst 419959598, Verifies product quality], Actual: [QA Analyst 419959598, Verifies product quality, , ])
+🤖 CYBORG 🤖 2026-12-17T21:07:44,310 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:44,313 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:44,376 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - Screenshot taken and stored for: jobTitle_addUnique_listedInJobTitles(Quest, JobTitle)
+🤖 CYBORG 🤖 2026-12-17T21:07:44,381 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:44,401 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,769 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,623 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 848ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,705 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:45,719 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,395 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 671ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,403 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:46,405 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,411 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:46,419 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,874 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 451ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,890 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:46,893 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:47,180 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:47,327 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:07:47,759 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 426ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:47,763 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:47,765 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:47,766 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:47,772 [scenario=AdminTests.jobTitle_addUnique_listedInJobTitles] INFO  [QUEST] - The quest of 'jobTitle_addUnique_listedInJobTitles(Quest, JobTitle)' has concluded with glory. Status: SUCCESS. Duration: 18 seconds.

@@ -1,0 +1,1 @@
+QueryResponse(rows=[{is_deleted=true, job_description=Verifies product quality, id=418, job_title=QA Analyst 410503160}])

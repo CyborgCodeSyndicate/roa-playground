@@ -1,0 +1,1 @@
+SELECT e.employee_id, j.job_title FROM hs_hr_employee e JOIN ohrm_job_title j ON j.id = e.job_title_code WHERE e.employee_id = 'T758710189'

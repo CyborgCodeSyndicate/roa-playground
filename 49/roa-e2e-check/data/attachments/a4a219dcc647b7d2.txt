@@ -1,0 +1,42 @@
+{
+    "data": [
+        {
+            "empNumber": 1,
+            "lastName": "Admin",
+            "firstName": "Bench",
+            "middleName": "",
+            "employeeId": "0001",
+            "terminationId": null
+        },
+        {
+            "empNumber": 3,
+            "lastName": "Employee",
+            "firstName": "Eva",
+            "middleName": "",
+            "employeeId": "B002",
+            "terminationId": null
+        },
+        {
+            "empNumber": 4,
+            "lastName": "Employee",
+            "firstName": "Ed",
+            "middleName": "",
+            "employeeId": "B003",
+            "terminationId": null
+        },
+        {
+            "empNumber": 2,
+            "lastName": "Supervisor",
+            "firstName": "Sam",
+            "middleName": "",
+            "employeeId": "B001",
+            "terminationId": null
+        }
+    ],
+    "meta": {
+        "total": 4
+    },
+    "rels": [
+        
+    ]
+}

@@ -1,0 +1,17 @@
+🤖 CYBORG 🤖 2026-12-17T21:06:39,553 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [UI] - Chrome driver is downloaded with a compatible version for the installed browser
+🤖 CYBORG 🤖 2026-12-17T21:06:39,728 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:06:42,350 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest: 'addEmployee_emptyNames_flagsRequiredNames(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,366 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:06:44,669 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,027 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,247 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:06:47,638 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:06:47,647 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:48,752 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:06:48,964 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:48,970 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:48,973 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:06:50,455 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:50,458 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:06:50,565 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - Screenshot taken and stored for: addEmployee_emptyNames_flagsRequiredNames(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:06:50,579 [scenario=EmployeeTests.addEmployee_emptyNames_flagsRequiredNames] INFO  [QUEST] - The quest of 'addEmployee_emptyNames_flagsRequiredNames(Quest)' has concluded with glory. Status: SUCCESS. Duration: 13 seconds.

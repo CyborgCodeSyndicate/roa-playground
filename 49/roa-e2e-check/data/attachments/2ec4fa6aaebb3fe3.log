@@ -1,0 +1,66 @@
+🤖 CYBORG 🤖 2026-12-17T21:06:39,729 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:06:42,350 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest: 'addEmployee_duplicateEmployeeId_isRejected(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:06:42,366 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:06:44,731 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,025 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,256 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:06:47,862 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:06:47,872 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:48,831 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:48,837 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,064 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,069 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'Automation285223431' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,212 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,217 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'T285223431' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:49,338 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:06:49,386 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:06:53,772 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:06:53,786 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:54,551 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,556 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,651 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,656 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'Automation918303804' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,773 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,776 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'T285223431' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,873 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:06:54,925 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:06:54,981 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:54,988 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:54,994 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:06:56,071 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:56,301 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:56,339 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Inserting value: 'T285223431' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:06:57,019 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:06:59,120 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:59,220 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T21:06:59,502 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:59,505 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:06:59,509 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:59,511 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:06:59,515 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [UI] - Processing assertion for target: TABLE_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:06:59,518 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] VALIDATION [QUEST] - ✔ Validation passed: TABLE_ROW_COUNT (Expected: 1, Actual: [[, T285223431, Test, Automation285223431, , , ]])
+🤖 CYBORG 🤖 2026-12-17T21:06:59,521 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] VALIDATION [QUEST] - ✔ Validation passed: EVERY_ROW_CONTAINS_VALUES (Expected: [T285223431, Test, Automation285223431], Actual: [[, T285223431, Test, Automation285223431, , , ]])
+🤖 CYBORG 🤖 2026-12-17T21:06:59,523 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:59,524 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:06:59,614 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - Screenshot taken and stored for: addEmployee_duplicateEmployeeId_isRejected(Quest, Late)
+🤖 CYBORG 🤖 2026-12-17T21:06:59,616 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:06:59,650 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:00,141 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:02,112 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1962ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:02,222 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:02,244 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:02,903 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 653ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:02,921 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:02,924 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:02,929 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T285223431}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:02,937 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T285223431.
+🤖 CYBORG 🤖 2026-12-17T21:07:03,339 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T285223431 in 398ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:03,355 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:03,358 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:03,423 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:03,627 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:07:04,051 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 415ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:04,057 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:04,060 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:04,061 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:04,066 [scenario=EmployeeTests.addEmployee_duplicateEmployeeId_isRejected] INFO  [QUEST] - The quest of 'addEmployee_duplicateEmployeeId_isRejected(Quest, Late)' has concluded with glory. Status: SUCCESS. Duration: 25 seconds.

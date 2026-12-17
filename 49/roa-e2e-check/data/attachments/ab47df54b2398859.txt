@@ -1,0 +1,18 @@
+{
+    "data": [
+        {
+            "empNumber": 1627,
+            "lastName": "Automation758710189",
+            "firstName": "Test",
+            "middleName": "",
+            "employeeId": "T758710189",
+            "terminationId": null
+        }
+    ],
+    "meta": {
+        "total": 1
+    },
+    "rels": [
+        
+    ]
+}

@@ -1,0 +1,1 @@
+SELECT u.user_name, u.status, u.deleted, r.name, e.employee_id FROM ohrm_user u JOIN ohrm_user_role r ON r.id = u.user_role_id JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = 'qa.user799453856'

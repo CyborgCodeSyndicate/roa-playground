@@ -1,0 +1,25 @@
+{
+    "data": [
+        {
+            "id": 594,
+            "name": "Test Automation 028658618",
+            "description": "Writes automated checks"
+        },
+        {
+            "id": 593,
+            "name": "Test Automation 290495280",
+            "description": "Maintains automated checks 738069957"
+        },
+        {
+            "id": 592,
+            "name": "Test Automation 938012733",
+            "description": "Writes automated checks"
+        }
+    ],
+    "meta": {
+        "total": 3
+    },
+    "rels": [
+        
+    ]
+}

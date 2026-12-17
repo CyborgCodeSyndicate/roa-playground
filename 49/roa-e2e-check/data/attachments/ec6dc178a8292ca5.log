@@ -1,0 +1,54 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:33,482 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:33,983 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest: 'deleteEmployee_confirmDialog_removesFromList(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,986 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:36,169 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:36,326 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:36,468 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:38,355 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:38,356 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:39,461 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,463 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,612 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,614 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: 'Automation960315902' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,736 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,738 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: 'T960315902' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,830 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:07:39,857 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:44,625 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,627 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,845 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:44,901 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: 'T960315902' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:45,525 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:46,160 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,274 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Reading entire table as class 'EmployeeEntry'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,671 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,673 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:46,676 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:46,713 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button using locator: By.cssSelector: [role=rowgroup] > :first-child [role=row]:has([role=cell]) button:has(i.bi-trash)
+🤖 CYBORG 🤖 2026-12-17T21:07:47,336 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button with locator By.cssSelector: button.oxd-button--label-danger in modal OXD_MODAL_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:07:50,559 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:50,748 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:50,755 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Inserting value: 'T960315902' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:51,397 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [UI] - Clicking button using locator: By.cssSelector: .oxd-table-filter button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:53,476 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:53,478 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:53,484 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,485 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,486 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:53,558 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - Screenshot taken and stored for: deleteEmployee_confirmDialog_removesFromList(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:07:53,561 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:53,588 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:53,595 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,982 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 385ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,992 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:53,994 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:54,621 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 624ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:54,626 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:54,627 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:54,630 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T960315902}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:54,632 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T960315902.
+🤖 CYBORG 🤖 2026-12-17T21:07:55,022 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T960315902 in 387ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:55,027 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:55,028 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:55,042 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:55,045 [scenario=EmployeeTests.deleteEmployee_confirmDialog_removesFromList] INFO  [QUEST] - The quest of 'deleteEmployee_confirmDialog_removesFromList(Quest)' has concluded with glory. Status: SUCCESS. Duration: 21 seconds.

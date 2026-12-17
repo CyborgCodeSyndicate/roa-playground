@@ -1,0 +1,1 @@
+SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'B002'

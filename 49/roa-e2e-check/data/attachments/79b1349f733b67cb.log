@@ -1,0 +1,10 @@
+🤖 CYBORG 🤖 2026-12-17T21:06:44,657 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [QUEST] - The quest: 'searchEmployees_withoutSession_isUnauthorized(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:06:44,659 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:06:44,664 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,056 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] STEP  [API] - Response with status: 401 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 388ms.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,062 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:06:45,072 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 401, Actual: 401)
+🤖 CYBORG 🤖 2026-12-17T21:06:45,074 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 401, Actual: 401)
+🤖 CYBORG 🤖 2026-12-17T21:06:45,076 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:06:45,078 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:06:45,082 [scenario=EmployeeApiTests.searchEmployees_withoutSession_isUnauthorized] INFO  [QUEST] - The quest of 'searchEmployees_withoutSession_isUnauthorized(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

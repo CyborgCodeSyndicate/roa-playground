@@ -1,0 +1,17 @@
+🤖 CYBORG 🤖 2026-12-17T21:10:58,755 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest: 'sharedJobTitle_sameTitleAgain_isRejected(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:10:58,761 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:10:58,766 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:10:59,200 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 431ms.
+🤖 CYBORG 🤖 2026-12-17T21:10:59,212 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:10:59,216 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:10:59,849 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 630ms.
+🤖 CYBORG 🤖 2026-12-17T21:10:59,855 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:10:59,857 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:10:59,863 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:11:00,272 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] STEP  [API] - Response with status: 422 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 405ms.
+🤖 CYBORG 🤖 2026-12-17T21:11:00,277 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:11:00,285 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 422, Actual: 422)
+🤖 CYBORG 🤖 2026-12-17T21:11:00,286 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [title], Actual: [title])
+🤖 CYBORG 🤖 2026-12-17T21:11:00,288 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:11:00,289 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:11:00,293 [scenario=JobTitleSequentialApiTests.sharedJobTitle_sameTitleAgain_isRejected] INFO  [QUEST] - The quest of 'sharedJobTitle_sameTitleAgain_isRejected(Quest)' has concluded with glory. Status: SUCCESS. Duration: 1 seconds.

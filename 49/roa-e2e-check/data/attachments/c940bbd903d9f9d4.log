@@ -1,0 +1,41 @@
+🤖 CYBORG 🤖 2026-12-17T21:16:46,978 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest: 'deleteJobTitle_viaApi_softDeletedInDatabase(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:16:47,242 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:47,991 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:16:49,287 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 1272ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:49,444 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:16:49,473 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:16:50,338 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 855ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:50,355 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:16:50,555 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:50,663 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:16:51,029 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 359ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:51,045 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:16:51,055 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:16:51,462 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:51,478 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:16:51,959 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 475ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:51,966 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:16:51,970 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:16:51,973 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:16:51,976 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:16:52,023 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Registered database driver for type: MARIADB
+🤖 CYBORG 🤖 2026-12-17T21:16:52,455 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Successfully created connection for URL: jdbc:mariadb://127.0.0.1:3307/orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:16:52,459 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:16:52,462 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [DB] - Executing database query: SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 410503160' AND is_deleted = 1
+🤖 CYBORG 🤖 2026-12-17T21:16:52,575 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [DB] - Query 'SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 410503160' AND is_deleted = 1' executed in 106ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:16:52,579 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T21:16:52,604 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:16:52,608 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [DB] - Executing database query: SELECT id, job_title, job_description, is_deleted FROM ohrm_job_title WHERE job_title = 'QA Analyst 410503160'
+🤖 CYBORG 🤖 2026-12-17T21:16:52,768 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [DB] - Query 'SELECT id, job_title, job_description, is_deleted FROM ohrm_job_title WHERE job_title = 'QA Analyst 410503160'' executed in 158ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:16:52,773 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:16:52,777 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:16:52,780 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: true, Actual: true)
+🤖 CYBORG 🤖 2026-12-17T21:16:52,782 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Verifies product quality, Actual: Verifies product quality)
+🤖 CYBORG 🤖 2026-12-17T21:16:52,784 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:16:52,785 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:16:52,787 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:16:52,812 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:16:52,846 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:16:52,849 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] STEP  [DB] - Executing database query: DELETE FROM ohrm_job_title WHERE job_title = 'QA Analyst 410503160'
+🤖 CYBORG 🤖 2026-12-17T21:16:52,949 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T21:16:52,958 [scenario=AdminApiDbTests.deleteJobTitle_viaApi_softDeletedInDatabase] INFO  [QUEST] - The quest of 'deleteJobTitle_viaApi_softDeletedInDatabase(Quest)' has concluded with glory. Status: SUCCESS. Duration: 6 seconds.

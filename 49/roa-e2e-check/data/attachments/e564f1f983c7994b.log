@@ -1,0 +1,56 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:18,741 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:19,172 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest: 'personalDetails_chooseGender_persistsAfterReload(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:19,177 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:21,253 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:21,414 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:21,537 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:23,538 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:23,540 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:24,458 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,461 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,650 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,652 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value: 'Automation239105462' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,783 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,785 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Inserting value: 'T239105462' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:24,883 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:07:24,919 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:29,197 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'Personal Details'
+🤖 CYBORG 🤖 2026-12-17T21:07:29,199 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:29,213 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Selecting radio button with locator By.cssSelector: form.oxd-form .oxd-radio-wrapper:has(input[type='radio'][value='2']) for radio component OXD_RADIO_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:07:29,386 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:29,965 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:30,816 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:30,818 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:30,867 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Checking if radio button with locator By.cssSelector: form.oxd-form .oxd-radio-wrapper:has(input[type='radio'][value='2']) is selected for radio component OXD_RADIO_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:07:30,927 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:30,930 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:30,954 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Checking if radio button with locator By.cssSelector: form.oxd-form .oxd-radio-wrapper:has(input[type='radio'][value='1']) is selected for radio component OXD_RADIO_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:07:31,029 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,034 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,082 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [UI] - Getting selected radio button text from locator By.cssSelector: form.oxd-form .oxd-radio-wrapper:has(input[type='radio'][value='2']) for radio component OXD_RADIO_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:07:31,324 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:31,332 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,340 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,342 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:31,498 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - Screenshot taken and stored for: personalDetails_chooseGender_persistsAfterReload(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:07:31,501 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:31,538 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:31,548 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,929 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 375ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:31,943 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:31,945 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:32,619 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 669ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:32,627 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:32,628 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:32,633 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T239105462}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:32,636 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T239105462.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,033 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T239105462 in 393ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,039 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:33,040 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:33,052 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:33,059 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,462 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 400ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,467 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:33,469 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:33,470 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:33,473 [scenario=EmployeeTests.personalDetails_chooseGender_persistsAfterReload] INFO  [QUEST] - The quest of 'personalDetails_chooseGender_persistsAfterReload(Quest)' has concluded with glory. Status: SUCCESS. Duration: 14 seconds.

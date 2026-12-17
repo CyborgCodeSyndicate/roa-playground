@@ -1,0 +1,40 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:59,525 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:09:59,872 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest: 'jobTitle_deleteFromList_markedDeletedInDatabase(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:59,879 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:10:01,916 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:02,038 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:02,126 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:10:03,848 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:10:03,850 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:10:04,708 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:10:04,710 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value: 'QA Analyst 914506805' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:04,835 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:10:04,837 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting value: 'Verifies product quality' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:10:04,908 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [UI] - Finished data insertion for [JobTitle].
+🤖 CYBORG 🤖 2026-12-17T21:10:04,925 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:10:08,710 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:10:08,712 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:10:10,908 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:10:10,970 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Inserting cell value in row matching criteria [QA Analyst 914506805] for class 'JobTitleEntry', field 'io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000021156400@3e0a0af8', cell index 1
+🤖 CYBORG 🤖 2026-12-17T21:10:11,032 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Performing table insertion in cell element
+🤖 CYBORG 🤖 2026-12-17T21:10:11,593 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [UI] - Clicking button with locator By.cssSelector: button.oxd-button--label-danger in modal OXD_MODAL_TYPE
+🤖 CYBORG 🤖 2026-12-17T21:10:14,780 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:14,782 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:10:14,799 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:14,800 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [DB] - Executing database query: SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 914506805' AND is_deleted = 1
+🤖 CYBORG 🤖 2026-12-17T21:10:14,915 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [DB] - Query 'SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 914506805' AND is_deleted = 1' executed in 114ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:10:14,917 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T21:10:14,935 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:14,936 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [DB] - Executing database query: SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 914506805' AND is_deleted = 1
+🤖 CYBORG 🤖 2026-12-17T21:10:15,048 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [DB] - Query 'SELECT id, job_title FROM ohrm_job_title WHERE job_title = 'QA Analyst 914506805' AND is_deleted = 1' executed in 110ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:10:15,051 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [DB] - Starting query response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:10:15,052 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:10:15,053 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:10:15,054 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:10:15,120 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - Screenshot taken and stored for: jobTitle_deleteFromList_markedDeletedInDatabase(Quest)
+🤖 CYBORG 🤖 2026-12-17T21:10:15,122 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:10:15,139 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:10:15,157 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:10:15,158 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] STEP  [DB] - Executing database query: DELETE FROM ohrm_job_title WHERE job_title = 'QA Analyst 914506805'
+🤖 CYBORG 🤖 2026-12-17T21:10:15,271 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES_FROM_DB'.
+🤖 CYBORG 🤖 2026-12-17T21:10:15,274 [scenario=UiDatabaseTests.jobTitle_deleteFromList_markedDeletedInDatabase] INFO  [QUEST] - The quest of 'jobTitle_deleteFromList_markedDeletedInDatabase(Quest)' has concluded with glory. Status: SUCCESS. Duration: 15 seconds.

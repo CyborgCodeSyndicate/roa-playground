@@ -1,0 +1,42 @@
+🤖 CYBORG 🤖 2026-12-17T21:13:39,986 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest: 'createSystemUser_weakPassword_isRejected(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:13:39,990 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:39,997 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,349 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 347ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,365 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:40,370 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,947 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 573ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:40,955 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:13:41,069 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:41,079 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,445 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 360ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,458 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:41,461 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:41,466 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:41,480 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,855 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 422 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 370ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:41,861 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:42,110 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 422, Actual: 422)
+🤖 CYBORG 🤖 2026-12-17T21:13:42,115 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [password], Actual: [password])
+🤖 CYBORG 🤖 2026-12-17T21:13:42,118 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,122 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:13:42,124 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:13:42,157 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:42,164 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,493 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 325ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:42,515 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:42,518 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,068 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 546ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,074 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:13:43,076 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:43,081 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T837087289}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:13:43,085 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T837087289.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,428 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T837087289 in 339ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,434 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:43,437 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:43,479 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:13:43,489 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,814 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 321ms.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,819 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:13:43,821 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:13:43,822 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:13:43,827 [scenario=SystemUserApiTests.createSystemUser_weakPassword_isRejected] INFO  [QUEST] - The quest of 'createSystemUser_weakPassword_isRejected(Quest, Late)' has concluded with glory. Status: SUCCESS. Duration: 3 seconds.

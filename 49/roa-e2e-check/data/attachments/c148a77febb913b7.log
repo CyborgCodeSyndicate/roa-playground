@@ -1,0 +1,49 @@
+🤖 CYBORG 🤖 2026-12-17T21:15:37,298 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest: 'createSkills_twoInOrder_eachReadByResponseIndex(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:15:37,335 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:39,566 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:39,705 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,057 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 344ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,068 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:40,073 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:40,180 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:40,192 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,540 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 342ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,548 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:40,556 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:40,567 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:40,572 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Prepared RequestSpecification with pathParams: {id=592}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:40,577 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/592.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,900 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/592 in 319ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:40,906 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:40,916 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:40,918 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test Automation 938012733, Actual: Test Automation 938012733)
+🤖 CYBORG 🤖 2026-12-17T21:15:41,083 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Prepared RequestSpecification with pathParams: {id=594}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:41,088 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/594.
+🤖 CYBORG 🤖 2026-12-17T21:15:41,410 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/594 in 319ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:41,415 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:41,453 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:41,456 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Test Automation 028658618, Actual: Test Automation 028658618)
+🤖 CYBORG 🤖 2026-12-17T21:15:41,462 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: GREATER_THAN (Expected: 592, Actual: 594)
+🤖 CYBORG 🤖 2026-12-17T21:15:41,466 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:15:41,468 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:15:41,472 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:15:41,507 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:41,509 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:41,514 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:41,517 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:15:41,856 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 335ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:41,868 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:41,872 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:41,891 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:41,900 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:41,906 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,243 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 330ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,247 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:42,249 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:42,263 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:42,272 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,601 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 323ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,606 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:42,608 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:42,619 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,624 [scenario=SkillApiTests.createSkills_twoInOrder_eachReadByResponseIndex] INFO  [QUEST] - The quest of 'createSkills_twoInOrder_eachReadByResponseIndex(Quest)' has concluded with glory. Status: SUCCESS. Duration: 5 seconds.

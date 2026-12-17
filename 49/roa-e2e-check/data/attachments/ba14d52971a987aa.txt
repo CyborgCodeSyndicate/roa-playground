@@ -1,0 +1,7 @@
+{
+    "username": "[REDACTED]",
+    "password": "[REDACTED]",
+    "status": true,
+    "userRoleId": 2,
+    "empNumber": 1628
+}

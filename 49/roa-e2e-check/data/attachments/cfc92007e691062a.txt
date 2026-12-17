@@ -1,0 +1,9 @@
+Processed Journey Data:
+-------------------
+Journey: EMPLOYEE
+  {
+    "firstName" : "Test",
+    "lastName" : "Automation379615521",
+    "employeeId" : "T379615521",
+    "fullName" : "Test Automation379615521"
+  }

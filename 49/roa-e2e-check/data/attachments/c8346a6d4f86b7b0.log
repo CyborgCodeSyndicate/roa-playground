@@ -1,0 +1,54 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:30,740 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:32,780 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest: 'jobTitle_editDescriptionFromList_showsNewDescription(Quest, JobDescription)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:32,788 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:35,254 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:35,441 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:35,586 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:37,998 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:07:38,010 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:38,919 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:38,926 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value: 'QA Analyst 407400562' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,103 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,107 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value: 'Verifies product quality' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:39,245 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [UI] - Finished data insertion for [JobTitle].
+🤖 CYBORG 🤖 2026-12-17T21:07:39,306 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:43,976 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'Admin'
+🤖 CYBORG 🤖 2026-12-17T21:07:43,986 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,304 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:46,371 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting cell value in row matching criteria [QA Analyst 407400562] for class 'JobTitleEntry', field 'io.cyborgcode.roa.ui.components.table.base.TableField$$Lambda/0x0000000031164000@134f68ad', cell index 1
+🤖 CYBORG 🤖 2026-12-17T21:07:46,491 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Performing table insertion in cell element
+🤖 CYBORG 🤖 2026-12-17T21:07:47,227 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:47,231 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Inserting value: 'Owns release quality 266307986' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:47,350 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [UI] - Finished data insertion for [JobDescription].
+🤖 CYBORG 🤖 2026-12-17T21:07:47,368 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:50,966 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:51,492 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:07:51,495 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:07:51,500 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [UI] - Reading row matching criteria [QA Analyst 407400562] as class 'JobTitleEntry'
+🤖 CYBORG 🤖 2026-12-17T21:07:51,600 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [UI] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:51,602 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [UI] - Processing assertion for target: ROW_VALUES
+🤖 CYBORG 🤖 2026-12-17T21:07:51,603 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] VALIDATION [QUEST] - ✔ Validation passed: ROW_CONTAINS_VALUES (Expected: [QA Analyst 407400562, Owns release quality 266307986], Actual: [QA Analyst 407400562, Owns release quality 266307986, , ])
+🤖 CYBORG 🤖 2026-12-17T21:07:51,603 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:51,604 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:51,654 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - Screenshot taken and stored for: jobTitle_editDescriptionFromList_showsNewDescription(Quest, JobDescription)
+🤖 CYBORG 🤖 2026-12-17T21:07:51,657 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:51,688 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:51,696 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:52,145 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 444ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:52,157 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:52,161 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:52,842 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 679ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:52,848 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:52,849 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:52,853 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:52,855 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,282 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles?limit=0 in 424ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,292 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:53,293 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:53,306 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:53,315 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,729 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/job-titles in 409ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,733 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:53,734 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:53,735 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_JOB_TITLES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:53,737 [scenario=AdminTests.jobTitle_editDescriptionFromList_showsNewDescription] INFO  [QUEST] - The quest of 'jobTitle_editDescriptionFromList_showsNewDescription(Quest, JobDescription)' has concluded with glory. Status: SUCCESS. Duration: 24 seconds.

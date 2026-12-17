@@ -1,0 +1,13 @@
+🤖 CYBORG 🤖 2026-12-17T21:09:51,622 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [QUEST] - The quest: 'seedEmployee_storedOnceWithNames(Quest)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:09:51,669 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:09:51,747 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:09:51,753 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] STEP  [DB] - Executing database query: SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'B002'
+🤖 CYBORG 🤖 2026-12-17T21:09:51,856 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] STEP  [DB] - Query 'SELECT emp_number, employee_id, emp_firstname, emp_lastname, emp_other_id, emp_dri_lice_num FROM hs_hr_employee WHERE employee_id = 'B002'' executed in 97ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:09:51,867 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [DB] - Starting query response validation with 4 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:09:51,880 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:09:51,887 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Eva, Actual: Eva)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,128 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: Employee, Actual: Employee)
+🤖 CYBORG 🤖 2026-12-17T21:09:52,144 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] VALIDATION [QUEST] - ✔ Validation passed: CONTAINS_ALL (Expected: [employee_id, emp_firstname, emp_lastname], Actual: [emp_lastname, employee_id, emp_number, emp_firstname, emp_dri_lice_num, emp_other_id])
+🤖 CYBORG 🤖 2026-12-17T21:09:52,149 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:09:52,153 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:09:52,174 [scenario=SeedDataDbTests.seedEmployee_storedOnceWithNames] INFO  [QUEST] - The quest of 'seedEmployee_storedOnceWithNames(Quest)' has concluded with glory. Status: SUCCESS. Duration: 0 seconds.

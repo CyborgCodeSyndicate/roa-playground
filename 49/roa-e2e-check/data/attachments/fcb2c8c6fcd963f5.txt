@@ -1,0 +1,13 @@
+Processed Journey Data:
+-------------------
+Journey: JOB_TITLE
+  {
+    "title" : "QA Analyst 155497757",
+    "description" : "Verifies product quality"
+  }
+
+Journey: SECOND_JOB_TITLE
+  {
+    "title" : "QA Analyst 010596520",
+    "description" : "Verifies product quality"
+  }

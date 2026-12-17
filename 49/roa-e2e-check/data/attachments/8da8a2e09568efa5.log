@@ -1,0 +1,87 @@
+🤖 CYBORG 🤖 2026-12-17T21:16:53,185 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:16:53,615 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest: 'systemUser_createdViaApi_signsInViaUi(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:16:53,648 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:53,658 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:16:54,126 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 464ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:54,143 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:16:54,147 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:16:54,991 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 841ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:54,999 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:16:55,073 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:55,084 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:16:55,530 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 442ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:55,535 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:16:55,537 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:16:55,615 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:16:55,625 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:16:56,331 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 701ms.
+🤖 CYBORG 🤖 2026-12-17T21:16:56,336 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:16:56,337 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:16:56,339 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'Login'
+🤖 CYBORG 🤖 2026-12-17T21:16:56,342 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:16:58,105 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:16:58,646 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:16:58,649 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:16:58,802 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:16:58,805 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:16:58,915 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [UI] - Finished data insertion for [LoginUser].
+🤖 CYBORG 🤖 2026-12-17T21:16:58,938 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:16:59,065 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:17:00,756 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [UI] - Checking if button is visible using locator: By.cssSelector: .oxd-userdropdown-tab
+🤖 CYBORG 🤖 2026-12-17T21:17:00,771 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:17:00,774 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:17:00,776 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - Starting hard validation...
+🤖 CYBORG 🤖 2026-12-17T21:17:00,785 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - Hard validation completed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:17:00,786 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:17:00,787 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'DB'
+🤖 CYBORG 🤖 2026-12-17T21:17:00,812 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [DB] - Obtained database connection for: orangehrm
+🤖 CYBORG 🤖 2026-12-17T21:17:00,814 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [DB] - Executing database query: SELECT u.user_name, u.status, u.deleted, r.name, e.employee_id FROM ohrm_user u JOIN ohrm_user_role r ON r.id = u.user_role_id JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = 'qa.user113421672'
+🤖 CYBORG 🤖 2026-12-17T21:17:00,937 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [DB] - Query 'SELECT u.user_name, u.status, u.deleted, r.name, e.employee_id FROM ohrm_user u JOIN ohrm_user_role r ON r.id = u.user_role_id JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = 'qa.user113421672'' executed in 121ms, result count: 1
+🤖 CYBORG 🤖 2026-12-17T21:17:00,941 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [DB] - Starting query response validation with 3 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:00,944 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:17:00,946 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: ESS, Actual: ESS)
+🤖 CYBORG 🤖 2026-12-17T21:17:00,948 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: T016739989, Actual: T016739989)
+🤖 CYBORG 🤖 2026-12-17T21:17:00,950 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:17:00,951 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:17:01,089 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - Screenshot taken and stored for: systemUser_createdViaApi_signsInViaUi(Quest, Late)
+🤖 CYBORG 🤖 2026-12-17T21:17:01,188 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [UI] - WebDriver closed successfully.
+🤖 CYBORG 🤖 2026-12-17T21:17:01,191 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:17:01,210 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:01,217 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:17:01,642 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 421ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:01,653 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:01,656 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:17:02,295 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 636ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:02,301 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:17:02,302 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:02,306 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {username=[REDACTED]}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:02,309 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users?username="[REDACTED]".
+🤖 CYBORG 🤖 2026-12-17T21:17:02,744 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users?username="[REDACTED]" in 433ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:02,749 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:02,750 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:17:02,762 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:02,770 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users.
+🤖 CYBORG 🤖 2026-12-17T21:17:03,191 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/users in 418ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:03,196 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:03,198 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:17:03,200 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_USERS'.
+🤖 CYBORG 🤖 2026-12-17T21:17:03,224 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:03,229 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:17:03,650 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 417ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:03,662 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:03,665 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:17:04,311 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 644ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:04,318 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:17:04,319 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:04,322 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T016739989}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:17:04,325 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T016739989.
+🤖 CYBORG 🤖 2026-12-17T21:17:04,738 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T016739989 in 409ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:04,743 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:04,745 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:17:04,758 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:17:04,765 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:17:05,193 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 425ms.
+🤖 CYBORG 🤖 2026-12-17T21:17:05,198 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:17:05,199 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:17:05,200 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:17:05,204 [scenario=HrWorkflowE2ETests.systemUser_createdViaApi_signsInViaUi] INFO  [QUEST] - The quest of 'systemUser_createdViaApi_signsInViaUi(Quest, Late)' has concluded with glory. Status: SUCCESS. Duration: 12 seconds.

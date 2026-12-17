@@ -1,0 +1,50 @@
+🤖 CYBORG 🤖 2026-12-17T21:07:04,994 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [UI] - Creating driver using provider [ChromeDriverProvider]. Headless: [true], Remote: [false], Remote URL: []
+🤖 CYBORG 🤖 2026-12-17T21:07:05,430 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest: 'addEmployee_validNames_opensPersonalDetails(Quest, Employee)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:07:05,434 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'UI'
+🤖 CYBORG 🤖 2026-12-17T21:07:07,554 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:07,705 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value: '[REDACTED]' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:07,835 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Clicking button using locator: By.cssSelector: button.orangehrm-login-button
+🤖 CYBORG 🤖 2026-12-17T21:07:09,865 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'Employees'
+🤖 CYBORG 🤖 2026-12-17T21:07:09,867 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:10,754 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:10,756 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value: 'Test' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:11,000 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:11,003 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value: 'Automation546186140' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:11,287 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value into component of type: 'OXD_INPUT_TYPE' using locator.
+🤖 CYBORG 🤖 2026-12-17T21:07:11,291 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Inserting value: 'T546186140' into input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:11,499 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [UI] - Finished data insertion for [Employee].
+🤖 CYBORG 🤖 2026-12-17T21:07:11,534 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Clicking button using locator: By.cssSelector: form.oxd-form button[type='submit']
+🤖 CYBORG 🤖 2026-12-17T21:07:15,922 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'io.cyborgcode.playground.ui.AppUiService'
+🤖 CYBORG 🤖 2026-12-17T21:07:15,949 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,497 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,499 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,522 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,544 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,546 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,548 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [UI] - Fetching value from input component of type: 'OXD_INPUT_TYPE'.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,568 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,570 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] VALIDATION [QUEST] - Starting soft validation.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,573 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:07:16,576 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:07:16,694 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - Screenshot taken and stored for: addEmployee_validNames_opensPersonalDetails(Quest, Employee)
+🤖 CYBORG 🤖 2026-12-17T21:07:16,697 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:07:16,775 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:16,792 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/auth/login.
+🤖 CYBORG 🤖 2026-12-17T21:07:17,189 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/auth/login in 389ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:17,207 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {}, headers: {Cookie=[REDACTED], Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:17,212 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate.
+🤖 CYBORG 🤖 2026-12-17T21:07:17,873 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Response with status: 302 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/auth/validate in 658ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:17,885 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [API] - Successfully authenticated user: Admin
+🤖 CYBORG 🤖 2026-12-17T21:07:17,887 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:17,893 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {includeEmployees=currentAndPast, nameOrId=T546186140}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:07:17,898 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T546186140.
+🤖 CYBORG 🤖 2026-12-17T21:07:18,282 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees?includeEmployees=currentAndPast&nameOrId=T546186140 in 379ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:18,288 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:18,290 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:18,307 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:07:18,317 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees.
+🤖 CYBORG 🤖 2026-12-17T21:07:18,720 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/pim/employees in 399ms.
+🤖 CYBORG 🤖 2026-12-17T21:07:18,724 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:07:18,726 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:07:18,728 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_EMPLOYEES'.
+🤖 CYBORG 🤖 2026-12-17T21:07:18,730 [scenario=EmployeeTests.addEmployee_validNames_opensPersonalDetails] INFO  [QUEST] - The quest of 'addEmployee_validNames_opensPersonalDetails(Quest, Employee)' has concluded with glory. Status: SUCCESS. Duration: 13 seconds.

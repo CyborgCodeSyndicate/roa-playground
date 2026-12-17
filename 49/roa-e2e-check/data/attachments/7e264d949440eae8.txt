@@ -1,0 +1,9 @@
+Processed Journey Data:
+-------------------
+Journey: SYSTEM_USER_REQUEST
+  {
+    "username" : "[REDACTED]",
+    "password" : "[REDACTED]",
+    "status" : true,
+    "userRoleId" : 2
+  }

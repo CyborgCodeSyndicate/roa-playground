@@ -1,0 +1,39 @@
+🤖 CYBORG 🤖 2026-12-17T21:15:42,305 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest: 'updateSkill_requestSentAgain_staysOneSkill(Quest, Late)' has begun and is crafted.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,307 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:42,373 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:42,380 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,709 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: POST-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 324ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:42,713 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:42,715 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:42,728 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:42,734 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {id=595}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:42,738 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/595.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,061 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/595 in 319ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,066 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,071 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {id=595}, queryParams: {}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:43,075 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/595.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,404 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: PUT-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills/595 in 327ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,414 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [COMMON] - Condition satisfied on attempt #1, returning result.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,418 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:43,422 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,751 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 325ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,755 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Starting response validation with 2 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:43,772 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:43,773 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 1, Actual: 1)
+🤖 CYBORG 🤖 2026-12-17T21:15:43,775 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has dropped the ring.
+🤖 CYBORG 🤖 2026-12-17T21:15:43,776 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has reached his end
+🤖 CYBORG 🤖 2026-12-17T21:15:43,778 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The ripper has arrived
+🤖 CYBORG 🤖 2026-12-17T21:15:43,797 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:43,800 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:43,804 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Prepared RequestSpecification with pathParams: {}, queryParams: {limit=0}, headers: {Authorization=[REDACTED]}
+🤖 CYBORG 🤖 2026-12-17T21:15:43,808 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0.
+🤖 CYBORG 🤖 2026-12-17T21:15:44,128 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: GET-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills?limit=0 in 317ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:44,133 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:44,135 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:44,146 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest has used the ring: 'API'
+🤖 CYBORG 🤖 2026-12-17T21:15:44,153 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Sending request to endpoint DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills.
+🤖 CYBORG 🤖 2026-12-17T21:15:44,492 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] STEP  [API] - Response with status: 200 received from endpoint: DELETE-https://78-18-4-18.sslip.io/web/index.php/api/v2/admin/skills in 333ms.
+🤖 CYBORG 🤖 2026-12-17T21:15:44,496 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [API] - Starting response validation with 1 assertion(s).
+🤖 CYBORG 🤖 2026-12-17T21:15:44,497 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] VALIDATION [QUEST] - ✔ Validation passed: IS (Expected: 200, Actual: 200)
+🤖 CYBORG 🤖 2026-12-17T21:15:44,498 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - DataRipper processed target: 'DELETE_CREATED_SKILLS'.
+🤖 CYBORG 🤖 2026-12-17T21:15:44,501 [scenario=SkillApiTests.updateSkill_requestSentAgain_staysOneSkill] INFO  [QUEST] - The quest of 'updateSkill_requestSentAgain_staysOneSkill(Quest, Late)' has concluded with glory. Status: SUCCESS. Duration: 2 seconds.

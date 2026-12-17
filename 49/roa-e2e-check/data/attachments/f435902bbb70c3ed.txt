@@ -1,0 +1,1 @@
+{numRows=1, $[0].is_deleted=true, $[0].job_description=Verifies product quality}
