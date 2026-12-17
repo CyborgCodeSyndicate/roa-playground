@@ -34,7 +34,7 @@ class FullDayLeaveTest extends BaseQuest {
     private RestClient restClient;
 
     @Test
-    @Description("SCRUM-1 AC-1: A Friday-to-Monday full-day request reserves only the two working days.")
+    @Description("SCRUM-1 AC-1, MAN-02: A Friday-to-Monday full-day request reserves two working days while preserving the grant.")
     @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
     @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE,
             journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
@@ -73,7 +73,7 @@ class FullDayLeaveTest extends BaseQuest {
     }
 
     @Test
-    @Description("S-01: A full-day range with no working days is rejected without recording leave or changing the balance.")
+    @Description("S-01, MAN-01: A full-day range with no working days is rejected without recording leave or changing the balance.")
     @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
     @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE_WITH_NON_WORKING_RANGE,
             journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
@@ -82,6 +82,19 @@ class FullDayLeaveTest extends BaseQuest {
         quest.use(RING_OF_LEAVE)
                 .rejectSelectedRange(NO_WORKING_DAYS_SELECTED)
                 .verifyRejectionPreservedState()
+                .complete();
+    }
+
+    @Test
+    @Description("MAN-03: A full-day request for the exact available balance reserves one day and leaves zero days available.")
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
+    @Journey(value = Preconditions.Data.ENTITLED_EMPLOYEE_WITH_WORKING_DAY,
+            journeyData = @JourneyData(DataCreator.Data.ONE_DAY_LEAVE_FIXTURE))
+    @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
+    void fullDayLeave_submitExactAvailableBalance_reservesLastDay(Quest quest) {
+        quest.use(RING_OF_LEAVE)
+                .submitFullDayRequest()
+                .verifyPendingReservation()
                 .complete();
     }
 }

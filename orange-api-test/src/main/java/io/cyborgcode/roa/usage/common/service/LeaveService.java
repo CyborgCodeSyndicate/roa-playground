@@ -159,8 +159,9 @@ public class LeaveService extends FluentService {
     public LeaveService verifyPendingReservation() {
         Scenario scenario = scenario();
         int reservedDays = scenario.expectedReservationDays();
-        int remainingBalance = scenario.fixture.entitledDays() - reservedDays;
-        validateBalance(remainingBalance);
+        int grantedDays = scenario.fixture.entitledDays();
+        int remainingBalance = grantedDays - reservedDays;
+        validateEntitlementBalance(grantedDays, remainingBalance);
         validateListing(PENDING_APPROVAL);
         scenario.baseline = quest.use(RING_OF_LEAVE_PERSISTENCE).verifyPendingReservation(scenario);
         log.info("Leave pending employee={} request={} allocatedDays={} remainingBalance={}",

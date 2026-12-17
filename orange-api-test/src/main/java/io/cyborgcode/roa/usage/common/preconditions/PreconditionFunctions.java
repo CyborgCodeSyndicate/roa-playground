@@ -84,16 +84,22 @@ final class PreconditionFunctions {
         prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, false));
     }
 
+    static LeaveService prepareEntitledEmployeeForWorkingDay(SuperQuest quest, LeaveFixture fixture) {
+        return prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, true));
+    }
+
     static void prepareEntitledEmployeeForNonWorkingRange(SuperQuest quest, LeaveFixture fixture) {
         Dates period = currentPeriod(quest);
         JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
         LocalDate start = period.periodStart();
         LocalDate end = period.periodEnd();
+        Set<LocalDate> holidays = readHolidays(quest, start, end);
         LocalDate from = Stream.iterate(end.minusDays(1), date -> !date.isBefore(start), date -> date.minusDays(1))
                 .filter(date -> workweekDay(workweek, date) == NON_WORKING_DAY
                         && workweekDay(workweek, date.plusDays(1)) == NON_WORKING_DAY)
+                .filter(date -> !holidays.contains(date) && !holidays.contains(date.plusDays(1)))
                 .findFirst().orElseThrow(() -> new IllegalStateException(
-                        "Current leave period has no pair of consecutive non-working days"));
+                        "Current leave period has no pair of consecutive workweek non-working days outside holidays"));
         prepareEntitledEmployee(quest, fixture, new Dates(start, end, from, from.plusDays(1), List.of()));
     }
 
@@ -119,12 +125,12 @@ final class PreconditionFunctions {
     }
 
     static void prepareEmployeeWithOnePendingDay(SuperQuest quest, LeaveFixture fixture) {
-        prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, true))
+        prepareEntitledEmployeeForWorkingDay(quest, fixture)
                 .submitFullDayRequest().verifyPendingReservation();
     }
 
     static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeave fixture) {
-        LeaveService leave = prepareEntitledEmployee(quest, fixture.employee(), stagingCalendar(quest, true));
+        LeaveService leave = prepareEntitledEmployeeForWorkingDay(quest, fixture.employee());
         int employee = leave.scenario().getEmployeeNumber();
         prepareSupervisor(quest, leave, DIRECT_SUPERVISOR, employee);
         if (fixture.includeUnrelatedSupervisor()) {
@@ -187,11 +193,7 @@ final class PreconditionFunctions {
         if (!singleDay) {
             verifyWorkweek(workweek);
         }
-        JsonPath holidayList = readCalendar(quest, GET_HOLIDAYS.withQueryParam(FROM_DATE, start.toString())
-                .withQueryParam(TO_DATE, end.toString()).withQueryParam(LIMIT, CALENDAR_PAGE_SIZE));
-        List<String> returnedDates = holidayList.getList(HOLIDAY_DATES.path(), String.class);
-        Assertions.assertEquals(holidayList.getInt(TOTAL.path()), returnedDates.size(), "Fetched the complete period holiday calendar");
-        Set<LocalDate> holidays = returnedDates.stream().map(LocalDate::parse).collect(Collectors.toSet());
+        Set<LocalDate> holidays = readHolidays(quest, start, end);
         if (singleDay) {
             LocalDate earliest = earliestRequestDate(today, start);
             LocalDate day = earliest.datesUntil(end.plusDays(1))
@@ -201,6 +203,14 @@ final class PreconditionFunctions {
             return new Dates(start, end, day, day, List.of(day));
         }
         return nextWorkingWeekend(today, start, end, holidays);
+    }
+
+    private static Set<LocalDate> readHolidays(SuperQuest quest, LocalDate start, LocalDate end) {
+        JsonPath holidayList = readCalendar(quest, GET_HOLIDAYS.withQueryParam(FROM_DATE, start.toString())
+                .withQueryParam(TO_DATE, end.toString()).withQueryParam(LIMIT, CALENDAR_PAGE_SIZE));
+        List<String> returnedDates = holidayList.getList(HOLIDAY_DATES.path(), String.class);
+        Assertions.assertEquals(holidayList.getInt(TOTAL.path()), returnedDates.size(), "Fetched the complete period holiday calendar");
+        return returnedDates.stream().map(LocalDate::parse).collect(Collectors.toSet());
     }
 
     private static Dates currentPeriod(SuperQuest quest) {

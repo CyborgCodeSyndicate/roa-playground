@@ -11,6 +11,8 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
 
     ENTITLED_EMPLOYEE((quest, arguments) ->
             PreconditionFunctions.prepareEntitledEmployee(quest, (LeaveFixture) arguments[0])),
+    ENTITLED_EMPLOYEE_WITH_WORKING_DAY((quest, arguments) ->
+            PreconditionFunctions.prepareEntitledEmployeeForWorkingDay(quest, (LeaveFixture) arguments[0])),
     ENTITLED_EMPLOYEE_WITH_NON_WORKING_RANGE((quest, arguments) ->
             PreconditionFunctions.prepareEntitledEmployeeForNonWorkingRange(quest, (LeaveFixture) arguments[0])),
     EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
@@ -25,6 +27,7 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
     /** Provides constant names for journey annotations. */
     public static final class Data {
         public static final String ENTITLED_EMPLOYEE = "ENTITLED_EMPLOYEE";
+        public static final String ENTITLED_EMPLOYEE_WITH_WORKING_DAY = "ENTITLED_EMPLOYEE_WITH_WORKING_DAY";
         public static final String ENTITLED_EMPLOYEE_WITH_NON_WORKING_RANGE = "ENTITLED_EMPLOYEE_WITH_NON_WORKING_RANGE";
         public static final String EMPLOYEE_WITH_PENDING_LEAVE = "EMPLOYEE_WITH_PENDING_LEAVE";
         public static final String EMPLOYEE_WITH_CURRENT_ENTITLEMENT = "EMPLOYEE_WITH_CURRENT_ENTITLEMENT";
