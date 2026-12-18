@@ -1,6 +1,7 @@
 package io.cyborgcode.roa.usage.leave;
 
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.CANCELLED;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.LEAVE_BALANCE_EXCEEDED;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.NO_WORKING_DAYS_SELECTED;
 
@@ -95,6 +96,19 @@ class FullDayLeaveTest extends BaseQuest {
         quest.use(RING_OF_LEAVE)
                 .submitFullDayRequest()
                 .verifyPendingReservation()
+                .complete();
+    }
+
+    @Test
+    @Description("S-01: Cancelling an owned pending full-day request restores one day and preserves the cancelled request.")
+    @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
+    @Journey(value = Preconditions.Data.EMPLOYEE_WITH_ONE_PENDING_DAY,
+            journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
+    @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
+    void fullDayLeave_employeeCancelsPendingRequest_restoresOneDay(Quest quest) {
+        var leave = quest.use(RING_OF_LEAVE);
+        leave.cancelRequest(leave.scenario().getRequestId())
+                .verifyReleasedReservation(CANCELLED)
                 .complete();
     }
 }

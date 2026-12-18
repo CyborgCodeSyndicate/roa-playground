@@ -20,6 +20,7 @@ public final class LeaveScenario {
     private int requestId;
     @Getter(AccessLevel.NONE)
     private final Map<TeamActor, TeamMember> team = new EnumMap<>(TeamActor.class);
+    private LeaveSnapshot initialEntitlement;
     private LeaveSnapshot baseline;
     @Getter(AccessLevel.NONE)
     private OrangeHrmSession employeeSession;
@@ -51,6 +52,11 @@ public final class LeaveScenario {
 
     public void recordRequest(int requestId) {
         this.requestId = requestId;
+    }
+
+    public void recordInitialEntitlement(LeaveSnapshot snapshot) {
+        initialEntitlement = snapshot;
+        baseline = snapshot;
     }
 
     public void recordBaseline(LeaveSnapshot baseline) {

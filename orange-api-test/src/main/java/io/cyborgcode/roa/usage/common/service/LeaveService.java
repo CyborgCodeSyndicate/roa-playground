@@ -16,8 +16,8 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.AVAILABLE_BALANCE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ERROR_MESSAGE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_EMPLOYEE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_END;
-import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_PENDING_DAYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_START;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_STATUS_DAYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_STATUS_IDS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.FIRST_REQUEST_TYPE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.GRANTED_BALANCE;
@@ -101,7 +101,7 @@ public class LeaveService extends FluentService {
         LeaveScenario scenario = scenario();
         validateEntitlementBalance(scenario.getFixture().entitledDays(), scenario.getFixture().entitledDays());
         validateEmptyListing();
-        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyInitialEntitlement(scenario));
+        scenario.recordInitialEntitlement(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyInitialEntitlement(scenario));
         return this;
     }
 
@@ -194,11 +194,16 @@ public class LeaveService extends FluentService {
         return this;
     }
 
-    public LeaveService verifyRejectedAndRememberState() {
+    /** Verifies a release and retains the resulting state for any later action on the request. */
+    public LeaveService verifyReleasedReservation(int expectedStatus) {
         LeaveScenario scenario = scenario();
-        validateListing(REJECTED);
-        validateBalance(scenario.getFixture().entitledDays());
-        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyReleasedReservation(scenario, scenario.getBaseline()));
+        int granted = scenario.getFixture().entitledDays();
+        validateListing(expectedStatus);
+        validateEntitlementBalance(granted, granted);
+        scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyReleasedReservation(scenario, expectedStatus));
+        log.info("Leave reservation released employee={} request={} status={} grantedDays={} availableDays={} "
+                        + "allocations=0 usedDaysRestored=true",
+                scenario.getEmployeeNumber(), scenario.getRequestId(), expectedStatus, granted, granted);
         return this;
     }
 
@@ -317,7 +322,7 @@ public class LeaveService extends FluentService {
                 () -> Assertions.assertEquals(List.of(expectedStatus),
                         myLeave.getList(FIRST_REQUEST_STATUS_IDS.path(), Integer.class), "Only the expected status is shown"),
                 () -> LeavePersistenceService.assertDays(scenario.expectedReservationDays(),
-                        myLeave.get(FIRST_REQUEST_PENDING_DAYS.path()), "Listed days"));
+                        myLeave.get(FIRST_REQUEST_STATUS_DAYS.path()), "Listed days"));
         return this;
     }
 

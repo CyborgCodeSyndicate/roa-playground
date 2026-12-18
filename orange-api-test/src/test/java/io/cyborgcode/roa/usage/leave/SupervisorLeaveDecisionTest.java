@@ -1,6 +1,7 @@
 package io.cyborgcode.roa.usage.leave;
 
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_LEAVE;
+import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJECTED;
 
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
@@ -52,7 +53,7 @@ class SupervisorLeaveDecisionTest extends BaseQuest {
     void leaveDecision_directSupervisorRejects_preventsLaterApproval(Quest quest) {
         quest.use(RING_OF_LEAVE)
                 .rejectAsDirectSupervisor()
-                .verifyRejectedAndRememberState()
+                .verifyReleasedReservation(REJECTED)
                 .approveRejectedAsDirectSupervisor()
                 .verifyRejectedUnchanged()
                 .complete();

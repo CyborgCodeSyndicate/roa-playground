@@ -12,7 +12,6 @@ import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.CANCE
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.DAYS_PER_FULL_WORKDAY;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.DIRECT_REPORTING;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.PENDING_APPROVAL;
-import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJECTED;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.SCHEDULED;
 import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.SOFT_DELETED_FLAG;
 import static io.cyborgcode.roa.usage.db.LeaveDbFields.CALENDAR_DATE;
@@ -104,11 +103,12 @@ public class LeavePersistenceService extends FluentService {
                 () -> Assertions.assertEquals(baseline.entitlements(), current.entitlements(), "Entitlement rows"));
     }
 
-    LeaveSnapshot verifyReleasedReservation(LeaveScenario scenario, LeaveSnapshot baseline) {
+    LeaveSnapshot verifyReleasedReservation(LeaveScenario scenario, int expectedStatus) {
         LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
-        validateReservation(current, scenario, REJECTED, 0);
-        validateEntitlement(current, scenario, 0);
-        verifyOriginalRequestAndDays(baseline, current);
+        validateReservation(current, scenario, expectedStatus, 0);
+        verifyOriginalRequestAndDays(scenario.getBaseline(), current);
+        Assertions.assertEquals(scenario.getInitialEntitlement().entitlements(), current.entitlements(),
+                "The original entitlement row, including used days, matches its pre-request state");
         return current;
     }
 

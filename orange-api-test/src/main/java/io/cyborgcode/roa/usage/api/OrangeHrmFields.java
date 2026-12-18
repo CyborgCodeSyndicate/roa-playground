@@ -25,7 +25,7 @@ public enum OrangeHrmFields {
     FIRST_REQUEST_START("data[0].dates.fromDate"),
     FIRST_REQUEST_END("data[0].dates.toDate"),
     FIRST_REQUEST_STATUS_IDS("data[0].leaveBreakdown.id"),
-    FIRST_REQUEST_PENDING_DAYS("data[0].leaveBreakdown[0].lengthDays");
+    FIRST_REQUEST_STATUS_DAYS("data[0].leaveBreakdown[0].lengthDays");
 
     private final String path;
 
