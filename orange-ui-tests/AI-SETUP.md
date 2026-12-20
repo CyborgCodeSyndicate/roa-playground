@@ -15,9 +15,104 @@ or selected-resource overrides; missing/blank required inputs fail without value
 
 CI must forward secrets under the canonical names to the actual Maven execution step.
 Any DB worker also needs its own authorized SSH tunnel. No tunnel is started by the
-Java listener. Keep Surefire's JVM-property XML dump disabled and never dump runtime
+Java listener. Keep Surefire's passing-test JVM-property XML dump disabled and never dump runtime
 configuration or authentication traffic into logs/attachments. Direct IDE reporters
 need their own review because they bypass Surefire configuration.
+
+**Credential reporting:** the updated parent masks sensitive configuration values
+in Allure `environment.properties` and supports scoped sensitive UI input. The
+module uses those APIs without a temporary logger configuration. The DB launcher
+listener imports environment bindings into OWNER's cached DB configuration rather
+than copying secrets to JVM properties. Dummy checks verify metadata, input masking
+and an intentional failed-run XML/log export. Surefire's properties option protects
+passing tests only: externally supplied JVM-secret properties remain unsafe for
+failed XML, so use the canonical environment inputs for live runs. See the
+[runner documentation](README.md#orangehrm-credentials-and-local-runners) for details.
+
+## Root reactor toolchain
+
+The root aggregator also builds `roa-e2e-check`, whose POM requires Java 25.
+Run root reactor builds with JDK 25 or newer; JDK 21 cannot compile release 25.
+The UI module retains its own parent-defined compilation target.
+
+On this machine, a portable Corretto 25 JDK is installed outside Git under
+`%LOCALAPPDATA%\Java\corretto-25`, with its official SHA256 verified. The personal
+`%USERPROFILE%\mavenrc_pre.cmd` selects it only when Maven starts in the
+`roa-playground` root; other working directories keep their existing JAVA_HOME.
+IntelliJ's embedded Maven runner does not use that command-script hook: select
+JDK 25 or newer for a root reactor build in its Maven runner/importer settings.
+No repository Java target or global MCP setting is changed by this local selection.
+
+## Database tunnel and client configuration
+
+SSH access uses `tunnel@78.18.4.18`, port 22, with the developer's registered key.
+The owner must register each public key. Keep private keys outside Git and use the
+normal passphrase/unlocking mechanism; verify the server host key through the owner.
+
+Start the authorized tunnel manually, using the path to your own key, for example:
+
+```powershell
+ssh -i "$env:USERPROFILE\.ssh\orangehrm_db" -N -o ExitOnForwardFailure=yes -L 127.0.0.1:3307:127.0.0.1:3306 tunnel@78.18.4.18
+```
+
+The assistant and module launchers must reuse this tunnel when available and report
+when it must be started. They must not create, restart or close it.
+
+| Client | DB endpoint |
+| --- | --- |
+| Test JVM, local MCP or client reusing the external tunnel | `127.0.0.1:3307`, database `orangehrm` |
+| Remote MariaDB service | `127.0.0.1:3306`, reached through SSH |
+| DBeaver using its own built-in SSH tunnel | Remote target `127.0.0.1:3306`; this does not imply a reusable local port 3307 |
+
+The client must share the tunnel's network environment. Remote runners and
+containers cannot automatically use the developer's localhost. A listening port
+does not prove DB authentication or correct database selection.
+
+The staging resource uses `db.default.type=MARIADB`,
+`db.full.connection.string=jdbc:mariadb://127.0.0.1:3307/orangehrm`,
+`db.default.name=orangehrm`, `db.default.username=${ORANGEHRM_DB_USER}` and
+`db.default.password=${ORANGEHRM_DB_PASSWORD}`. A nonempty full connection string
+takes precedence over separate `db.default.host`, `db.default.port` and
+`db.default.name` settings. Never include credentials in a JDBC URL.
+
+## CI credential and connectivity setup
+
+The root `.github/workflows/roa-validation.yml` caller targets `roa-e2e-check` and
+defaults to the `shared` tag, so it does not validate this module or prove execution
+of that sibling's `Regression` DB tests. Inspect current CI before relying on it.
+Its referenced reusable workflow is
+`roa-github-workflows/.github/workflows/roa-tests.yml` at `orangehrm-test-secrets`.
+It runs Maven on each matrix worker without SSH tunnel bootstrap. Its selected
+`ROA_TEST_PROPERTIES` JSON secret becomes masked Maven properties; preserve other
+entries when configuring credentials. JSON-property and environment-variable
+delivery are separate mechanisms.
+
+Forward the canonical names from Actions secrets to the step that actually starts
+Maven, including through reusable workflows. Laptop variables are unavailable on
+CI workers. Each DB worker needs a separately authorized CI SSH key, verified host
+identity, noninteractive authentication and an active tunnel in the test JVM's
+network environment. A tunnel on a laptop, another job or a browser Grid container
+does not provide the test JVM's localhost connection. Check DB authentication and
+database selection through the approved ROA path before DB-dependent execution.
+
+## OrangeHRM troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Browser cannot reach the login form | Site Basic authentication, selected origin and browser capabilities |
+| Login form appears but login fails | Selected role/account and credential binding |
+| Menu/control missing | Actual role, session and loaded-page readiness |
+| SSH `Permission denied (publickey)` | Owner registration of the matching public key and chosen key path |
+| Port 3307 connection refused | Manually managed tunnel and client's network environment |
+| Port 3307 occupied | Existing process/tunnel ownership; do not restart or replace it automatically |
+| MariaDB access denied | DB identity, runtime password binding and grants, independently of the Admin password |
+| JDBC URL failure | Active full connection string, placeholders and driver/type configuration |
+| Expected row absent | Action outcome, owned ID, commit/readiness and soft-delete behavior |
+| Build succeeds without test evidence | Module/profile/tag/method selection and nonzero report counts |
+
+Diagnose with names and identifiers only; never dump credentials, headers, cookies,
+personal records or sensitive payloads. Preserve failures and cleanup outcomes in
+the workflow run, not in application knowledge.
 
 ## OrangeHRM database MCP: Google MCP Toolbox
 
@@ -32,8 +127,8 @@ process, and connects to `orangehrm` at `127.0.0.1:3307` through your existing S
 tunnel. It never reads credentials from application knowledge or local secret files.
 Restart the client after changing Windows user environment variables.
 
-**Tunnel ownership:** start the authorized tunnel yourself using the access reference
-in APP-KNOWLEDGE.md. The launcher only probes its local port. If unavailable, it
+**Tunnel ownership:** start the authorized tunnel yourself using the
+[tunnel setup above](#database-tunnel-and-client-configuration). The launcher only probes its local port. If unavailable, it
 reports that you must start it, then exits. It never creates, restarts or closes an
 SSH tunnel. A listening port alone does not prove database authentication; after
 starting it, reconnect `orangehrm-db` and run `orangehrm_connection_check`.

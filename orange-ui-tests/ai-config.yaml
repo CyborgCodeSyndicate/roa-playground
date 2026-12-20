@@ -33,6 +33,9 @@
 
 version: 1
 
+features:
+  roa: [ui, db]
+
 # ---------------------------------------------------------------------------
 # Plugin features
 # ---------------------------------------------------------------------------
@@ -79,13 +82,8 @@ mcp:
     chrome-devtools:
       enabled: true
 
-    # -- OpenAPI (Swagger) schema explorer ------------------------------------
-    # Read the API's OpenAPI or Swagger contract piece by piece - operations, parameters, schemas, responses - through the MCP OpenAPI Schema Explorer, without loading the whole spec.
-    # Brought by the roa plugin.
     openapi:
-      enabled: true
-      # Required.
-      specUrl: replace-me
+      enabled: false
 
 # ---------------------------------------------------------------------------
 # Code host and branching (every plugin)

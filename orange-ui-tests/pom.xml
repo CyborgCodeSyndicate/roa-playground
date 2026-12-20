@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.cyborgcode.roa</groupId>
         <artifactId>roa-parent</artifactId>
-        <version>1.0.0-rc-3</version>
+        <version>0.0.0-SNAPSHOT-5ce18674-49634246736</version>
     </parent>
 
     <groupId>io.cyborgcode.roa.usage</groupId>
@@ -55,7 +55,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
-                    <!-- The launcher binds DB secrets into JVM properties before discovery. -->
+                    <!-- Suppress JVM metadata; environment credentials stay in OWNER, not JVM properties. -->
                     <enablePropertiesElement>false</enablePropertiesElement>
                 </configuration>
             </plugin>

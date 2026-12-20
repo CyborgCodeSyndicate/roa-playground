@@ -2,6 +2,7 @@ package io.cyborgcode.roa.usage.ui;
 
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
+import io.cyborgcode.roa.ui.service.fluent.AlertServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.ButtonServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.InputServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.InsertionServiceFluent;
@@ -12,44 +13,63 @@ import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.ValidationServiceFluent;
 import io.cyborgcode.roa.ui.service.tables.TableServiceFluent;
 
+/**
+ * Provides application UI ring operations.
+ *
+ * @author Cyborg Code Syndicate 💍👨💻
+ */
 public class AppUiService extends UiServiceFluent<AppUiService> {
 
-    public AppUiService(SmartWebDriver driver, SuperQuest quest) {
-        super(driver);
-        this.quest = quest;
-        postQuestSetupInitialization();
-    }
+   /** Creates the application UI ring for the current browser and quest. */
+   public AppUiService(SmartWebDriver driver, SuperQuest quest) {
+      super(driver);
+      this.quest = quest;
+      postQuestSetupInitialization();
+   }
 
-    public InputServiceFluent<AppUiService> input() {
-        return getInputField();
-    }
+   /** Provides fluent input interactions. */
+   public InputServiceFluent<AppUiService> input() {
+      return getInputField();
+   }
 
-    public TableServiceFluent<AppUiService> table() {
-        return getTable();
-    }
+   /** Provides fluent alert interactions. */
+   public AlertServiceFluent<AppUiService> alert() {
+      return getAlertField();
+   }
 
-    public ButtonServiceFluent<AppUiService> button() {
-        return getButtonField();
-    }
+   /** Provides fluent table interactions. */
+   public TableServiceFluent<AppUiService> table() {
+      return getTable();
+   }
 
-    public SelectServiceFluent<AppUiService> select() {
-        return getSelectField();
-    }
+   /** Provides fluent button interactions. */
+   public ButtonServiceFluent<AppUiService> button() {
+      return getButtonField();
+   }
 
-    public InterceptorServiceFluent<AppUiService> interceptor() {
-        return getInterceptor();
-    }
+   /** Provides fluent selection interactions. */
+   public SelectServiceFluent<AppUiService> select() {
+      return getSelectField();
+   }
 
-    public InsertionServiceFluent<AppUiService> insertion() {
-        return getInsertionService();
-    }
+   /** Provides access to intercepted request responses. */
+   public InterceptorServiceFluent<AppUiService> interceptor() {
+      return getInterceptor();
+   }
 
-    public NavigationServiceFluent<AppUiService> browser() {
-        return getNavigation();
-    }
+   /** Provides fluent model insertion. */
+   public InsertionServiceFluent<AppUiService> insertion() {
+      return getInsertionService();
+   }
 
-    public ValidationServiceFluent<AppUiService> validate() {
-        return getValidation();
-    }
+   /** Provides browser navigation. */
+   public NavigationServiceFluent<AppUiService> browser() {
+      return getNavigation();
+   }
+
+   /** Provides fluent UI validation. */
+   public ValidationServiceFluent<AppUiService> validate() {
+      return getValidation();
+   }
 
 }
