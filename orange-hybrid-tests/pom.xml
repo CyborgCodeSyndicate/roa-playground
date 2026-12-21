@@ -7,23 +7,24 @@
     <parent>
         <groupId>io.cyborgcode.roa</groupId>
         <artifactId>roa-parent</artifactId>
-        <version>1.0.0-rc-3</version>
+        <version>0.0.0-SNAPSHOT-5ce18674-49634246736</version>
+        <relativePath/>
     </parent>
 
     <groupId>io.cyborgcode.roa.usage</groupId>
     <artifactId>orange-hybrid-tests</artifactId>
     <version>1.0-SNAPSHOT</version>
+
     <properties>
-        <ui.config.file>config-staging</ui.config.file>
-        <api.config.file>config-staging</api.config.file>
-        <db.config.file>config-staging</db.config.file>
-        <test.data.file>test_data-staging</test.data.file>
-        <framework.config.file>config-staging</framework.config.file>
-        <include.tags></include.tags>
-        <exclude.tags></exclude.tags>
-        <test.env></test.env>
-        <logFileName>logs/log.log</logFileName>
-        <extended.logging>false</extended.logging>
+        <test.environment>staging</test.environment>
+        <ui.config.file>config-${test.environment}</ui.config.file>
+        <api.config.file>config-${test.environment}</api.config.file>
+        <db.config.file>config-${test.environment}</db.config.file>
+        <framework.config.file>config-${test.environment}</framework.config.file>
+        <test.data.file>test_data-${test.environment}</test.data.file>
+        <logFileName>logs/orange-hybrid-tests-${test.environment}.log</logFileName>
+        <lombok.version>1.18.48</lombok.version>
+        <mariadb.connector.version>3.5.7</mariadb.connector.version>
     </properties>
 
     <dependencies>
@@ -40,25 +41,58 @@
             <artifactId>db-interactor-test-framework-adapter</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.mariadb.jdbc</groupId>
-            <artifactId>mariadb-java-client</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
+            <version>${lombok.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mariadb.jdbc</groupId>
+            <artifactId>mariadb-java-client</artifactId>
+            <version>${mariadb.connector.version}</version>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- JDK 23 and later run annotation processors such as Lombok only when asked to. -->
+                    <proc>full</proc>
+                </configuration>
+            </plugin>
+            <plugin>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Keeps credentials passed as system properties out of the Surefire reports. -->
+                    <enablePropertiesElement>false</enablePropertiesElement>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <profiles>
         <profile>
             <id>staging</id>
             <properties>
-                <ui.config.file>config-staging</ui.config.file>
-                <api.config.file>config-staging</api.config.file>
-                <db.config.file>config-staging</db.config.file>
-                <framework.config.file>config-staging</framework.config.file>
-                <test.data.file>test_data-staging</test.data.file>
+                <test.environment>staging</test.environment>
             </properties>
         </profile>
     </profiles>
+
+    <repositories>
+        <repository>
+            <id>github-roa-libraries</id>
+            <name>GitHub Packages for Roa Libraries</name>
+            <url>https://maven.pkg.github.com/CyborgCodeSyndicate/roa-libraries</url>
+            <releases>
+                <enabled>true</enabled>
+            </releases>
+            <snapshots>
+                <enabled>true</enabled>
+            </snapshots>
+        </repository>
+    </repositories>
+
 </project>
