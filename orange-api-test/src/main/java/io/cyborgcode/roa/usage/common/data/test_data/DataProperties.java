@@ -13,4 +13,13 @@ public interface DataProperties extends PropertyConfig {
 
     @Config.Key("orangehrm.admin.username")
     String adminUsername();
+
+    @Config.Key("orangehrm.admin.password")
+    String adminPassword();
+
+    @Config.Key("orangehrm.site.username")
+    String siteUsername();
+
+    @Config.Key("orangehrm.site.password")
+    String sitePassword();
 }
