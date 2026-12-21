@@ -25,7 +25,7 @@ import io.cyborgcode.roa.db.query.DbQuery;
 public enum AppQueries implements DbQuery<AppQueries> {
    QUERY_EMPLOYEE_BY_EMPLOYEE_ID("SELECT emp_number, employee_id, emp_firstname, emp_lastname FROM hs_hr_employee "
          + "WHERE employee_id = '{employeeId}'"),
-   QUERY_ACTIVE_USER_WITH_EMPLOYEE("SELECT u.user_name, e.emp_firstname, e.emp_lastname FROM ohrm_user u "
+   QUERY_USER_WITH_EMPLOYEE("SELECT u.user_name, u.status, e.emp_firstname, e.emp_lastname FROM ohrm_user u "
          + "JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = '{username}' AND u.deleted = 0"),
    QUERY_JOB_CATEGORIES("SELECT id, name FROM ohrm_job_category");
 

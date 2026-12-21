@@ -9,11 +9,11 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
 
-import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.anyElementVisible;
-import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.elementToBeClickableCustom;
-import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.inputToHaveValue;
-import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.invisibilityOfElementLocatedCustom;
-import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.visibilityOfElementLocatedCustom;
+import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.anyVisible;
+import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.clickable;
+import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.hasValue;
+import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.noneVisible;
+import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.visible;
 
 /**
  * Reusable Selenium wait helpers for OrangeHRM pages.
@@ -28,7 +28,7 @@ import static io.cyborgcode.roa.usage.ui.functions.ExpectedConditionsStore.visib
  *
  * @author Cyborg Code Syndicate 💍👨💻
  */
-public class SharedUiFunctions {
+public final class SharedUiFunctions {
 
    private static final By TABLE_LOADER = By.cssSelector(".oxd-table-loader");
    private static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
@@ -45,7 +45,7 @@ public class SharedUiFunctions {
     * @param locator        The locator of the element to wait for.
     */
    public static void waitForPresence(SmartWebDriver smartWebDriver, By locator) {
-      smartWebDriver.getWait().until(visibilityOfElementLocatedCustom(locator));
+      smartWebDriver.getWait().until(visible(locator));
    }
 
    /**
@@ -55,7 +55,7 @@ public class SharedUiFunctions {
     * @param locator        The locator of the element to wait for.
     */
    public static void waitToBeClickable(SmartWebDriver smartWebDriver, By locator) {
-      smartWebDriver.getWait().until(elementToBeClickableCustom(locator));
+      smartWebDriver.getWait().until(clickable(locator));
    }
 
    /**
@@ -66,7 +66,7 @@ public class SharedUiFunctions {
     * @param locator        The locator of the input to wait for.
     */
    public static void waitToHaveValue(SmartWebDriver smartWebDriver, By locator) {
-      smartWebDriver.getWait().until(inputToHaveValue(locator));
+      smartWebDriver.getWait().until(hasValue(locator));
    }
 
    /**
@@ -75,7 +75,7 @@ public class SharedUiFunctions {
     * @param smartWebDriver The SmartWebDriver instance.
     */
    public static void waitForTableLoaded(SmartWebDriver smartWebDriver) {
-      smartWebDriver.getWait().until(invisibilityOfElementLocatedCustom(TABLE_LOADER));
+      smartWebDriver.getWait().until(noneVisible(TABLE_LOADER));
    }
 
    /**
@@ -111,12 +111,12 @@ public class SharedUiFunctions {
    private static void waitForLoaderCycle(SmartWebDriver smartWebDriver, By loader) {
       try {
          new WebDriverWait(smartWebDriver, LOADER_APPEARANCE_TIMEOUT)
-               .until(anyElementVisible(loader));
+               .until(anyVisible(loader));
       } catch (TimeoutException e) {
          LogUi.debug("Loader {} was not seen within {}; loading already finished.", loader,
                LOADER_APPEARANCE_TIMEOUT);
       }
-      smartWebDriver.getWait().until(invisibilityOfElementLocatedCustom(loader));
+      smartWebDriver.getWait().until(noneVisible(loader));
    }
 
 }

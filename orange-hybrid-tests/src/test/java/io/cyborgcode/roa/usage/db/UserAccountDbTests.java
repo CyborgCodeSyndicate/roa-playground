@@ -21,6 +21,7 @@ import static io.cyborgcode.roa.framework.hooks.HookExecution.BEFORE;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
 import static io.cyborgcode.roa.usage.db.extractors.DbResponsesJsonPaths.NUMBER_OF_ROWS;
 import static io.cyborgcode.roa.usage.db.extractors.DbResponsesJsonPaths.USER_NAME;
+import static io.cyborgcode.roa.usage.db.extractors.DbResponsesJsonPaths.USER_STATUS;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 
 @DB
@@ -47,6 +48,10 @@ class UserAccountDbTests extends BaseQuest {
                   Assertion.builder()
                         .target(QUERY_RESULT).key(USER_NAME.getJsonPath(FIRST_ROW))
                         .type(IS).expected(Data.testData().seedUserUsername()).soft(true)
+                        .build(),
+                  Assertion.builder()
+                        .target(QUERY_RESULT).key(USER_STATUS.getJsonPath(FIRST_ROW))
+                        .type(IS).expected(true).soft(true)
                         .build())
             .complete();
    }
