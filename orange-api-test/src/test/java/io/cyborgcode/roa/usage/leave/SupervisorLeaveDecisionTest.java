@@ -5,7 +5,6 @@ import static io.cyborgcode.roa.usage.common.data.constants.LeaveConstants.REJEC
 
 import io.cyborgcode.roa.api.annotations.API;
 import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
-import io.cyborgcode.roa.api.client.RestClient;
 import io.cyborgcode.roa.db.annotations.DB;
 import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
@@ -21,16 +20,11 @@ import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.parallel.Execution;
 import org.junit.jupiter.api.parallel.ExecutionMode;
-import org.springframework.test.context.bean.override.convention.TestBean;
 
 @API
 @DB
 @Execution(ExecutionMode.SAME_THREAD)
 class SupervisorLeaveDecisionTest extends BaseQuest {
-    @TestBean(name = "restClient", enforceOverride = true,
-            methodName = "io.cyborgcode.roa.usage.api.authentication.OrangeHrmApiReporting#withoutPayloads")
-    private RestClient restClient;
-
     @Test
     @Description("SCRUM-4 AC-1: A direct supervisor schedules the original request with its existing reservation.")
     @AuthenticateViaApi(credentials = OrangeHrmCredentials.class, type = OrangeHrmAuthentication.class)
