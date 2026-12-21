@@ -4,3 +4,6 @@
 
 # Test run logs (the ROA log file)
 /logs/
+
+# Locally fetched API contract for the OpenAPI MCP server.
+/.ccs-ai/mcp-cache/

@@ -86,3 +86,10 @@ required = false
 [mcp_servers.atlassian]
 url = "https://mcp.atlassian.com/v2/mcp"
 default_tools_approval_mode = "prompt"
+
+# ROA OpenAPI integration from ai-config.yaml.
+[mcp_servers.openapi]
+command = "npx"
+args = ["-y", "mcp-openapi-schema-explorer@latest", ".ccs-ai/mcp-cache/orangehrm-staging.json", "--output-format", "yaml"]
+startup_timeout_sec = 30
+default_tools_approval_mode = "prompt"

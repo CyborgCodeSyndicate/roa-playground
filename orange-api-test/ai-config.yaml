@@ -84,8 +84,8 @@ mcp:
     # Brought by the roa plugin.
     openapi:
       enabled: true
-      # Required.
-      specUrl: replace-me
+      # Local copy fetched from https://78-18-4-18.sslip.io/docs/openapi.json with staging site authentication.
+      specUrl: .ccs-ai/mcp-cache/orangehrm-staging.json
 
 # ---------------------------------------------------------------------------
 # Code host and branching (every plugin)
