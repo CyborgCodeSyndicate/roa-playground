@@ -25,3 +25,8 @@ SAVE_BUTTON(By.cssSelector("form#customer button[type='submit']"), ButtonFieldTy
   (`@InsertionElement`); each string equals its constant's name.
 
 <!-- END AI CONFIG: roa/ui-elements -->
+
+## Selector declarations
+
+Declare each selector in its enum constant definition, pass it through the constructor and store it in a final `By`
+field. The overridden `locator()` method returns that field directly.

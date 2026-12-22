@@ -1,11 +1,17 @@
 package io.cyborgcode.roa.usage.common.data.cleaner;
 
 import io.cyborgcode.roa.framework.quest.SuperQuest;
-import io.cyborgcode.roa.usage.common.data.SkillFixtureScope;
+import io.cyborgcode.roa.usage.common.data.SkillStorageKey;
 import io.cyborgcode.roa.usage.db.queries.SkillQueries;
+import io.cyborgcode.roa.usage.ui.model.SkillDraft;
 import java.util.List;
 
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.CONTROL_CREATION;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.CONTROL_ID;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.ORIGINAL_CREATION;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.ORIGINAL_ID;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.SUBMISSION;
 import static io.cyborgcode.roa.usage.db.assertions.SkillAssertions.rows;
 
 /**
@@ -17,22 +23,26 @@ public final class DataCleanerFunctions {
    private DataCleanerFunctions() {
    }
 
-   /** Removes only owned Skills fixtures and releases the observation lease. */
+   /** Removes verified identities and registered markers, including partially created fixtures. */
    public static void cleanOwnedSkills(SuperQuest quest) {
-      var scenario = SkillFixtureScope.owned(quest);
-      if (scenario == null) {
-         return;
+      for (SkillStorageKey key : List.of(ORIGINAL_ID, CONTROL_ID)) {
+         Integer id = quest.getStorage().get(key, Integer.class);
+         if (id != null) {
+            quest
+                  .use(RING_OF_DB)
+                  .query(SkillQueries.DELETE_BY_ID.identified(id))
+                  .queryAndValidate(SkillQueries.BY_ID.identified(id), rows(0));
+         }
       }
-      try {
-         for (var skill : List.of(scenario.original(), scenario.replacement(), scenario.control())) {
+      for (SkillStorageKey key : List.of(ORIGINAL_CREATION, CONTROL_CREATION, SUBMISSION)) {
+         SkillDraft skill = quest.getStorage().get(key, SkillDraft.class);
+         if (skill != null) {
             quest
                   .use(RING_OF_DB)
                   .query(SkillQueries.DELETE_OWNED.matching(skill.getName(), skill.getDescription()))
                   .queryAndValidate(SkillQueries.OWNED_REMAINDER.matching(skill.getName(), skill.getDescription()),
                         rows(0));
          }
-      } finally {
-         SkillFixtureScope.release(quest);
       }
    }
 }

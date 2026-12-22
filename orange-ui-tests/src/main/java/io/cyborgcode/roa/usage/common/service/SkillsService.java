@@ -3,13 +3,12 @@ package io.cyborgcode.roa.usage.common.service;
 import com.jayway.jsonpath.JsonPath;
 import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.db.storage.StorageKeysDb;
-import io.cyborgcode.roa.db.validator.DbAssertionTarget;
 import io.cyborgcode.roa.framework.annotation.Ring;
 import io.cyborgcode.roa.framework.chain.FluentService;
 import io.cyborgcode.roa.framework.retry.RetryConditionImpl;
 import io.cyborgcode.roa.ui.components.interceptor.ApiResponse;
 import io.cyborgcode.roa.ui.storage.StorageKeysUi;
-import io.cyborgcode.roa.usage.common.data.SkillFixtureScope;
+import io.cyborgcode.roa.usage.common.data.SkillStorageKey;
 import io.cyborgcode.roa.usage.common.data.test_data.Data;
 import io.cyborgcode.roa.usage.db.extractors.SkillPaths;
 import io.cyborgcode.roa.usage.db.queries.SkillQueries;
@@ -20,10 +19,7 @@ import io.cyborgcode.roa.usage.ui.elements.Tables;
 import io.cyborgcode.roa.usage.ui.interceptor.RequestsInterceptor;
 import io.cyborgcode.roa.usage.ui.model.Screens;
 import io.cyborgcode.roa.usage.ui.model.SkillDraft;
-import io.cyborgcode.roa.usage.ui.model.SkillScenario;
 import io.cyborgcode.roa.usage.ui.model.tables.SkillRow;
-import io.cyborgcode.roa.validator.core.Assertion;
-import io.cyborgcode.roa.validator.core.AssertionTypes;
 import java.net.URI;
 import java.time.Duration;
 import java.util.List;
@@ -32,6 +28,10 @@ import org.springframework.core.ParameterizedTypeReference;
 import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_DB;
 import static io.cyborgcode.roa.usage.common.base.Rings.RING_OF_UI;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.CONTROL_ID;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.ORIGINAL_CREATION;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.ORIGINAL_ID;
+import static io.cyborgcode.roa.usage.common.data.SkillStorageKey.SUBMISSION;
 import static io.cyborgcode.roa.usage.db.assertions.SkillAssertions.rows;
 import static io.cyborgcode.roa.usage.db.assertions.SkillAssertions.value;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -42,34 +42,21 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 @Ring("OrangeHRM Skills")
 public class SkillsService extends FluentService {
-   private enum State {
-      ORIGINAL_ID,
-      CONTROL_ID,
-      BASELINE
-   }
-
    private static final Duration RESPONSE_WAIT = Duration.ofSeconds(5);
    private static final Duration POLL_INTERVAL = Duration.ofMillis(100);
-   private static final int BASELINE_CAPACITY = 500;
 
-   /** Acquires the shared mutation lease and records the owned scenario. */
-   public SkillsService own(SkillScenario scenario) {
-      SkillFixtureScope.own(quest, scenario);
-      return this;
-   }
-
-   /** Creates a unique fixture and verifies its stored state. */
-   public SkillsService prepare(SkillDraft skill) {
+   /** Registers a unique fixture before creating it and captures its verified identity. */
+   public SkillsService prepare(SkillDraft skill, SkillStorageKey creationKey, SkillStorageKey identityKey) {
       quest
             .use(RING_OF_DB)
-            .queryAndValidate(SkillQueries.BY_NAME.named(skill.getName()), rows(0))
+            .queryAndValidate(SkillQueries.OWNED_REMAINDER.matching(skill.getName(), skill.getDescription()), rows(0));
+      quest.getStorage().put(creationKey, skill);
+      quest
+            .use(RING_OF_DB)
             .query(SkillQueries.INSERT_SKILL.matching(skill.getName(), skill.getDescription()));
       int id = identifier(skill);
-      var owned = SkillFixtureScope.owned(quest);
-      quest.getStorage().put(
-            skill.getName().equals(owned.original().getName()) ? State.ORIGINAL_ID : State.CONTROL_ID, id);
-      verifyStored(skill, id);
-      return this;
+      quest.getStorage().put(identityKey, id);
+      return verifyStored(skill, id);
    }
 
    /** Navigates to the Skills list. */
@@ -91,6 +78,16 @@ public class SkillsService extends FluentService {
 
    /** Submits the supplied skill values through the form. */
    public SkillsService submit(SkillDraft skill) {
+      var original = quest.getStorage().get(ORIGINAL_CREATION, SkillDraft.class);
+      quest
+            .use(RING_OF_DB)
+            .queryAndValidate(SkillQueries.BY_DESCRIPTION.described(skill.getDescription()), rows(0));
+      if (!skill.getName().isEmpty() && (original == null || !skill.getName().equals(original.getName()))) {
+         quest
+               .use(RING_OF_DB)
+               .queryAndValidate(SkillQueries.BY_NAME.named(skill.getName()), rows(0));
+      }
+      quest.getStorage().put(SUBMISSION, skill);
       quest
             .use(RING_OF_UI)
             .insertion().insertData(skill)
@@ -108,14 +105,15 @@ public class SkillsService extends FluentService {
 
    /** Checks the intercepted creation response and stored skill. */
    public SkillsService verifyCreationResponse(SkillDraft skill) {
-      int id = mutationResponse("POST", null, skill);
-      quest.getStorage().put(State.ORIGINAL_ID, id);
+      int id = identifier(skill);
+      quest.getStorage().put(ORIGINAL_ID, id);
+      assertEquals(id, mutationResponse("POST", null, skill), "Creation response identifies the stored skill");
       return verifyStored(skill, id);
    }
 
    /** Checks the intercepted update response and retained identity. */
    public SkillsService verifyUpdateResponse(SkillDraft skill) {
-      int originalId = quest.getStorage().get(State.ORIGINAL_ID, Integer.class);
+      int originalId = quest.getStorage().get(ORIGINAL_ID, Integer.class);
       assertEquals(originalId, mutationResponse("PUT", originalId, skill), "Update preserves the skill identity");
       return verifyStored(skill, originalId);
    }
@@ -161,14 +159,15 @@ public class SkillsService extends FluentService {
 
    /** Checks the stored control skill against its expected values. */
    public SkillsService verifyControlUnchanged(SkillDraft skill) {
-      int id = quest.getStorage().get(State.CONTROL_ID, Integer.class);
+      int id = quest.getStorage().get(CONTROL_ID, Integer.class);
       return verifyStored(skill, id);
    }
 
    private int identifier(SkillDraft skill) {
       quest
             .use(RING_OF_DB)
-            .queryAndValidate(SkillQueries.BY_NAME.named(skill.getName()), rows(1));
+            .queryAndValidate(SkillQueries.BY_NAME.named(skill.getName()), rows(1),
+                  value(SkillPaths.DESCRIPTION, skill.getDescription()));
       QueryResponse result = quest.getStorage().sub(StorageKeysDb.DB).get(SkillQueries.BY_NAME, QueryResponse.class);
       return ((Number) JsonPath.read(result.getRows(), SkillPaths.ID.path())).intValue();
    }
@@ -217,7 +216,6 @@ public class SkillsService extends FluentService {
 
    /** Opens the matching skill for editing. */
    public SkillsService edit(SkillDraft original) {
-      quest.getStorage().put(State.ORIGINAL_ID, identifier(original));
       return reopen(original);
    }
 
@@ -240,37 +238,12 @@ public class SkillsService extends FluentService {
       quest
             .use(RING_OF_UI)
             .input().validateErrorMessage(InputFields.NAME, Data.testData().skillDuplicateMessage());
-      int originalId = quest.getStorage().get(State.ORIGINAL_ID, Integer.class);
+      int originalId = quest.getStorage().get(ORIGINAL_ID, Integer.class);
       return verifyStored(original, originalId);
-   }
-
-   /** Acquires the exclusive observation lease and snapshots existing skills. */
-   public SkillsService snapshotExisting() {
-      SkillFixtureScope.observe(quest);
-      quest
-            .use(RING_OF_DB)
-            .queryAndValidate(SkillQueries.BASELINE,
-                  Assertion.builder().target(DbAssertionTarget.NUMBER_ROWS).key("numRows")
-                        .type(AssertionTypes.LESS_THAN).expected(BASELINE_CAPACITY + 1).build());
-      quest.getStorage().put(State.BASELINE,
-            quest.getStorage().sub(StorageKeysDb.DB).get(SkillQueries.BASELINE, QueryResponse.class));
-      return this;
-   }
-
-   /** Checks that all baseline identifiers and digests are retained. */
-   public SkillsService verifyExistingUnchanged() {
-      QueryResponse baseline = quest.getStorage().get(State.BASELINE, QueryResponse.class);
-      quest
-            .use(RING_OF_DB)
-            .queryAndValidate(SkillQueries.BASELINE,
-                  Assertion.builder().target(DbAssertionTarget.QUERY_RESULT).key(SkillPaths.RECORDS.path())
-                        .type(AssertionTypes.CONTAINS_ALL).expected(baseline.getRows()).build());
-      return this;
    }
 
    /** Deletes the matching skill through the UI. */
    public SkillsService delete(SkillDraft target) {
-      quest.getStorage().put(State.ORIGINAL_ID, identifier(target));
       openList();
       quest
             .use(RING_OF_UI)
@@ -281,7 +254,7 @@ public class SkillsService extends FluentService {
 
    /** Checks that the target is absent from the list and database. */
    public SkillsService verifyDeleted(SkillDraft target) {
-      int id = quest.getStorage().get(State.ORIGINAL_ID, Integer.class);
+      int id = quest.getStorage().get(ORIGINAL_ID, Integer.class);
       verifyListed(target, 0);
       quest
             .use(RING_OF_DB)

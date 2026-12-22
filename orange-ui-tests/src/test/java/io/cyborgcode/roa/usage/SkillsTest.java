@@ -33,18 +33,17 @@ class SkillsTest extends BaseQuest {
    @Test
    @Regression
    @Description(
-         "SCRUM-2-S01 / AC1: an empty skill name leaves the form correctable and all existing records unchanged.")
+         "SCRUM-2-S01 / AC1: empty name keeps form correctable, stores no submitted description, control unchanged.")
    @AuthenticateViaUi(credentials = AdminCredentials.class, type = OrangeUiLogin.class)
    @Journey(value = Preconditions.Data.CONTROL_SKILL, journeyData = @JourneyData(DataCreator.Data.SKILLS))
    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
-   void emptyName_preservesExistingSkills(Quest quest) {
+   void emptyName_rejectsCreationAndPreservesControl(Quest quest) {
       var scenario = retrieve(PRE_ARGUMENTS, DataCreator.SKILLS, SkillScenario.class);
       quest
             .use(RING_OF_SKILLS)
-            .snapshotExisting()
             .add(scenario.original().withName(""))
             .verifyMissingName(scenario.original())
-            .verifyExistingUnchanged()
+            .verifyControlUnchanged(scenario.control())
             .complete();
    }
 
@@ -56,10 +55,9 @@ class SkillsTest extends BaseQuest {
    @InterceptRequests(requestUrlSubStrings = RequestsInterceptor.Data.SKILLS)
    @Ripper(targets = DataCleaner.Data.OWNED_SKILLS)
    void createSkill_persistsSubmittedValues(Quest quest,
-      @Craft(model = DataCreator.Data.SKILLS) SkillScenario scenario) {
+         @Craft(model = DataCreator.Data.SKILLS) SkillScenario scenario) {
       quest
             .use(RING_OF_SKILLS)
-            .own(scenario)
             .add(scenario.original())
             .verifySuccess()
             .verifyCreationResponse(scenario.original())

@@ -8,8 +8,7 @@ package io.cyborgcode.roa.usage.db.extractors;
 public enum SkillPaths {
    ID("$[0].id"),
    NAME("$[0].name"),
-   DESCRIPTION("$[0].description"),
-   RECORDS("$");
+   DESCRIPTION("$[0].description");
 
    private final String path;
 

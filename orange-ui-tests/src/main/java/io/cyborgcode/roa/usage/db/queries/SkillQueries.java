@@ -13,10 +13,11 @@ public enum SkillQueries implements DbQuery<SkillQueries> {
    BY_NAME("SELECT id, name, description FROM ohrm_skill WHERE name = UNHEX('{name}') LIMIT 2"),
    BY_ID("SELECT id, name, description FROM ohrm_skill WHERE id = {id} LIMIT 2"),
    BY_DESCRIPTION("SELECT id FROM ohrm_skill WHERE description = UNHEX('{description}') LIMIT 2"),
-   BASELINE("SELECT id, SHA2(JSON_ARRAY(name, description), 256) AS fingerprint FROM ohrm_skill ORDER BY id LIMIT 501"),
    INSERT_SKILL("INSERT INTO ohrm_skill (name, description) VALUES (UNHEX('{name}'), UNHEX('{description}'))"),
-   DELETE_OWNED("DELETE FROM ohrm_skill WHERE name = UNHEX('{name}') OR description = UNHEX('{description}')"),
-   OWNED_REMAINDER("SELECT id FROM ohrm_skill WHERE name = UNHEX('{name}') "
+   DELETE_BY_ID("DELETE FROM ohrm_skill WHERE id = {id}"),
+   DELETE_OWNED("DELETE FROM ohrm_skill WHERE (UNHEX('{name}') <> '' AND name = UNHEX('{name}')) "
+         + "OR description = UNHEX('{description}')"),
+   OWNED_REMAINDER("SELECT id FROM ohrm_skill WHERE (UNHEX('{name}') <> '' AND name = UNHEX('{name}')) "
          + "OR description = UNHEX('{description}') LIMIT 2");
 
    private final String sql;

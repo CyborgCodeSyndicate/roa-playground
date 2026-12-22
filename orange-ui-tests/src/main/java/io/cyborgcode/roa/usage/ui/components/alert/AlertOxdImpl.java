@@ -7,6 +7,8 @@ import io.cyborgcode.roa.ui.selenium.smart.SmartWebElement;
 import io.cyborgcode.roa.usage.ui.components.OxdElements;
 import io.cyborgcode.roa.usage.ui.types.AlertFieldTypes;
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Implements OXD alert interactions.
@@ -37,6 +39,10 @@ public final class AlertOxdImpl extends OxdElements implements Alert {
 
    @Override
    public boolean isVisible(By locator) {
-      return findAll(null, locator).stream().anyMatch(SmartWebElement::isDisplayed);
+      try {
+         return driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(locator)) != null;
+      } catch (TimeoutException exception) {
+         return false;
+      }
    }
 }

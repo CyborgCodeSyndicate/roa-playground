@@ -76,16 +76,18 @@ implemented for the Skills tests. Select controls remain a skeleton.
 `SkillsTest` covers SCRUM-2's five scenarios using invocation-owned Skills fixtures,
 UI mutation-response capture and DB assertions. Run it with
 `mvn -B test -Pe2e,staging "-Dtest=SkillsTest"`. Cleanup is registered with `@Ripper`
-and verifies that each owned marker has no remaining rows. The empty-name case
-compares a bounded snapshot of every existing skill (up to 500 records); concurrent
-external edits can fail that preservation check.
+and verifies that captured identities and registered owned markers have no remaining
+rows. The empty-name case checks that the rejected submission produces no record
+with its unique description and that its control skill retains its original ID,
+name and description.
 
 The creator, cleaner and precondition enums delegate to their corresponding final
 function classes. SkillScenario and Screens live with UI models. SkillRow.Fields
 contains field mappings in a nested holder to avoid ROA row-field reflection,
 while Tables owns registration and readiness. DataCleanerFunctions uses the DB
-ring directly and shares fixture ownership and the observation lease through
-SkillFixtureScope.
+ring directly and reads registered mutation details and verified IDs from the
+invocation's Quest storage under SkillStorageKey entries. Journey and craft inputs
+remain in PRE_ARGUMENTS and ARGUMENTS.
 DB result-path enums live in `db/extractors`, and DB assertion helpers live in
 `db/assertions`.
 
@@ -94,10 +96,10 @@ and fixed parallelism/max-pool-size 5 with the existing JUnit configuration; thi
 leaves five slots of the shared approximate ten-test budget for other users.
 Coordinate other runners separately; this process cannot enforce their limits.
 Fixtures, quest storage, browser profiles and interception lists are per invocation.
-A fair read/write guard permits sibling mutation cases together, but makes the
-all-existing-skills snapshot/validation window exclusive until its cleanup ends.
-External processes are outside that guard. Every owned fixture still has registered
-cleanup, including failure paths. Basic authentication uses per-browser,
+The Skills checks are scoped to invocation-owned records, so parallel methods
+need no observation lock. Quest storage isolates bookkeeping only. The database
+and Spring beans can still be shared. Every owned fixture has registered cleanup,
+including failure paths. Basic authentication uses per-browser,
 origin-restricted request-stage Fetch callbacks, avoiding response-pausing conflicts
 with concurrent response capture. Global JUnit parallel settings are unchanged.
 
