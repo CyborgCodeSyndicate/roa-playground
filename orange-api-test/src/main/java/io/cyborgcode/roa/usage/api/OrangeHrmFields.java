@@ -5,6 +5,7 @@ public enum OrangeHrmFields {
     ID("data.id"),
     EMPLOYEE_NUMBER("data.empNumber"),
     LEAVE_TYPE("data.leaveType.id"),
+    ERROR_STATUS("error.status"),
     ERROR_MESSAGE("error.message"),
     INVALID_PARAMETER_KEYS("error.data.invalidParamKeys"),
     GRANTED_BALANCE("data.balance.entitled"),
@@ -20,12 +21,12 @@ public enum OrangeHrmFields {
     WORKWEEK_TUESDAY("data.tuesday"),
     WORKWEEK_WEDNESDAY("data.wednesday"),
     WORKWEEK_THURSDAY("data.thursday"),
-    FIRST_REQUEST_TYPE("data[0].leaveType.id"),
-    FIRST_REQUEST_EMPLOYEE("data[0].employee.empNumber"),
-    FIRST_REQUEST_START("data[0].dates.fromDate"),
-    FIRST_REQUEST_END("data[0].dates.toDate"),
-    FIRST_REQUEST_STATUS_IDS("data[0].leaveBreakdown.id"),
-    FIRST_REQUEST_STATUS_DAYS("data[0].leaveBreakdown[0].lengthDays");
+    LISTED_REQUEST_TYPE("data[%d].leaveType.id"),
+    LISTED_REQUEST_EMPLOYEE("data[%d].employee.empNumber"),
+    LISTED_REQUEST_START("data[%d].dates.fromDate"),
+    LISTED_REQUEST_END("data[%d].dates.toDate"),
+    LISTED_REQUEST_STATUS_IDS("data[%d].leaveBreakdown.id"),
+    LISTED_REQUEST_STATUS_DAYS("data[%d].leaveBreakdown[0].lengthDays");
 
     private final String path;
 
@@ -35,5 +36,9 @@ public enum OrangeHrmFields {
 
     public String path() {
         return path;
+    }
+
+    public String at(int index) {
+        return path.formatted(index);
     }
 }

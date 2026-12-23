@@ -6,6 +6,7 @@ public final class LeaveConstants {
     public static final String LEAVE_BALANCE_EXCEEDED = "Leave Balance Exceeded";
     public static final String NO_WORKING_DAYS_SELECTED = "Failed to Submit: No Working Days Selected";
     public static final String LEAVE_ACTION_NOT_ALLOWED = "Performed action not allowed";
+    public static final String UNAUTHORIZED = "Unauthorized";
     public static final String APPROVE_ACTION = "APPROVE";
     public static final String REJECT_ACTION = "REJECT";
     public static final String CANCEL_ACTION = "CANCEL";

@@ -47,6 +47,7 @@ import io.cyborgcode.roa.db.query.DbQuery;
 import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.framework.annotation.Ring;
 import io.cyborgcode.roa.framework.chain.FluentService;
+import io.cyborgcode.roa.usage.common.data.state.LeaveDates;
 import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
 import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import io.cyborgcode.roa.usage.db.LeaveDbFields;
@@ -54,6 +55,7 @@ import io.cyborgcode.roa.usage.db.queries.LeaveQueries;
 import io.cyborgcode.roa.validator.core.Assertion;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -92,7 +94,7 @@ public class LeavePersistenceService extends FluentService {
         return snapshot;
     }
 
-    void verifyScheduledReservation(LeaveScenario scenario, LeaveSnapshot baseline) {
+    LeaveSnapshot verifyScheduledReservation(LeaveScenario scenario, LeaveSnapshot baseline) {
         LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
         int days = scenario.expectedReservationDays();
         validateReservation(current, scenario, SCHEDULED, days);
@@ -101,6 +103,54 @@ public class LeavePersistenceService extends FluentService {
         Assertions.assertAll("Approval keeps the original reservation",
                 () -> Assertions.assertEquals(baseline.allocations(), current.allocations(), "Allocation rows"),
                 () -> Assertions.assertEquals(baseline.entitlements(), current.entitlements(), "Entitlement rows"));
+        return current;
+    }
+
+    LeaveSnapshot verifyScheduledPair(LeaveScenario scenario) {
+        LeaveSnapshot current = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+        requireRows(current.requests(), 2);
+        requireRows(current.days(), 2);
+        requireRows(current.allocations(), 2);
+        validateEntitlement(current, scenario, 2 * DAYS_PER_FULL_WORKDAY);
+        LeaveDates dates = scenario.getDates();
+        LocalDate additional = scenario.getAdditionalRequestDate();
+        validateReservation(forRequest(current, scenario.getRequestId()), scenario, scenario.getRequestId(), dates,
+                SCHEDULED, DAYS_PER_FULL_WORKDAY);
+        int additionalRequest = scenario.getAdditionalRequestId();
+        LeaveDates additionalDates = new LeaveDates(dates.periodStart(), dates.periodEnd(), additional, additional, List.of(additional));
+        validateReservation(forRequest(current, additionalRequest), scenario, additionalRequest, additionalDates,
+                SCHEDULED, DAYS_PER_FULL_WORKDAY);
+        verifyUnchangedRequests(scenario.getBaseline(), forRequest(current, scenario.getRequestId()));
+        return current;
+    }
+
+    void verifySelectedCancellation(LeaveScenario scenario) {
+        LeaveSnapshot before = scenario.getBaseline();
+        LeaveSnapshot after = snapshot(scenario.getEmployeeNumber(), scenario.getLeaveTypeId(), scenario.getEntitlementId());
+        validateEntitlement(after, scenario, DAYS_PER_FULL_WORKDAY);
+        verifyOriginalRequestAndDays(before, after);
+
+        LeaveSnapshot selected = forRequest(after, scenario.getRequestId());
+        requireRows(selected.allocations(), 0);
+        requireRows(after.allocations(), 1);
+        requireRows(selected.days(), 1);
+        Map<String, Object> cancelledDay = selected.days().get(0);
+        validateFields(cancelledDay, value(STATUS, CANCELLED));
+        Map<String, Object> originalDay = forRequest(before, scenario.getRequestId()).days().get(0);
+        Map<String, Object> unchangedFields = new HashMap<>(cancelledDay);
+        unchangedFields.put(STATUS.column(), originalDay.get(STATUS.column()));
+        Assertions.assertEquals(originalDay, unchangedFields, "Only the selected day's status changes");
+
+        int retained = scenario.getAdditionalRequestId();
+        verifyUnchangedRequests(forRequest(before, retained), forRequest(after, retained));
+    }
+
+    private static LeaveSnapshot forRequest(LeaveSnapshot snapshot, int requestId) {
+        var requests = snapshot.requests().stream().filter(row -> integer(row, ID) == requestId).toList();
+        var days = snapshot.days().stream().filter(row -> integer(row, REQUEST) == requestId).toList();
+        var dayIds = days.stream().map(row -> integer(row, ID)).collect(Collectors.toSet());
+        var allocations = snapshot.allocations().stream().filter(row -> dayIds.contains(integer(row, LEAVE_DAY))).toList();
+        return new LeaveSnapshot(requests, days, allocations, snapshot.entitlements());
     }
 
     LeaveSnapshot verifyReleasedReservation(LeaveScenario scenario, int expectedStatus) {
@@ -225,6 +275,11 @@ public class LeavePersistenceService extends FluentService {
                 value(REPORTING_MODE, DIRECT_REPORTING));
     }
 
+    /** Verifies the fixture employee has no supervisor or subordinate relationships. */
+    public void verifyNoReportingLinks(int employee) {
+        requireRows(reportingLinks(employee), 0);
+    }
+
     /** Handles a link that was never created as well as one created just before a failure. */
     public boolean hasReportingLink(int subordinate, int supervisor) {
         return reportingLinks(subordinate).stream().anyMatch(row -> integer(row, SUBORDINATE) == subordinate
@@ -287,15 +342,19 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private void validateReservation(LeaveSnapshot snapshot, LeaveScenario scenario, int dayStatus, int reservedDays) {
-        int request = scenario.getRequestId();
+        validateReservation(snapshot, scenario, scenario.getRequestId(), scenario.getDates(), dayStatus, reservedDays);
+    }
+
+    private void validateReservation(LeaveSnapshot snapshot, LeaveScenario scenario, int request, LeaveDates dates,
+                                     int dayStatus, int reservedDays) {
         int employee = scenario.getEmployeeNumber();
         int leaveType = scenario.getLeaveTypeId();
         requireRows(snapshot.requests(), 1);
         validateFields(snapshot.requests().get(0), value(ID, request), value(EMPLOYEE, employee), value(LEAVE_TYPE, leaveType));
 
-        String from = scenario.getDates().from().toString();
-        String to = scenario.getDates().to().toString();
-        List<String> expectedWorkingDates = scenario.getDates().workingDates().stream().map(LocalDate::toString).toList();
+        String from = dates.from().toString();
+        String to = dates.to().toString();
+        List<String> expectedWorkingDates = dates.workingDates().stream().map(LocalDate::toString).toList();
         List<Map<String, Object>> workingDays = snapshot.days().stream()
                 .filter(day -> expectedWorkingDates.contains(day.get(LEAVE_DATE.column()))).toList();
         requireRows(workingDays, expectedWorkingDates.size());

@@ -37,6 +37,7 @@ import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParamete
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.DIRECT_SUPERVISOR;
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_REPORT;
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_SUPERVISOR;
+import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.UNRELATED_EMPLOYEE;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
 import static org.apache.http.HttpStatus.SC_OK;
 
@@ -130,6 +131,34 @@ final class PreconditionFunctions {
                 .submitFullDayRequest().verifyPendingReservation();
     }
 
+    static void prepareEmployeeWithApprovedDay(SuperQuest quest, LeaveFixture fixture) {
+        approveFirstDay(quest, prepareEntitledEmployeeForWorkingDay(quest, fixture));
+    }
+
+    static void prepareEmployeeWithTwoApprovedDays(SuperQuest quest, LeaveFixture fixture) {
+        LeaveDates period = currentPeriod(quest);
+        List<LocalDate> days = futureFullWorkingDays(quest, period, 2);
+        LocalDate first = days.get(0);
+        LeaveService leave = prepareEntitledEmployee(quest, fixture,
+                new LeaveDates(period.periodStart(), period.periodEnd(), first, first, List.of(first)));
+        approveFirstDay(quest, leave);
+        leave.prepareAdditionalApprovedDay(days.get(1));
+    }
+
+    static void prepareUnrelatedEmployee(SuperQuest quest) {
+        LeaveService leave = quest.use(RING_OF_LEAVE);
+        TeamMember member = createTeamMember(quest, leave, UNRELATED_EMPLOYEE);
+        String password = createTeamAccount(quest, member);
+        quest.use(RING_OF_LEAVE_PERSISTENCE).verifyNoReportingLinks(member.getEmployee());
+        leave.signInTeamMember(UNRELATED_EMPLOYEE, password);
+    }
+
+    private static void approveFirstDay(SuperQuest quest, LeaveService leave) {
+        prepareSupervisor(quest, leave, DIRECT_SUPERVISOR, leave.scenario().getEmployeeNumber());
+        leave.submitFullDayRequest().verifyPendingReservation()
+                .approveAsDirectSupervisor().verifyScheduledWithOriginalReservation();
+    }
+
     static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeaveFixture fixture) {
         LeaveService leave = prepareEntitledEmployeeForWorkingDay(quest, fixture.employee());
         int employee = leave.scenario().getEmployeeNumber();
@@ -152,16 +181,21 @@ final class PreconditionFunctions {
 
     private static void prepareSupervisor(SuperQuest quest, LeaveService leave, TeamActor role, int subordinate) {
         TeamMember member = createTeamMember(quest, leave, role);
-        String password = DataCreatorFunctions.newEmployeePassword();
-        member.recordAccount(create(quest, POST_USER,
-                new User(member.getMarker(), password, true, ESS_ROLE, member.getEmployee()), ID));
+        String password = createTeamAccount(quest, member);
         quest.use(RING_OF_API).requestAndValidate(POST_SUPERVISOR.withPathParam(EMP_NUMBER, subordinate),
                 new Supervisor(member.getEmployee(), DIRECT_REPORTING), success());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyDirectSupervisor(subordinate, member.getEmployee());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyExclusiveReport(member.getEmployee(), subordinate);
-        leave.signInSupervisor(role, password);
+        leave.signInTeamMember(role, password);
         log.info("SCRUM-4 reporting fixture employee={} account={} directReport={}",
                 member.getEmployee(), member.getAccount(), subordinate);
+    }
+
+    private static String createTeamAccount(SuperQuest quest, TeamMember member) {
+        String password = DataCreatorFunctions.newEmployeePassword();
+        member.recordAccount(create(quest, POST_USER,
+                new User(member.getMarker(), password, true, ESS_ROLE, member.getEmployee()), ID));
+        return password;
     }
 
     private static void provision(SuperQuest quest, LeaveService leave, LeaveScenario scenario) {
@@ -187,24 +221,29 @@ final class PreconditionFunctions {
     }
 
     private static LeaveDates stagingCalendar(SuperQuest quest, boolean singleDay) {
-        LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
         LeaveDates period = currentPeriod(quest);
         LocalDate start = period.periodStart();
         LocalDate end = period.periodEnd();
-        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
-        if (!singleDay) {
-            verifyWorkweek(workweek);
-        }
-        Set<LocalDate> holidays = readHolidays(quest, start, end);
         if (singleDay) {
-            LocalDate earliest = earliestRequestDate(today, start);
-            LocalDate day = earliest.datesUntil(end.plusDays(1))
-                    .filter(date -> workweekDay(workweek, date) == FULL_WORKING_DAY)
-                    .filter(date -> !holidays.contains(date)).findFirst()
-                    .orElseThrow(() -> new IllegalStateException("Staging leave period has no future full working day"));
+            LocalDate day = futureFullWorkingDays(quest, period, 1).get(0);
             return new LeaveDates(start, end, day, day, List.of(day));
         }
-        return nextWorkingWeekend(today, start, end, holidays);
+        LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
+        verifyWorkweek(readCalendar(quest, GET_WORKWEEK));
+        return nextWorkingWeekend(today, start, end, readHolidays(quest, start, end));
+    }
+
+    private static List<LocalDate> futureFullWorkingDays(SuperQuest quest, LeaveDates period, int count) {
+        LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
+        LocalDate start = period.periodStart();
+        LocalDate end = period.periodEnd();
+        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
+        Set<LocalDate> holidays = readHolidays(quest, start, end);
+        List<LocalDate> days = start.datesUntil(end.plusDays(1))
+                .filter(date -> date.isAfter(today) && workweekDay(workweek, date) == FULL_WORKING_DAY)
+                .filter(date -> !holidays.contains(date)).limit(count).toList();
+        Assertions.assertEquals(count, days.size(), "Future full working days in the effective leave period");
+        return days;
     }
 
     private static Set<LocalDate> readHolidays(SuperQuest quest, LocalDate start, LocalDate end) {

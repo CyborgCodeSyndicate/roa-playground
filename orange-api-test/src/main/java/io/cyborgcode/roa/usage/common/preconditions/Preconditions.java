@@ -21,6 +21,11 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
             PreconditionFunctions.prepareEmployeeWithCurrentEntitlement(quest, (LeaveFixture) arguments[0])),
     EMPLOYEE_WITH_ONE_PENDING_DAY((quest, arguments) ->
             PreconditionFunctions.prepareEmployeeWithOnePendingDay(quest, (LeaveFixture) arguments[0])),
+    EMPLOYEE_WITH_APPROVED_DAY((quest, arguments) ->
+            PreconditionFunctions.prepareEmployeeWithApprovedDay(quest, (LeaveFixture) arguments[0])),
+    EMPLOYEE_WITH_TWO_APPROVED_DAYS((quest, arguments) ->
+            PreconditionFunctions.prepareEmployeeWithTwoApprovedDays(quest, (LeaveFixture) arguments[0])),
+    UNRELATED_EMPLOYEE((quest, arguments) -> PreconditionFunctions.prepareUnrelatedEmployee(quest)),
     SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE((quest, arguments) ->
             PreconditionFunctions.prepareSupervisedEmployeeWithPendingLeave(quest, (SupervisedLeaveFixture) arguments[0]));
 
@@ -32,6 +37,9 @@ public enum Preconditions implements PreQuestJourney<Preconditions> {
         public static final String EMPLOYEE_WITH_PENDING_LEAVE = "EMPLOYEE_WITH_PENDING_LEAVE";
         public static final String EMPLOYEE_WITH_CURRENT_ENTITLEMENT = "EMPLOYEE_WITH_CURRENT_ENTITLEMENT";
         public static final String EMPLOYEE_WITH_ONE_PENDING_DAY = "EMPLOYEE_WITH_ONE_PENDING_DAY";
+        public static final String EMPLOYEE_WITH_APPROVED_DAY = "EMPLOYEE_WITH_APPROVED_DAY";
+        public static final String EMPLOYEE_WITH_TWO_APPROVED_DAYS = "EMPLOYEE_WITH_TWO_APPROVED_DAYS";
+        public static final String UNRELATED_EMPLOYEE = "UNRELATED_EMPLOYEE";
         public static final String SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE = "SUPERVISED_EMPLOYEE_WITH_PENDING_LEAVE";
 
         private Data() {

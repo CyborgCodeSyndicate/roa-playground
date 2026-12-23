@@ -2,6 +2,7 @@ package io.cyborgcode.roa.usage.common.data.state;
 
 import io.cyborgcode.roa.usage.api.authentication.OrangeHrmSession;
 import io.cyborgcode.roa.usage.common.data.constants.TeamActor;
+import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Objects;
@@ -18,6 +19,8 @@ public final class LeaveScenario {
     private int leaveTypeId;
     private int entitlementId;
     private int requestId;
+    private int additionalRequestId;
+    private LocalDate additionalRequestDate;
     @Getter(AccessLevel.NONE)
     private final Map<TeamActor, TeamMember> team = new EnumMap<>(TeamActor.class);
     private LeaveSnapshot initialEntitlement;
@@ -52,6 +55,11 @@ public final class LeaveScenario {
 
     public void recordRequest(int requestId) {
         this.requestId = requestId;
+    }
+
+    public void recordAdditionalRequest(int requestId, LocalDate date) {
+        additionalRequestId = requestId;
+        additionalRequestDate = date;
     }
 
     public void recordInitialEntitlement(LeaveSnapshot snapshot) {

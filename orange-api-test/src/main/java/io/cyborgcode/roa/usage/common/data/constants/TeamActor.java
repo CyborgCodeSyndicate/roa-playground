@@ -4,7 +4,8 @@ package io.cyborgcode.roa.usage.common.data.constants;
 public enum TeamActor {
     DIRECT_SUPERVISOR("S"),
     OUTSIDE_SUPERVISOR("T"),
-    OUTSIDE_REPORT("U");
+    OUTSIDE_REPORT("U"),
+    UNRELATED_EMPLOYEE("V");
 
     private final String prefix;
 
