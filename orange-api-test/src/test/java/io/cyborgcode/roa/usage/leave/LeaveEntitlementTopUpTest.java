@@ -17,12 +17,9 @@ import io.cyborgcode.roa.usage.common.data.creator.DataCreator;
 import io.cyborgcode.roa.usage.common.preconditions.Preconditions;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.ExecutionMode;
 
 @API
 @DB
-@Execution(ExecutionMode.SAME_THREAD)
 class LeaveEntitlementTopUpTest extends BaseQuest {
     private static final int TOP_UP_DAYS = 2;
     private static final int NEGATIVE_TOP_UP_DAYS = -2;

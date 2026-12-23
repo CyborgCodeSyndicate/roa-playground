@@ -23,6 +23,8 @@
         <test.env></test.env>
         <logFileName>logs/log.log</logFileName>
         <extended.logging>false</extended.logging>
+        <surefire.forkCount>1</surefire.forkCount>
+        <junit.parallel.workers>4</junit.parallel.workers>
     </properties>
 
     <dependencies>
@@ -43,6 +45,22 @@
             <artifactId>lombok</artifactId>
         </dependency>
     </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <junit.jupiter.execution.parallel.config.strategy>fixed</junit.jupiter.execution.parallel.config.strategy>
+                        <junit.jupiter.execution.parallel.config.fixed.parallelism>${junit.parallel.workers}</junit.jupiter.execution.parallel.config.fixed.parallelism>
+                        <junit.jupiter.execution.parallel.config.fixed.max-pool-size>${junit.parallel.workers}</junit.jupiter.execution.parallel.config.fixed.max-pool-size>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <profiles>
         <profile>

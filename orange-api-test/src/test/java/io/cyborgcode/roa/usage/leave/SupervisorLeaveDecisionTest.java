@@ -18,12 +18,9 @@ import io.cyborgcode.roa.usage.common.data.creator.DataCreator;
 import io.cyborgcode.roa.usage.common.preconditions.Preconditions;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.ExecutionMode;
 
 @API
 @DB
-@Execution(ExecutionMode.SAME_THREAD)
 class SupervisorLeaveDecisionTest extends BaseQuest {
     @Test
     @Description("SCRUM-4 AC-1: A direct supervisor schedules the original request with its existing reservation.")

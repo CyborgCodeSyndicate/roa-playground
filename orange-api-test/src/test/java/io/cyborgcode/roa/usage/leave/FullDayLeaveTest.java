@@ -20,13 +20,9 @@ import io.cyborgcode.roa.usage.common.data.creator.DataCreator;
 import io.cyborgcode.roa.usage.common.preconditions.Preconditions;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.ExecutionMode;
 
 @API
 @DB
-// Keep this staging suite's fixture provisioning serial on the shared environment.
-@Execution(ExecutionMode.SAME_THREAD)
 class FullDayLeaveTest extends BaseQuest {
     @Test
     @Description("SCRUM-1 AC-1, MAN-02: A Friday-to-Monday full-day request reserves two working days while preserving the grant.")

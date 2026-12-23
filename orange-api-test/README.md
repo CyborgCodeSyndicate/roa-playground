@@ -18,6 +18,11 @@ mvn -q -B -f orange-api-test/pom.xml test-compile
 mvn -B -f orange-api-test/pom.xml test -Pe2e,staging
 ```
 
+Maven runs independent test methods concurrently in one Surefire fork with four
+JUnit workers by default. Set `-Djunit.parallel.workers=<count>` to change the
+worker count for a run. Document the shared resource or ordering constraint
+when a test must run serially.
+
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.
 
@@ -27,8 +32,9 @@ database uses the local SSH forward documented in [APP-KNOWLEDGE.md](APP-KNOWLED
 The suite creates a short-lived ESS employee, leave type and entitlement per test.
 Admin signs in through ROA for setup and cleanup. The journey signs in as the
 fixture employee in a separate session for employee operations.
-Read the `SCRUM-1 cleanup verified` lines in the Maven output for fixture IDs and
-the verified final states.
+For per-test cleanup evidence, use the scenario-tagged ROA log at `logs/log.log`
+by default. Match the `[scenario=Class.method]` tag on each `Leave cleanup verified`
+and `SCRUM-4 team cleanup verified` line to the test that owned the fixture.
 
 ## AI configuration
 

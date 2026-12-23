@@ -18,12 +18,9 @@ import io.cyborgcode.roa.usage.common.data.creator.DataCreator;
 import io.cyborgcode.roa.usage.common.preconditions.Preconditions;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.parallel.Execution;
-import org.junit.jupiter.api.parallel.ExecutionMode;
 
 @API
 @DB
-@Execution(ExecutionMode.SAME_THREAD)
 class ApprovedLeaveCancellationTest extends BaseQuest {
     @Test
     @Description("S-01: The owner cancels an approved future full day and recovers the reserved day.")
