@@ -76,9 +76,8 @@ public class LeavePersistenceService extends FluentService {
     }
 
     public LeavePersistenceService verifyMarkerAvailable(String marker) {
-        requireRows(markerRows(EMPLOYEE_BY_MARKER, marker), 0);
-        requireRows(markerRows(ACCOUNT_BY_MARKER, marker), 0);
-        requireRows(markerRows(LEAVE_TYPE_BY_MARKER, marker), 0);
+        verifyNoPersonRows(marker);
+        verifyNoRows(LEAVE_TYPE_BY_MARKER.withParam("marker", marker));
         return this;
     }
 
@@ -264,28 +263,31 @@ public class LeavePersistenceService extends FluentService {
 
     /** Checks the only reporting relationship recorded against the owned subordinate. */
     public void verifyDirectSupervisor(int subordinate, int supervisor) {
-        List<Map<String, Object>> links = reportingLinks(subordinate);
-        requireRows(links, 1);
-        validateFields(links.get(0), value(SUBORDINATE, subordinate), value(SUPERVISOR, supervisor),
-                value(REPORTING_MODE, DIRECT_REPORTING));
+        verifySingleReportingLink(subordinate, subordinate, supervisor);
     }
 
     /** Ensures the unrelated supervisor's only reporting link is to the owned decoy employee. */
     public void verifyExclusiveReport(int supervisor, int subordinate) {
-        List<Map<String, Object>> links = reportingLinks(supervisor);
-        requireRows(links, 1);
-        validateFields(links.get(0), value(SUBORDINATE, subordinate), value(SUPERVISOR, supervisor),
+        verifySingleReportingLink(supervisor, subordinate, supervisor);
+    }
+
+    private void verifySingleReportingLink(int employee, int subordinate, int supervisor) {
+        var database = quest.use(RING_OF_DB);
+        // Check the count first because extracting fields from a missing row throws.
+        database.queryAndValidate(reportingLinksQuery(employee), rowCount(IS, 1));
+        QueryResponse links = quest.getStorage().sub(DB).get(REPORTING_LINKS, QueryResponse.class);
+        database.validate(links, value(SUBORDINATE, subordinate), value(SUPERVISOR, supervisor),
                 value(REPORTING_MODE, DIRECT_REPORTING));
     }
 
     /** Verifies the fixture employee has no supervisor or subordinate relationships. */
     public void verifyNoReportingLinks(int employee) {
-        requireRows(reportingLinks(employee), 0);
+        verifyNoRows(reportingLinksQuery(employee));
     }
 
     /** Handles a link that was never created as well as one created just before a failure. */
     public boolean hasReportingLink(int subordinate, int supervisor) {
-        return reportingLinks(subordinate).stream().anyMatch(row -> integer(row, SUBORDINATE) == subordinate
+        return rows(reportingLinksQuery(subordinate)).stream().anyMatch(row -> integer(row, SUBORDINATE) == subordinate
                 && integer(row, SUPERVISOR) == supervisor && integer(row, REPORTING_MODE) == DIRECT_REPORTING);
     }
 
@@ -301,15 +303,23 @@ public class LeavePersistenceService extends FluentService {
     }
 
     public void verifyPersonRemoved(String marker, int employee) {
-        requireRows(markerRows(EMPLOYEE_BY_MARKER, marker), 0);
-        requireRows(markerRows(ACCOUNT_BY_MARKER, marker), 0);
+        verifyNoPersonRows(marker);
         if (employee > 0) {
-            requireRows(reportingLinks(employee), 0);
+            verifyNoReportingLinks(employee);
         }
     }
 
-    private List<Map<String, Object>> reportingLinks(int employee) {
-        return rows(REPORTING_LINKS.withParam("employee", employee));
+    private static DbQuery<LeaveQueries> reportingLinksQuery(int employee) {
+        return REPORTING_LINKS.withParam("employee", employee);
+    }
+
+    private void verifyNoPersonRows(String marker) {
+        verifyNoRows(EMPLOYEE_BY_MARKER.withParam("marker", marker));
+        verifyNoRows(ACCOUNT_BY_MARKER.withParam("marker", marker));
+    }
+
+    private void verifyNoRows(DbQuery<LeaveQueries> query) {
+        quest.use(RING_OF_DB).queryAndValidate(query, rowCount(IS, 0));
     }
 
     public LeavePersistenceService verifyCleanup(String marker, OwnedLeaveFixtures owned) {
@@ -411,13 +421,9 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private Map<String, Object> markerRow(LeaveQueries lookup, String marker) {
-        List<Map<String, Object>> rows = markerRows(lookup, marker);
+        List<Map<String, Object>> rows = rows(lookup.withParam("marker", marker));
         validateRowCount(rows, LESS_THAN, DUPLICATE_FIXTURE_COUNT);
         return rows.isEmpty() ? Map.of() : rows.get(0);
-    }
-
-    private List<Map<String, Object>> markerRows(LeaveQueries lookup, String marker) {
-        return rows(lookup.withParam("marker", marker));
     }
 
     private List<Map<String, Object>> rows(DbQuery<LeaveQueries> query) {
@@ -430,8 +436,11 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private void validateRowCount(List<Map<String, Object>> rows, AssertionTypes comparison, int expected) {
-        quest.use(RING_OF_DB).validate(new QueryResponse(rows),
-                Assertion.builder().target(NUMBER_ROWS).key("numRows").type(comparison).expected(expected).build());
+        quest.use(RING_OF_DB).validate(new QueryResponse(rows), rowCount(comparison, expected));
+    }
+
+    private static Assertion rowCount(AssertionTypes comparison, int expected) {
+        return Assertion.builder().target(NUMBER_ROWS).key("numRows").type(comparison).expected(expected).soft(false).build();
     }
 
     private void validateFields(Map<String, Object> row, Assertion... assertions) {
