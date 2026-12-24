@@ -18,8 +18,8 @@ import java.util.function.Consumer;
  * <p>Each enum constant defines a specific input field with its Selenium {@link By} locator,
  * component type (see {@link InputComponentType}), and optional before/after synchronization hooks.
  *
- * <p>Locators rely on field names and page structure, never on label text: the environment shows
- * translation keys instead of English labels after the first page (see {@code app-knowledge.yaml}).
+ * <p>Locators rely on field names and page structure, never on label text: OrangeHRM can show
+ * translation keys instead of English labels (see {@code app.ui_text_note} in {@code app-knowledge.yaml}).
  *
  * <pre>{@code
  * quest

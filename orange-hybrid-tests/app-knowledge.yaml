@@ -13,6 +13,15 @@ app:
     OrangeHRM's own "oxd" Vue components (inputs, selects, autocompletes, div-based tables, toasts,
     confirmation dialogs); there is no shadow DOM.
     The whole site sits behind an HTTP Basic Authentication gate in front of the application login.
+  ui_text_note: >
+    Labels, placeholders and titles are translated in the browser from /core/i18n/messages. When that
+    request answers 304, the page shows the translation keys instead of English (general.employee_id,
+    general.job_category, general.type_description_here, general.required). Seen 2026-12-16 on the login
+    page loaded a second time (15 of 24 loads with 8 parallel browsers, every one with a 304; 0 of 72
+    first loads) and 2026-12-24 on every page after the login in one browser (Add Employee, Personal
+    Details, Job, Add Job Title), while the login page showed English. A locator therefore never relies on
+    label or placeholder text, even where a field (Employee Id, Job Category) has no id, name or aria
+    attribute.
   paths_note: "Every UI path below is relative to base_url; every API path is relative to base_url + /api/v2"
 
 # -------------------------------------------------

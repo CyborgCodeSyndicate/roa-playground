@@ -9,8 +9,7 @@ import java.util.List;
  *
  * <p>Constants are grouped in nested classes by application area, keeping expected texts in one
  * place instead of repeating literals in individual test classes. Only texts the application shows
- * in English are kept here; see the "untranslated_labels_after_first_page" known issue in
- * {@code app-knowledge.yaml}.
+ * in English are kept here; see {@code app.ui_text_note} in {@code app-knowledge.yaml}.
  *
  * @author Cyborg Code Syndicate 💍👨💻
  */
