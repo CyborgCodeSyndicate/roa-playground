@@ -6,6 +6,7 @@ import io.cyborgcode.roa.ui.selenium.InputUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.usage.ui.functions.ContextConsumer;
 import io.cyborgcode.roa.usage.ui.functions.SharedUi;
+import io.cyborgcode.roa.usage.ui.functions.SharedUiFunctions;
 import io.cyborgcode.roa.usage.ui.types.InputFieldTypes;
 import org.openqa.selenium.By;
 
@@ -43,7 +44,9 @@ public enum InputFields implements InputUiElement {
    DETAILS_EMPLOYEE_ID_FIELD(By.cssSelector(
          "form.oxd-form > .oxd-form-row:nth-child(3) > .oxd-grid-3:nth-child(1) > .oxd-grid-item:nth-child(1) input"),
          InputFieldTypes.OXD_INPUT_TYPE,
-         SharedUi.WAIT_FOR_EMPLOYEE_FORM_LOADED),
+         InputFields::waitForEmployeeRecord,
+         smartWebDriver -> {
+         }),
    JOB_TITLE_FIELD(By.cssSelector("form.oxd-form > .oxd-form-row:nth-child(1) input.oxd-input"),
          InputFieldTypes.OXD_INPUT_TYPE,
          SharedUi.WAIT_FOR_PRESENCE),
@@ -116,6 +119,13 @@ public enum InputFields implements InputUiElement {
    @Override
    public Consumer<SmartWebDriver> after() {
       return after;
+   }
+
+   /**
+    * Waits until an employee's details form has received the employee record (the first name is filled).
+    */
+   static void waitForEmployeeRecord(SmartWebDriver driver) {
+      SharedUiFunctions.waitToHaveValue(driver, FIRST_NAME_FIELD.locator());
    }
 
 }

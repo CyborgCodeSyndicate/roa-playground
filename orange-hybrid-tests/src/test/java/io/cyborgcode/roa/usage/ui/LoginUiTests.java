@@ -41,8 +41,8 @@ class LoginUiTests extends BaseQuest {
             .insertion().insertData(user)
             .button().click(ButtonFields.LOGIN_BUTTON)
             .alert().validateIsVisible(AlertFields.LOGIN_ERROR_ALERT)
-            .alert().validateValue(AlertFields.LOGIN_ERROR_ALERT, INVALID_CREDENTIALS)
-            .button().validateIsVisible(ButtonFields.LOGIN_BUTTON)
+            .alert().validateValue(AlertFields.LOGIN_ERROR_ALERT, INVALID_CREDENTIALS, true)
+            .button().validateIsVisible(ButtonFields.LOGIN_BUTTON, true)
             .complete();
    }
 

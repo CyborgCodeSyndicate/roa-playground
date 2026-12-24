@@ -32,7 +32,6 @@ public final class SharedUiFunctions {
 
    private static final By TABLE_LOADER = By.cssSelector(".oxd-table-loader");
    private static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
-   private static final By EMPLOYEE_FIRST_NAME = By.name("firstName");
    private static final Duration LOADER_APPEARANCE_TIMEOUT = Duration.ofSeconds(2);
 
    private SharedUiFunctions() {
@@ -76,15 +75,6 @@ public final class SharedUiFunctions {
     */
    public static void waitForTableLoaded(SmartWebDriver smartWebDriver) {
       smartWebDriver.getWait().until(noneVisible(TABLE_LOADER));
-   }
-
-   /**
-    * Waits until an employee's details form has received the employee record (the first name is filled).
-    *
-    * @param smartWebDriver The SmartWebDriver instance.
-    */
-   public static void waitForEmployeeFormLoaded(SmartWebDriver smartWebDriver) {
-      waitToHaveValue(smartWebDriver, EMPLOYEE_FIRST_NAME);
    }
 
    /**

@@ -26,8 +26,7 @@ public enum SharedUi implements ContextConsumer {
    WAIT_FOR_PRESENCE(SharedUiFunctions::waitForPresence),
    WAIT_TO_BE_CLICKABLE(SharedUiFunctions::waitToBeClickable),
    WAIT_TO_HAVE_VALUE(SharedUiFunctions::waitToHaveValue),
-   WAIT_FOR_TABLE_LOADED((driver, by) -> SharedUiFunctions.waitForTableLoaded(driver)),
-   WAIT_FOR_EMPLOYEE_FORM_LOADED((driver, by) -> SharedUiFunctions.waitForEmployeeFormLoaded(driver));
+   WAIT_FOR_TABLE_LOADED((driver, by) -> SharedUiFunctions.waitForTableLoaded(driver));
 
    private final BiConsumer<SmartWebDriver, By> function;
 

@@ -45,7 +45,7 @@ public class AppUiLogin extends BaseLoginClient {
 
    @Override
    protected By successfulLoginElementLocator() {
-      return By.cssSelector(".oxd-userdropdown-tab");
+      return ButtonFields.USER_MENU.locator();
    }
 
 }

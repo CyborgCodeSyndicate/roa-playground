@@ -126,7 +126,7 @@ public enum ButtonFields implements ButtonUiElement {
 
    private static void waitForEmployeeDetails(SmartWebDriver driver) {
       SharedUiFunctions.waitForUrlToContain(driver, EMPLOYEE_DETAILS_PATH);
-      SharedUiFunctions.waitForEmployeeFormLoaded(driver);
+      InputFields.waitForEmployeeRecord(driver);
    }
 
    private static void waitForJobTitleList(SmartWebDriver driver) {
