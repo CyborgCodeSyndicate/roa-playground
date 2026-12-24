@@ -1,14 +1,10 @@
 package io.cyborgcode.roa.usage.db.hooks;
 
-import io.cyborgcode.roa.db.query.QueryResponse;
 import io.cyborgcode.roa.db.service.DatabaseService;
-import io.cyborgcode.roa.usage.common.data.test_data.Data;
 
 import java.util.Map;
 
 import static io.cyborgcode.roa.usage.common.data.constants.TestConstants.Db.NAME_COLUMN;
-import static io.cyborgcode.roa.usage.db.queries.AppQueries.Params.USERNAME;
-import static io.cyborgcode.roa.usage.db.queries.AppQueries.QUERY_USER_WITH_EMPLOYEE;
 import static io.cyborgcode.roa.usage.db.queries.AppQueries.QUERY_JOB_CATEGORIES;
 
 /**
@@ -22,19 +18,6 @@ import static io.cyborgcode.roa.usage.db.queries.AppQueries.QUERY_JOB_CATEGORIES
 public final class DbHookFunctions {
 
    private DbHookFunctions() {
-   }
-
-   /**
-    * Loads the seeded ESS user ({@code seed.user.username}) with its status and its employee's names, and
-    * stores the {@link QueryResponse} under {@link DbHookFlows.Data#SEED_USER_KEY}.
-    *
-    * @param service the database service of the hook
-    * @param storage the hook storage shared with the test class
-    */
-   public static void loadSeedUser(DatabaseService service, Map<Object, Object> storage) {
-      QueryResponse seedUser = service.query(
-            QUERY_USER_WITH_EMPLOYEE.withParam(USERNAME, Data.testData().seedUserUsername()));
-      storage.put(DbHookFlows.Data.SEED_USER_KEY, seedUser);
    }
 
    /**

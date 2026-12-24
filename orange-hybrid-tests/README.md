@@ -25,7 +25,7 @@ OrangeHRM 5.9.1 on the team's staging deployment. 13 tests, all tagged
 | `api/EmployeeApiTests` | Adding employees, a missing first name, an Employee Id already in use, a search by Employee Id | `@AuthenticateViaApi`, request DTOs, status, header and body assertions, `Late` craft, `@StaticTestData` |
 | `api/JobTitleApiTests` | A deleted job title is no longer listed | API `@Journey`, stored responses, `request` + `validate` lambda with an `AssertionMessages` message |
 | `db/EmployeeDbTests` | A new employee is kept in the employee records | API and database ring in one quest |
-| `db/UserAccountDbTests` | The supervisor's account is active and belongs to an employee | `@DbHook` storage, database assertions |
+| `db/JobTitleDbTests` | A deleted job title stays on record, marked as deleted | API `@Journey` with a database check, boolean column assertion |
 | `e2e/HiringE2ETests` | A new hire added in the UI can be found and is kept in the records | UI, API with the browser session, and database in one quest |
 
 The UI ring offers five component families (input, button, select, link,

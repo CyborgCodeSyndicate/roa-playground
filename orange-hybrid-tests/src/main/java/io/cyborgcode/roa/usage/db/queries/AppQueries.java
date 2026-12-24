@@ -14,7 +14,7 @@ import io.cyborgcode.roa.db.query.DbQuery;
  *
  * <ul>
  *   <li>{@code hs_hr_employee} — employees ({@code employee_id} is the visible Employee Id)
- *   <li>{@code ohrm_user} — system users, linked to an employee through {@code emp_number}
+ *   <li>{@code ohrm_job_title} — job titles; a deleted one keeps its row with {@code is_deleted} set
  *   <li>{@code ohrm_job_category} — the job categories an employee's Job page offers; OrangeHRM installs them
  * </ul>
  *
@@ -25,14 +25,13 @@ import io.cyborgcode.roa.db.query.DbQuery;
 public enum AppQueries implements DbQuery<AppQueries> {
    QUERY_EMPLOYEE_BY_EMPLOYEE_ID("SELECT emp_number, employee_id, emp_firstname, emp_lastname FROM hs_hr_employee "
          + "WHERE employee_id = '{employeeId}'"),
-   QUERY_USER_WITH_EMPLOYEE("SELECT u.user_name, u.status, e.emp_firstname, e.emp_lastname FROM ohrm_user u "
-         + "JOIN hs_hr_employee e ON e.emp_number = u.emp_number WHERE u.user_name = '{username}' AND u.deleted = 0"),
+   QUERY_JOB_TITLE_BY_ID("SELECT id, job_title, is_deleted FROM ohrm_job_title WHERE id = {jobTitleId}"),
    QUERY_JOB_CATEGORIES("SELECT id, name FROM ohrm_job_category");
 
    public static final class Params {
 
       public static final String EMPLOYEE_ID = "employeeId";
-      public static final String USERNAME = "username";
+      public static final String JOB_TITLE_ID = "jobTitleId";
 
       private Params() {
       }

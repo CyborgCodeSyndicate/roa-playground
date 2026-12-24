@@ -23,8 +23,8 @@ public enum DbResponsesJsonPaths {
    EMPLOYEE_NUMBER("$[%d].emp_number"),
    EMPLOYEE_FIRST_NAME("$[%d].emp_firstname"),
    EMPLOYEE_LAST_NAME("$[%d].emp_lastname"),
-   USER_NAME("$[%d].user_name"),
-   USER_STATUS("$[%d].status");
+   JOB_TITLE_NAME("$[%d].job_title"),
+   JOB_TITLE_DELETED("$[%d].is_deleted");
 
    private final String jsonPath;
 

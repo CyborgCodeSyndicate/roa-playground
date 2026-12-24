@@ -47,9 +47,6 @@ public interface DataProperties extends PropertyConfig {
    @Key("seed.employee.last.name")
    String seedEmployeeLastName();
 
-   @Key("seed.user.username")
-   String seedUserUsername();
-
    @Key("job.title.name")
    String jobTitleName();
 
