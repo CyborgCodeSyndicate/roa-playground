@@ -44,7 +44,10 @@ import static io.cyborgcode.roa.usage.common.data.constants.OrangeHrmApiParamete
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.DIRECT_SUPERVISOR;
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.OUTSIDE_SUPERVISOR;
 import static io.cyborgcode.roa.usage.common.data.constants.TeamActor.UNRELATED_EMPLOYEE;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.CONTAINS_ALL;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.EMPTY;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.LENGTH;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_FORBIDDEN;
 import static org.apache.http.HttpStatus.SC_OK;
@@ -102,10 +105,8 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService rejectEntitlementAdjustment(int days) {
-        quest.use(RING_OF_API).requestAndValidate(POST_ENTITLEMENT, entitlementAdjustment(days), status(SC_UNPROCESSABLE_ENTITY));
-        Assertions.assertEquals(List.of(ENTITLEMENT),
-                response(POST_ENTITLEMENT).jsonPath().getList(INVALID_PARAMETER_KEYS.path(), String.class),
-                "The adjustment amount is the only invalid parameter");
+        quest.use(RING_OF_API).requestAndValidate(POST_ENTITLEMENT, entitlementAdjustment(days),
+                status(SC_UNPROCESSABLE_ENTITY), field(INVALID_PARAMETER_KEYS, List.of(ENTITLEMENT)));
         return this;
     }
 
@@ -145,7 +146,7 @@ public class LeaveService extends FluentService {
         int leaveType = scenario().getLeaveTypeId();
         quest.use(RING_OF_API).requestAndValidate(asEmployee(POST_LEAVE_REQUEST),
                 LeaveRequest.fullDay(leaveType, from, to), status(SC_OK), field(LEAVE_TYPE, leaveType));
-        return OrangeHrmResponseExtractors.positiveId(response(POST_LEAVE_REQUEST), ID);
+        return OrangeHrmResponseExtractors.positiveId(quest, response(POST_LEAVE_REQUEST), ID);
     }
 
     /** Verifies the expected pending reservation and retains its rows for later comparisons. */
@@ -366,50 +367,54 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService validateEmptyListing() {
-        JsonPath myLeave = myLeave();
-        Assertions.assertEquals(0, myLeave.getInt(TOTAL.path()), "My Leave Requests has no owned requests");
-        Assertions.assertTrue(myLeave.getList(ID.path()).isEmpty(), "My Leave Requests returns no owned IDs");
+        myLeave(status(SC_OK), field(TOTAL, 0),
+                Assertion.builder().target(BODY).key(ID.path()).type(EMPTY).expected(true).build());
         return this;
     }
 
     private LeaveService validateListing(int expectedStatus) {
         LeaveScenario scenario = scenario();
-        JsonPath myLeave = myLeave();
+        Response myLeave = myLeave(status(SC_OK), field(TOTAL, 1), field(ID, List.of(scenario.getRequestId())));
         LeaveDates dates = scenario.getDates();
-        Assertions.assertEquals(1, myLeave.getInt(TOTAL.path()), "Exactly one owned request");
-        Assertions.assertEquals(List.of(scenario.getRequestId()), myLeave.getList(ID.path(), Integer.class),
-                "Only the original request ID");
         validateListedRequest(myLeave, 0, dates.from(), dates.to(), expectedStatus, scenario.expectedReservationDays());
         return this;
     }
 
     private void validatePairListing(int selectedStatus) {
         LeaveScenario scenario = scenario();
-        JsonPath myLeave = myLeave();
-        List<Integer> ids = myLeave.getList(ID.path(), Integer.class);
-        Assertions.assertEquals(2, myLeave.getInt(TOTAL.path()), "Exactly two owned requests");
-        Assertions.assertEquals(2, ids.size(), "Exactly two returned request IDs");
+        List<Integer> originalIds = List.of(scenario.getRequestId(), scenario.getAdditionalRequestId());
+        Response myLeave = myLeave(status(SC_OK), field(TOTAL, originalIds.size()),
+                Assertion.builder().target(BODY).key(ID.path()).type(LENGTH).expected(originalIds.size()).build(),
+                Assertion.builder().target(BODY).key(ID.path()).type(CONTAINS_ALL).expected(originalIds).build());
+        List<Integer> ids = myLeave.jsonPath().getList(ID.path(), Integer.class);
         int selected = ids.indexOf(scenario.getRequestId());
         int retained = ids.indexOf(scenario.getAdditionalRequestId());
-        Assertions.assertTrue(selected >= 0 && retained >= 0 && selected != retained, "Both original request IDs remain");
+        Assertions.assertTrue(selected != retained, "The two original requests have distinct IDs");
         LocalDate date = scenario.getDates().from();
         LocalDate additionalDate = scenario.getAdditionalRequestDate();
         validateListedRequest(myLeave, selected, date, date, selectedStatus, DAYS_PER_FULL_WORKDAY);
         validateListedRequest(myLeave, retained, additionalDate, additionalDate, SCHEDULED, DAYS_PER_FULL_WORKDAY);
     }
 
-    private void validateListedRequest(JsonPath myLeave, int index, LocalDate from, LocalDate to,
+    private void validateListedRequest(Response myLeave, int index, LocalDate from, LocalDate to,
                                        int expectedStatus, int days) {
         LeaveScenario scenario = scenario();
-        String listingEnd = from.equals(to) ? null : to.toString();
+        JsonPath listing = myLeave.jsonPath();
+        String endPath = LISTED_REQUEST_END.at(index);
         Assertions.assertAll("My Leave request at index " + index,
-                () -> Assertions.assertEquals(scenario.getLeaveTypeId(), myLeave.getInt(LISTED_REQUEST_TYPE.at(index)), "List leave type"),
-                () -> Assertions.assertEquals(scenario.getEmployeeNumber(), myLeave.getInt(LISTED_REQUEST_EMPLOYEE.at(index)), "List employee"),
-                () -> Assertions.assertEquals(from.toString(), myLeave.getString(LISTED_REQUEST_START.at(index)), "List first date"),
-                () -> Assertions.assertEquals(listingEnd, myLeave.getString(LISTED_REQUEST_END.at(index)), "List last date"),
-                () -> Assertions.assertEquals(List.of(expectedStatus),
-                        myLeave.getList(LISTED_REQUEST_STATUS_IDS.at(index), Integer.class), "Only the expected status is shown"),
-                () -> LeavePersistenceService.assertDays(days, myLeave.get(LISTED_REQUEST_STATUS_DAYS.at(index)), "Listed days"));
+                () -> OrangeHrmResponseExtractors.validateField(quest, myLeave, LISTED_REQUEST_TYPE.at(index), scenario.getLeaveTypeId()),
+                () -> OrangeHrmResponseExtractors.validateField(quest, myLeave, LISTED_REQUEST_EMPLOYEE.at(index), scenario.getEmployeeNumber()),
+                () -> OrangeHrmResponseExtractors.validateField(quest, myLeave, LISTED_REQUEST_START.at(index), from.toString()),
+                () -> {
+                    // The API validator rejects null values before IS_NULL can evaluate them.
+                    if (from.equals(to)) {
+                        Assertions.assertNull(listing.get(endPath), "Single-day request has no end date at " + endPath);
+                    } else {
+                        OrangeHrmResponseExtractors.validateField(quest, myLeave, endPath, to.toString());
+                    }
+                },
+                () -> OrangeHrmResponseExtractors.validateField(quest, myLeave, LISTED_REQUEST_STATUS_IDS.at(index), List.of(expectedStatus)),
+                () -> LeavePersistenceService.assertDays(days, listing.get(LISTED_REQUEST_STATUS_DAYS.at(index)), "Listed days"));
     }
 
     private void rejectRequest(LocalDate from, LocalDate to, String expectedMessage) {
@@ -418,14 +423,14 @@ public class LeaveService extends FluentService {
                 status(SC_BAD_REQUEST), field(ERROR_MESSAGE, expectedMessage));
     }
 
-    private JsonPath myLeave() {
+    private Response myLeave(Assertion... assertions) {
         LeaveScenario scenario = scenario();
         LeaveDates dates = scenario.getDates();
         var listing = GET_MY_LEAVE_REQUESTS.withQueryParam(LEAVE_TYPE_ID, scenario.getLeaveTypeId())
                 .withQueryParam(FROM_DATE, dates.periodStart().toString())
                 .withQueryParam(TO_DATE, dates.periodEnd().toString());
-        quest.use(RING_OF_API).requestAndValidate(asEmployee(listing), status(SC_OK));
-        return response(GET_MY_LEAVE_REQUESTS).jsonPath();
+        quest.use(RING_OF_API).requestAndValidate(asEmployee(listing), assertions);
+        return response(GET_MY_LEAVE_REQUESTS);
     }
 
     private Endpoint<OrangeHrmEndpoints> asEmployee(Endpoint<OrangeHrmEndpoints> endpoint) {

@@ -42,6 +42,7 @@ import static io.cyborgcode.roa.usage.db.queries.LeaveQueries.OWNED_REQUESTS;
 import static io.cyborgcode.roa.usage.db.queries.LeaveQueries.REPORTING_LINKS;
 import static io.cyborgcode.roa.usage.db.queries.LeaveQueries.SERVER_DATE;
 import static io.cyborgcode.roa.validator.core.AssertionTypes.IS;
+import static io.cyborgcode.roa.validator.core.AssertionTypes.LESS_THAN;
 
 import io.cyborgcode.roa.db.query.DbQuery;
 import io.cyborgcode.roa.db.query.QueryResponse;
@@ -53,6 +54,7 @@ import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import io.cyborgcode.roa.usage.db.LeaveDbFields;
 import io.cyborgcode.roa.usage.db.queries.LeaveQueries;
 import io.cyborgcode.roa.validator.core.Assertion;
+import io.cyborgcode.roa.validator.core.AssertionTypes;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -67,6 +69,7 @@ import org.junit.jupiter.api.Assertions;
 public class LeavePersistenceService extends FluentService {
     private static final int GRANTED_SCALE = 15;
     private static final int USED_SCALE = 4;
+    private static final int DUPLICATE_FIXTURE_COUNT = 2;
 
     public LocalDate serverDate() {
         return LocalDate.parse(rows(SERVER_DATE).get(0).get(CALENDAR_DATE.column()).toString());
@@ -408,7 +411,9 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private Map<String, Object> markerRow(LeaveQueries lookup, String marker) {
-        return soleRow(markerRows(lookup, marker));
+        List<Map<String, Object>> rows = markerRows(lookup, marker);
+        validateRowCount(rows, LESS_THAN, DUPLICATE_FIXTURE_COUNT);
+        return rows.isEmpty() ? Map.of() : rows.get(0);
     }
 
     private List<Map<String, Object>> markerRows(LeaveQueries lookup, String marker) {
@@ -421,8 +426,12 @@ public class LeavePersistenceService extends FluentService {
     }
 
     private void requireRows(List<Map<String, Object>> rows, int count) {
+        validateRowCount(rows, IS, count);
+    }
+
+    private void validateRowCount(List<Map<String, Object>> rows, AssertionTypes comparison, int expected) {
         quest.use(RING_OF_DB).validate(new QueryResponse(rows),
-                Assertion.builder().target(NUMBER_ROWS).key("numRows").type(IS).expected(count).build());
+                Assertion.builder().target(NUMBER_ROWS).key("numRows").type(comparison).expected(expected).build());
     }
 
     private void validateFields(Map<String, Object> row, Assertion... assertions) {
@@ -439,20 +448,14 @@ public class LeavePersistenceService extends FluentService {
         return !row.isEmpty() && integer(row, DELETED) == ACTIVE_FLAG;
     }
 
-    private static Map<String, Object> soleRow(List<Map<String, Object>> rows) {
-        Assertions.assertTrue(rows.size() <= 1, "A fixture key identifies at most one record");
-        return rows.isEmpty() ? Map.of() : rows.get(0);
-    }
-
-    private static int confirmedId(int recordedId, Map<String, Object> row, LeaveDbFields idColumn) {
+    private int confirmedId(int recordedId, Map<String, Object> row, LeaveDbFields idColumn) {
         if (row.isEmpty()) {
             return 0;
         }
-        int storedId = integer(row, idColumn);
         if (recordedId > 0) {
-            Assertions.assertEquals(recordedId, storedId, "Recovered fixture key matches the recorded API identity");
+            validateFields(row, value(idColumn, recordedId));
         }
-        return storedId;
+        return integer(row, idColumn);
     }
 
     private static Assertion value(LeaveDbFields column, Object expected) {

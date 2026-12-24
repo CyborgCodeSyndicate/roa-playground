@@ -93,7 +93,7 @@ final class PreconditionFunctions {
 
     static void prepareEntitledEmployeeForNonWorkingRange(SuperQuest quest, LeaveFixture fixture) {
         LeaveDates period = currentPeriod(quest);
-        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
+        JsonPath workweek = readCalendar(quest, GET_WORKWEEK).jsonPath();
         LocalDate start = period.periodStart();
         LocalDate end = period.periodEnd();
         Set<LocalDate> holidays = readHolidays(quest, start, end);
@@ -215,7 +215,7 @@ final class PreconditionFunctions {
     private static int create(SuperQuest quest, OrangeHrmEndpoints operation, Object body, OrangeHrmFields identity) {
         quest.use(RING_OF_API).requestAndValidate(operation, body, success());
         Response response = quest.getStorage().sub(API).get(operation, Response.class);
-        return OrangeHrmResponseExtractors.positiveId(response, identity);
+        return OrangeHrmResponseExtractors.positiveId(quest, response, identity);
     }
 
     private static LeaveDates stagingCalendar(SuperQuest quest, boolean singleDay) {
@@ -227,7 +227,7 @@ final class PreconditionFunctions {
             return new LeaveDates(start, end, day, day, List.of(day));
         }
         LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
-        verifyWorkweek(readCalendar(quest, GET_WORKWEEK));
+        verifyWorkweek(quest);
         return nextWorkingWeekend(today, start, end, readHolidays(quest, start, end));
     }
 
@@ -235,7 +235,7 @@ final class PreconditionFunctions {
         LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
         LocalDate start = period.periodStart();
         LocalDate end = period.periodEnd();
-        JsonPath workweek = readCalendar(quest, GET_WORKWEEK);
+        JsonPath workweek = readCalendar(quest, GET_WORKWEEK).jsonPath();
         Set<LocalDate> holidays = readHolidays(quest, start, end);
         List<LocalDate> days = start.datesUntil(end.plusDays(1))
                 .filter(date -> date.isAfter(today) && workweekDay(workweek, date) == FULL_WORKING_DAY)
@@ -246,14 +246,14 @@ final class PreconditionFunctions {
 
     private static Set<LocalDate> readHolidays(SuperQuest quest, LocalDate start, LocalDate end) {
         JsonPath holidayList = readCalendar(quest, GET_HOLIDAYS.withQueryParam(FROM_DATE, start.toString())
-                .withQueryParam(TO_DATE, end.toString()).withQueryParam(LIMIT, CALENDAR_PAGE_SIZE));
+                .withQueryParam(TO_DATE, end.toString()).withQueryParam(LIMIT, CALENDAR_PAGE_SIZE)).jsonPath();
         List<String> returnedDates = holidayList.getList(HOLIDAY_DATES.path(), String.class);
         Assertions.assertEquals(holidayList.getInt(TOTAL.path()), returnedDates.size(), "Fetched the complete period holiday calendar");
         return returnedDates.stream().map(LocalDate::parse).collect(Collectors.toSet());
     }
 
     private static LeaveDates currentPeriod(SuperQuest quest) {
-        JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD);
+        JsonPath period = readCalendar(quest, GET_LEAVE_PERIOD).jsonPath();
         LocalDate start = LocalDate.parse(period.getString(PERIOD_START.path()));
         LocalDate end = LocalDate.parse(period.getString(PERIOD_END.path()));
         return new LeaveDates(start, end, start, end, List.of());
@@ -267,21 +267,22 @@ final class PreconditionFunctions {
         return workweek.getInt(WORKWEEK.get(date.getDayOfWeek().getValue() - 1).path());
     }
 
-    private static JsonPath readCalendar(SuperQuest quest, Endpoint<OrangeHrmEndpoints> endpoint) {
+    private static Response readCalendar(SuperQuest quest, Endpoint<OrangeHrmEndpoints> endpoint) {
         quest.use(RING_OF_API).requestAndValidate(endpoint, success());
-        return quest.getStorage().sub(API).get(endpoint.enumImpl(), Response.class).jsonPath();
+        return quest.getStorage().sub(API).get(endpoint.enumImpl(), Response.class);
     }
 
     private static Assertion success() {
         return Assertion.builder().target(STATUS).type(IS).expected(SC_OK).build();
     }
 
-    private static void verifyWorkweek(JsonPath workweek) {
+    private static void verifyWorkweek(SuperQuest quest) {
+        Response workweek = readCalendar(quest, GET_WORKWEEK);
         Assertions.assertAll("The environment has the required workweek",
-                () -> Assertions.assertEquals(FULL_WORKING_DAY, workweek.getInt(WORKWEEK_FRIDAY.path()), "Friday is a full workday"),
-                () -> Assertions.assertEquals(NON_WORKING_DAY, workweek.getInt(WORKWEEK_SATURDAY.path()), "Saturday is non-working"),
-                () -> Assertions.assertEquals(NON_WORKING_DAY, workweek.getInt(WORKWEEK_SUNDAY.path()), "Sunday is non-working"),
-                () -> Assertions.assertEquals(FULL_WORKING_DAY, workweek.getInt(WORKWEEK_MONDAY.path()), "Monday is a full workday"));
+                () -> OrangeHrmResponseExtractors.validateField(quest, workweek, WORKWEEK_FRIDAY.path(), FULL_WORKING_DAY),
+                () -> OrangeHrmResponseExtractors.validateField(quest, workweek, WORKWEEK_SATURDAY.path(), NON_WORKING_DAY),
+                () -> OrangeHrmResponseExtractors.validateField(quest, workweek, WORKWEEK_SUNDAY.path(), NON_WORKING_DAY),
+                () -> OrangeHrmResponseExtractors.validateField(quest, workweek, WORKWEEK_MONDAY.path(), FULL_WORKING_DAY));
     }
 
     private static LeaveDates nextWorkingWeekend(LocalDate today, LocalDate start, LocalDate end, Set<LocalDate> holidays) {
