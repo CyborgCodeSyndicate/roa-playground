@@ -96,8 +96,8 @@ class FullDayLeaveTest extends BaseQuest {
             journeyData = @JourneyData(DataCreator.Data.FIVE_DAY_LEAVE_FIXTURE))
     @Ripper(targets = DataCleaner.Data.REMOVE_LEAVE_FIXTURES)
     void fullDayLeave_employeeCancelsPendingRequest_restoresOneDay(Quest quest) {
-        var leave = quest.use(RING_OF_LEAVE);
-        leave.cancelRequest(leave.scenario().getRequestId())
+        quest.use(RING_OF_LEAVE)
+                .cancelPendingRequest()
                 .verifyReleasedReservation(CANCELLED)
                 .complete();
     }

@@ -22,6 +22,7 @@ import io.cyborgcode.roa.usage.api.OrangeHrmEndpoints;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Ids;
 import io.cyborgcode.roa.usage.common.data.constants.TeamActor;
 import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenarioStorage;
 import io.cyborgcode.roa.usage.common.data.state.OwnedLeaveFixtures;
 import io.cyborgcode.roa.usage.common.data.state.OwnedPerson;
 import io.cyborgcode.roa.usage.common.data.state.TeamMember;
@@ -40,17 +41,16 @@ final class DataCleanerFunctions {
     }
 
     static void removeLeaveFixtures(SuperQuest quest) {
-        LeaveService leave = quest.use(RING_OF_LEAVE);
-        leave.findScenario().ifPresent(scenario -> remove(quest, leave, scenario));
+        LeaveScenarioStorage.find(quest).ifPresent(scenario -> remove(quest, scenario));
     }
 
-    private static void remove(SuperQuest quest, LeaveService leave, LeaveScenario scenario) {
+    private static void remove(SuperQuest quest, LeaveScenario scenario) {
         LeavePersistenceService persistence = quest.use(RING_OF_LEAVE_PERSISTENCE);
         OwnedLeaveFixtures owned = persistence.recoverFixtures(scenario);
         Map<TeamActor, TeamMember> team = scenario.teamMembers();
         String marker = scenario.getFixture().marker();
         if (!owned.requestIds().isEmpty()) {
-            cancelAndVerify(leave, persistence, owned);
+            cancelAndVerify(quest.use(RING_OF_LEAVE), persistence, owned);
         }
         removeTeam(quest, persistence, team, owned.employee());
         if (!owned.activeEntitlements().isEmpty()) {

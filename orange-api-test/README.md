@@ -19,9 +19,11 @@ mvn -B -f orange-api-test/pom.xml test -Pe2e,staging
 ```
 
 Maven runs independent test methods concurrently in one Surefire fork with four
-JUnit workers by default. Set `-Djunit.parallel.workers=<count>` to change the
-worker count for a run. Document the shared resource or ordering constraint
-when a test must run serially.
+JUnit workers by default. Test classes run one at a time because the ROA DB
+adapter closes the JVM-wide connection cache at the end of each class. Set
+`-Djunit.parallel.workers=<count>` to change the worker count for a run.
+Document the shared resource or ordering constraint when a test must run
+serially.
 
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.

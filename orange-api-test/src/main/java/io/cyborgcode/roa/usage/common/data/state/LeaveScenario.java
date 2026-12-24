@@ -57,6 +57,14 @@ public final class LeaveScenario {
         this.requestId = requestId;
     }
 
+    /** Returns the primary request for actions that need an existing request. */
+    public int requireRequestId() {
+        if (requestId <= 0) {
+            throw new IllegalStateException("The owned leave request has not been submitted");
+        }
+        return requestId;
+    }
+
     public void recordAdditionalRequest(int requestId, LocalDate date) {
         additionalRequestId = requestId;
         additionalRequestDate = date;

@@ -1,8 +1,5 @@
 package io.cyborgcode.roa.usage.common.service;
 
-import io.cyborgcode.roa.usage.common.data.state.LeaveDates;
-import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
-import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import static io.cyborgcode.roa.api.storage.StorageKeysApi.API;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.BODY;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
@@ -58,19 +55,22 @@ import io.cyborgcode.roa.framework.annotation.Ring;
 import io.cyborgcode.roa.framework.chain.FluentService;
 import io.cyborgcode.roa.usage.api.OrangeHrmEndpoints;
 import io.cyborgcode.roa.usage.api.OrangeHrmFields;
+import io.cyborgcode.roa.usage.api.OrangeHrmResponseExtractors;
 import io.cyborgcode.roa.usage.api.authentication.OrangeHrmSession;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Entitlement;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveAction;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveRequest;
 import io.cyborgcode.roa.usage.common.data.constants.TeamActor;
-import io.cyborgcode.roa.usage.common.data.state.LeaveFixture;
+import io.cyborgcode.roa.usage.common.data.state.LeaveDates;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenarioStorage;
+import io.cyborgcode.roa.usage.common.data.state.TeamMember;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Assertions;
 
@@ -78,22 +78,8 @@ import org.junit.jupiter.api.Assertions;
 @Ring("Full-day leave")
 @Log4j2
 public class LeaveService extends FluentService {
-    private enum Key {
-        OWNED_LEAVE_SCENARIO
-    }
-
-    /** Registers the owned marker before any fixture writes. */
-    public LeaveService beginScenario(LeaveFixture fixture, LeaveDates dates) {
-        quest.getStorage().put(Key.OWNED_LEAVE_SCENARIO, new LeaveScenario(fixture, dates));
-        return this;
-    }
-
-    public Optional<LeaveScenario> findScenario() {
-        return Optional.ofNullable(quest.getStorage().get(Key.OWNED_LEAVE_SCENARIO, LeaveScenario.class));
-    }
-
-    public LeaveScenario scenario() {
-        return findScenario().orElseThrow(() -> new IllegalStateException("The owned leave scenario has not been prepared"));
+    private LeaveScenario scenario() {
+        return LeaveScenarioStorage.require(quest);
     }
 
     public LeaveService signInEmployee(String password) {
@@ -159,9 +145,7 @@ public class LeaveService extends FluentService {
         int leaveType = scenario().getLeaveTypeId();
         quest.use(RING_OF_API).requestAndValidate(asEmployee(POST_LEAVE_REQUEST),
                 LeaveRequest.fullDay(leaveType, from, to), status(SC_OK), field(LEAVE_TYPE, leaveType));
-        int requestId = response(POST_LEAVE_REQUEST).jsonPath().getInt(ID.path());
-        Assertions.assertTrue(requestId > 0, "Response contains a positive identity at " + ID.path());
-        return requestId;
+        return OrangeHrmResponseExtractors.positiveId(response(POST_LEAVE_REQUEST), ID);
     }
 
     /** Verifies the expected pending reservation and retains its rows for later comparisons. */
@@ -179,7 +163,7 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService approveAsDirectSupervisor() {
-        return approveAsDirectSupervisor(scenario().getRequestId());
+        return approveAsDirectSupervisor(scenario().requireRequestId());
     }
 
     private LeaveService approveAsDirectSupervisor(int requestId) {
@@ -187,7 +171,8 @@ public class LeaveService extends FluentService {
     }
 
     public LeaveService rejectAsDirectSupervisor() {
-        return decide(DIRECT_SUPERVISOR, REJECT_ACTION, status(SC_OK), field(ID, scenario().getRequestId()));
+        int requestId = scenario().requireRequestId();
+        return decide(DIRECT_SUPERVISOR, requestId, REJECT_ACTION, status(SC_OK), field(ID, requestId));
     }
 
     public LeaveService approveRejectedAsDirectSupervisor() {
@@ -219,6 +204,7 @@ public class LeaveService extends FluentService {
         int granted = scenario.getFixture().entitledDays();
         validateEntitlementBalance(granted, granted - 2 * DAYS_PER_FULL_WORKDAY);
         scenario.recordBaseline(quest.use(RING_OF_LEAVE_PERSISTENCE).verifyScheduledPair(scenario));
+        log.info("Leave additional approved employee={} request={}", scenario.getEmployeeNumber(), requestId);
         return this;
     }
 
@@ -271,7 +257,7 @@ public class LeaveService extends FluentService {
     }
 
     private LeaveService decide(TeamActor supervisor, String action, Assertion... assertions) {
-        return decide(supervisor, scenario().getRequestId(), action, assertions);
+        return decide(supervisor, scenario().requireRequestId(), action, assertions);
     }
 
     private LeaveService decide(TeamActor supervisor, int requestId, String action, Assertion... assertions) {
@@ -316,23 +302,33 @@ public class LeaveService extends FluentService {
         return this;
     }
 
+    /** Cancels an explicitly identified request whose ownership cleanup has verified. */
     public LeaveService cancelRequest(int requestId) {
         return cancelRequest(scenario().employeeSession(), requestId, status(SC_OK));
     }
 
+    /** Cancels the primary pending request as its owner. */
+    public LeaveService cancelPendingRequest() {
+        return cancelRequest(scenario().requireRequestId());
+    }
+
     public LeaveService cancelApprovedRequest() {
-        int requestId = scenario().getRequestId();
-        return cancelRequest(scenario().employeeSession(), requestId, status(SC_OK), field(ID, requestId));
+        LeaveScenario scenario = scenario();
+        int requestId = scenario.requireRequestId();
+        return cancelRequest(scenario.employeeSession(), requestId, status(SC_OK), field(ID, requestId));
     }
 
     public LeaveService attemptCancellationAsUnrelatedEmployee() {
         LeaveScenario scenario = scenario();
-        return cancelRequest(scenario.teamMember(UNRELATED_EMPLOYEE).session(), scenario.getRequestId(),
+        int requestId = scenario.requireRequestId();
+        return cancelRequest(scenario.teamMember(UNRELATED_EMPLOYEE).session(), requestId,
                 status(SC_FORBIDDEN), field(ERROR_STATUS, SC_FORBIDDEN), field(ERROR_MESSAGE, UNAUTHORIZED));
     }
 
     public LeaveService repeatCancellation() {
-        return cancelRequest(scenario().employeeSession(), scenario().getRequestId(),
+        LeaveScenario scenario = scenario();
+        int requestId = scenario.requireRequestId();
+        return cancelRequest(scenario.employeeSession(), requestId,
                 status(SC_BAD_REQUEST), field(ERROR_STATUS, Integer.toString(SC_BAD_REQUEST)),
                 field(ERROR_MESSAGE, LEAVE_ACTION_NOT_ALLOWED));
     }

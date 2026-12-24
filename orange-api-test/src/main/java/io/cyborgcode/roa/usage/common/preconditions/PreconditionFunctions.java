@@ -45,6 +45,7 @@ import io.cyborgcode.roa.api.core.Endpoint;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.usage.api.OrangeHrmEndpoints;
 import io.cyborgcode.roa.usage.api.OrangeHrmFields;
+import io.cyborgcode.roa.usage.api.OrangeHrmResponseExtractors;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Employee;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.Entitlement;
 import io.cyborgcode.roa.usage.api.dto.LeaveApiRequests.LeaveType;
@@ -55,9 +56,9 @@ import io.cyborgcode.roa.usage.common.data.creator.DataCreatorFunctions;
 import io.cyborgcode.roa.usage.common.data.state.LeaveDates;
 import io.cyborgcode.roa.usage.common.data.state.LeaveFixture;
 import io.cyborgcode.roa.usage.common.data.state.LeaveScenario;
+import io.cyborgcode.roa.usage.common.data.state.LeaveScenarioStorage;
 import io.cyborgcode.roa.usage.common.data.state.SupervisedLeaveFixture;
 import io.cyborgcode.roa.usage.common.data.state.TeamMember;
-import io.cyborgcode.roa.usage.common.service.LeaveService;
 import io.cyborgcode.roa.validator.core.Assertion;
 import io.restassured.path.json.JsonPath;
 import io.restassured.response.Response;
@@ -86,7 +87,7 @@ final class PreconditionFunctions {
         prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, false));
     }
 
-    static LeaveService prepareEntitledEmployeeForWorkingDay(SuperQuest quest, LeaveFixture fixture) {
+    static LeaveScenario prepareEntitledEmployeeForWorkingDay(SuperQuest quest, LeaveFixture fixture) {
         return prepareEntitledEmployee(quest, fixture, stagingCalendar(quest, true));
     }
 
@@ -105,16 +106,15 @@ final class PreconditionFunctions {
         prepareEntitledEmployee(quest, fixture, new LeaveDates(start, end, from, from.plusDays(1), List.of()));
     }
 
-    private static LeaveService prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture, LeaveDates calendar) {
+    private static LeaveScenario prepareEntitledEmployee(SuperQuest quest, LeaveFixture fixture, LeaveDates calendar) {
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyMarkerAvailable(fixture.marker());
-        LeaveService leave = quest.use(RING_OF_LEAVE).beginScenario(fixture, calendar);
-        LeaveScenario scenario = leave.scenario();
-        provision(quest, leave, scenario);
-        leave.verifyEntitledEmployee();
+        LeaveScenario scenario = LeaveScenarioStorage.register(quest, fixture, calendar);
+        provision(quest, scenario);
+        quest.use(RING_OF_LEAVE).verifyEntitledEmployee();
         log.info("Leave fixture employee={} account={} leaveType={} entitlement={} from={} to={} initialBalance={}",
                 scenario.getEmployeeNumber(), scenario.getAccountId(), scenario.getLeaveTypeId(), scenario.getEntitlementId(),
                 calendar.from(), calendar.to(), fixture.entitledDays());
-        return leave;
+        return scenario;
     }
 
     static void prepareEmployeeWithPendingLeave(SuperQuest quest, LeaveFixture fixture) {
@@ -127,8 +127,8 @@ final class PreconditionFunctions {
     }
 
     static void prepareEmployeeWithOnePendingDay(SuperQuest quest, LeaveFixture fixture) {
-        prepareEntitledEmployeeForWorkingDay(quest, fixture)
-                .submitFullDayRequest().verifyPendingReservation();
+        prepareEntitledEmployeeForWorkingDay(quest, fixture);
+        quest.use(RING_OF_LEAVE).submitFullDayRequest().verifyPendingReservation();
     }
 
     static void prepareEmployeeWithApprovedDay(SuperQuest quest, LeaveFixture fixture) {
@@ -139,54 +139,53 @@ final class PreconditionFunctions {
         LeaveDates period = currentPeriod(quest);
         List<LocalDate> days = futureFullWorkingDays(quest, period, 2);
         LocalDate first = days.get(0);
-        LeaveService leave = prepareEntitledEmployee(quest, fixture,
+        LeaveScenario scenario = prepareEntitledEmployee(quest, fixture,
                 new LeaveDates(period.periodStart(), period.periodEnd(), first, first, List.of(first)));
-        approveFirstDay(quest, leave);
-        leave.prepareAdditionalApprovedDay(days.get(1));
+        approveFirstDay(quest, scenario);
+        quest.use(RING_OF_LEAVE).prepareAdditionalApprovedDay(days.get(1));
     }
 
     static void prepareUnrelatedEmployee(SuperQuest quest) {
-        LeaveService leave = quest.use(RING_OF_LEAVE);
-        TeamMember member = createTeamMember(quest, leave, UNRELATED_EMPLOYEE);
+        LeaveScenario scenario = LeaveScenarioStorage.require(quest);
+        TeamMember member = createTeamMember(quest, scenario, UNRELATED_EMPLOYEE);
         String password = createTeamAccount(quest, member);
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyNoReportingLinks(member.getEmployee());
-        leave.signInTeamMember(UNRELATED_EMPLOYEE, password);
+        quest.use(RING_OF_LEAVE).signInTeamMember(UNRELATED_EMPLOYEE, password);
     }
 
-    private static void approveFirstDay(SuperQuest quest, LeaveService leave) {
-        prepareSupervisor(quest, leave, DIRECT_SUPERVISOR, leave.scenario().getEmployeeNumber());
-        leave.submitFullDayRequest().verifyPendingReservation()
+    private static void approveFirstDay(SuperQuest quest, LeaveScenario scenario) {
+        prepareSupervisor(quest, scenario, DIRECT_SUPERVISOR, scenario.getEmployeeNumber());
+        quest.use(RING_OF_LEAVE).submitFullDayRequest().verifyPendingReservation()
                 .approveAsDirectSupervisor().verifyScheduledWithOriginalReservation();
     }
 
     static void prepareSupervisedEmployeeWithPendingLeave(SuperQuest quest, SupervisedLeaveFixture fixture) {
-        LeaveService leave = prepareEntitledEmployeeForWorkingDay(quest, fixture.employee());
-        int employee = leave.scenario().getEmployeeNumber();
-        prepareSupervisor(quest, leave, DIRECT_SUPERVISOR, employee);
+        LeaveScenario scenario = prepareEntitledEmployeeForWorkingDay(quest, fixture.employee());
+        prepareSupervisor(quest, scenario, DIRECT_SUPERVISOR, scenario.getEmployeeNumber());
         if (fixture.includeUnrelatedSupervisor()) {
-            TeamMember otherReport = createTeamMember(quest, leave, OUTSIDE_REPORT);
-            prepareSupervisor(quest, leave, OUTSIDE_SUPERVISOR, otherReport.getEmployee());
+            TeamMember otherReport = createTeamMember(quest, scenario, OUTSIDE_REPORT);
+            prepareSupervisor(quest, scenario, OUTSIDE_SUPERVISOR, otherReport.getEmployee());
         }
-        leave.submitFullDayRequest().verifyPendingReservation();
+        quest.use(RING_OF_LEAVE).submitFullDayRequest().verifyPendingReservation();
     }
 
-    private static TeamMember createTeamMember(SuperQuest quest, LeaveService leave, TeamActor role) {
-        LeaveScenario scenario = leave.scenario();
+    private static TeamMember createTeamMember(SuperQuest quest, LeaveScenario scenario, TeamActor role) {
         String marker = DataCreatorFunctions.teamMarker(role, scenario.getFixture());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyMarkerAvailable(marker);
         TeamMember member = scenario.registerTeamMember(role, marker);
         member.recordEmployee(create(quest, POST_EMPLOYEE, new Employee(FIXTURE_FIRST_NAME, "Leave Team", member.getMarker()), EMPLOYEE_NUMBER));
+        log.info("Leave team employee provisioned role={} employee={}", role, member.getEmployee());
         return member;
     }
 
-    private static void prepareSupervisor(SuperQuest quest, LeaveService leave, TeamActor role, int subordinate) {
-        TeamMember member = createTeamMember(quest, leave, role);
+    private static void prepareSupervisor(SuperQuest quest, LeaveScenario scenario, TeamActor role, int subordinate) {
+        TeamMember member = createTeamMember(quest, scenario, role);
         String password = createTeamAccount(quest, member);
         quest.use(RING_OF_API).requestAndValidate(POST_SUPERVISOR.withPathParam(EMP_NUMBER, subordinate),
                 new Supervisor(member.getEmployee(), DIRECT_REPORTING), success());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyDirectSupervisor(subordinate, member.getEmployee());
         quest.use(RING_OF_LEAVE_PERSISTENCE).verifyExclusiveReport(member.getEmployee(), subordinate);
-        leave.signInTeamMember(role, password);
+        quest.use(RING_OF_LEAVE).signInTeamMember(role, password);
         log.info("SCRUM-4 reporting fixture employee={} account={} directReport={}",
                 member.getEmployee(), member.getAccount(), subordinate);
     }
@@ -195,10 +194,11 @@ final class PreconditionFunctions {
         String password = DataCreatorFunctions.newEmployeePassword();
         member.recordAccount(create(quest, POST_USER,
                 new User(member.getMarker(), password, true, ESS_ROLE, member.getEmployee()), ID));
+        log.info("Leave team account provisioned employee={} account={}", member.getEmployee(), member.getAccount());
         return password;
     }
 
-    private static void provision(SuperQuest quest, LeaveService leave, LeaveScenario scenario) {
+    private static void provision(SuperQuest quest, LeaveScenario scenario) {
         LeaveFixture fixture = scenario.getFixture();
         LeaveDates calendar = scenario.getDates();
         String marker = fixture.marker();
@@ -209,15 +209,13 @@ final class PreconditionFunctions {
         scenario.recordLeaveType(create(quest, POST_LEAVE_TYPE, new LeaveType(marker, false), ID));
         scenario.recordEntitlement(create(quest, POST_ENTITLEMENT, new Entitlement(scenario.getEmployeeNumber(),
                 scenario.getLeaveTypeId(), fixture.entitledDays(), calendar.periodStart().toString(), calendar.periodEnd().toString()), ID));
-        leave.signInEmployee(employeePassword);
+        quest.use(RING_OF_LEAVE).signInEmployee(employeePassword);
     }
 
     private static int create(SuperQuest quest, OrangeHrmEndpoints operation, Object body, OrangeHrmFields identity) {
         quest.use(RING_OF_API).requestAndValidate(operation, body, success());
         Response response = quest.getStorage().sub(API).get(operation, Response.class);
-        int id = response.jsonPath().getInt(identity.path());
-        Assertions.assertTrue(id > 0, "Response contains a positive identity at " + identity.path());
-        return id;
+        return OrangeHrmResponseExtractors.positiveId(response, identity);
     }
 
     private static LeaveDates stagingCalendar(SuperQuest quest, boolean singleDay) {
