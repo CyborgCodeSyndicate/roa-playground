@@ -8,6 +8,7 @@ import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
 import io.cyborgcode.roa.db.annotations.DB;
 import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
+import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.Test;
 
 @API
 @DB
+@Regression
 class ApprovedLeaveCancellationTest extends BaseQuest {
     @Test
     @Description("S-01: The owner cancels an approved future full day and recovers the reserved day.")

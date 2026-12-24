@@ -10,6 +10,7 @@ import io.cyborgcode.roa.api.annotations.AuthenticateViaApi;
 import io.cyborgcode.roa.db.annotations.DB;
 import io.cyborgcode.roa.framework.annotation.Journey;
 import io.cyborgcode.roa.framework.annotation.JourneyData;
+import io.cyborgcode.roa.framework.annotation.Regression;
 import io.cyborgcode.roa.framework.annotation.Ripper;
 import io.cyborgcode.roa.framework.base.BaseQuest;
 import io.cyborgcode.roa.framework.quest.Quest;
@@ -23,6 +24,7 @@ import org.junit.jupiter.api.Test;
 
 @API
 @DB
+@Regression
 class FullDayLeaveTest extends BaseQuest {
     @Test
     @Description("SCRUM-1 AC-1, MAN-02: A Friday-to-Monday full-day request reserves two working days while preserving the grant.")
