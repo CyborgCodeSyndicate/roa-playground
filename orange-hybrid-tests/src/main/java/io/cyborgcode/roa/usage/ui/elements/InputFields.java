@@ -38,7 +38,7 @@ public enum InputFields implements InputUiElement {
    FIRST_NAME_FIELD(By.name("firstName"), InputFieldTypes.OXD_INPUT_TYPE,
          SharedUi.WAIT_FOR_PRESENCE),
    LAST_NAME_FIELD(By.name("lastName"), InputFieldTypes.OXD_INPUT_TYPE),
-   EMPLOYEE_ID_FIELD(By.cssSelector(".orangehrm-employee-form .oxd-grid-2 .oxd-grid-item:nth-child(1) input.oxd-input"),
+   EMPLOYEE_ID_FIELD(By.cssSelector(".oxd-form-row:has([name='firstName']) .oxd-grid-2 input"),
          InputFieldTypes.OXD_INPUT_TYPE,
          SharedUi.WAIT_TO_HAVE_VALUE),
    DETAILS_EMPLOYEE_ID_FIELD(By.cssSelector(
@@ -47,10 +47,10 @@ public enum InputFields implements InputUiElement {
          InputFields::waitForEmployeeRecord,
          smartWebDriver -> {
          }),
-   JOB_TITLE_FIELD(By.cssSelector("form.oxd-form > .oxd-form-row:nth-child(1) input.oxd-input"),
+   JOB_TITLE_FIELD(By.cssSelector("form.oxd-form input.oxd-input"),
          InputFieldTypes.OXD_INPUT_TYPE,
          SharedUi.WAIT_FOR_PRESENCE),
-   JOB_DESCRIPTION_FIELD(By.cssSelector("form.oxd-form > .oxd-form-row:nth-child(2) textarea"),
+   JOB_DESCRIPTION_FIELD(By.cssSelector(".oxd-form-row:has(input.oxd-input) + .oxd-form-row textarea"),
          InputFieldTypes.OXD_INPUT_TYPE);
 
    public static final class Data {
