@@ -6,9 +6,9 @@ Keep APP-KNOWLEDGE.md limited to application features, navigation, roles, busine
 
 ## Java code style and Checkstyle
 
-Use the ROA code style and Checkstyle rules already configured in IntelliJ from the start: three-space indentation, six-space continuation indentation, explicit imports with static imports last, a 120-character line limit, and the shared Javadoc conventions. Apply them only to Java files changed by the task, including new files. In every added or modified enum, declare each enum constant on its own line. Check changed files against the existing IDE Checkstyle rules before completion when available, and report any remaining violations or validation limitations. Keep formatting and Checkstyle setup IDE-only; do not add Maven plugins, dependencies, rule copies, or repository configuration files for it.
+For new or modified Java files, follow the project's existing code style and Checkstyle configuration where provided. When no applicable style rule is provided, match the surrounding code. If the project provides Checkstyle, use it to check changed Java files when available and report any remaining violations or validation limitations. Install or introduce style tooling only when requested. In every added or modified enum, declare each enum constant on its own line.
 
-Format ROA fluent chains with the receiver on its own line and six-space continuation indentation. Put each custom service method call and each other call (`use`, `open`, `awaitScreen`, `drop`, `complete`) on its own line. For built-in ROA component services, keep the component selector and its action or validation together, for example `.radio().select(...)` or `.button().click(...)`. Wrap long argument lists as needed without separating the selector from the action.
+In ROA fluent chains, put the receiver on its own line and use the continuation indentation from the applicable project configuration. If none is specified, match nearby chains. Put each custom service method call and each other call (`use`, `open`, `awaitScreen`, `drop`, `complete`) on its own line. For built-in ROA component services, keep the component selector and its action or validation together, for example `.radio().select(...)` or `.button().click(...)`. Wrap long argument lists as needed without separating the selector from the action.
 
 ## Project organization
 

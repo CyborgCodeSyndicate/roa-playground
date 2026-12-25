@@ -31,44 +31,32 @@ your private local environment or CI secret store; never paste their values into
 tracked files, command arguments, logs or reports.
 
 `Data.testData()` exposes typed site, Admin, supervisor and employee credentials.
-OWNER merges JVM properties, environment and the selected test-data resource.
-The test-classpath `DatabaseCredentialsListener` runs automatically before JUnit
-discovery in Maven and IntelliJ. It supplies absent `system.properties` defaults
-and imports the selected DB resource's canonical environment placeholders into
-OWNER's cached DB configuration. Explicit JVM properties win; direct DB property/resource
-overrides do not require unused canonical inputs. Missing or blank required DB
-inputs fail with names only. This runs for all JUnit selections in this module;
-it does not create a database connection.
-
 OWNER uses MERGE in this order: `system:properties`, `system:env`, then
 `classpath:${test.data.file}.properties`. Typed accessors are `siteUsername()` /
 `sitePassword()`, `username()` / `password()`, `supervisorUsername()` /
 `supervisorPassword()`, `employee1Username()` / `employee1Password()` and
 `employee2Username()` / `employee2Password()`.
 
-ROA's DB configuration does not load `system:env`. The listener is registered in
-`src/test/resources/META-INF/services/org.junit.platform.launcher.LauncherSessionListener`.
-Existing canonical Java properties override environment values. Both required DB
-inputs are validated before the cache is initialized; explicit blank overrides fail
-instead of falling back. Binding is idempotent and lasts for the JVM lifetime.
-Environment credentials are not copied into JVM properties, preventing their
-export in failed Surefire XML. Caller-supplied JVM secrets can still appear there;
-use the canonical environment variables for live runs.
+ROA's DB configuration uses the same precedence with
+`classpath:${db.config.file}.properties` as its resource. The staging resource
+maps `db.default.username` and `db.default.password` to `ORANGEHRM_DB_USER`
+and `ORANGEHRM_DB_PASSWORD`. Explicit JVM properties for the canonical names
+take precedence over environment values. Direct DB property overrides or values
+in a selected DB resource can supply a credential without its environment input.
+ROA resolves environment credentials through OWNER without copying them into
+JVM properties.
 
-In IntelliJ, reload the Maven project and run with the module's test classpath and
-JUnit launcher auto-registration enabled. Fully exit and restart IntelliJ after
-changing Windows user environment variables; existing IDE processes do not inherit
-them. The same applies to terminals and assistant processes. Non-JUnit Java entry
-points need their own early binding.
+In IntelliJ, reload the Maven project and run with the module's test classpath.
+Fully exit and restart IntelliJ, terminals and assistant processes after changing
+Windows user environment variables so they inherit the new values.
 
-Surefire's XML JVM-property dump is disabled for passing tests because runtime
-properties contain credentials. This option does not protect failed-suite XML.
-Do not log configuration objects, environment
+Surefire's XML JVM-property dump is disabled for passing tests. Caller-supplied
+JVM secrets can still appear in failed-suite XML, so use the canonical environment
+variables for live runs. Do not log configuration objects, environment
 contents, credentials, authentication headers or cookies. Direct IntelliJ runners
 do not use Surefire's reporting settings; review any added reporter separately.
 
-`CredentialConfigurationTest` uses isolated child JVMs with dummy credentials and
-does not contact the UI or DB. Live staging execution additionally requires site
+Live staging execution requires site
 HTTP Basic login support and the authorized SSH tunnel described in
 [AI-SETUP.md](AI-SETUP.md#database-tunnel-and-client-configuration). OXD input, button and success-alert components and Admin UI login are
 implemented for the Skills tests. Select controls remain a skeleton.

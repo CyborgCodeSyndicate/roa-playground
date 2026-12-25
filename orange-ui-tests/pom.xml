@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.cyborgcode.roa</groupId>
         <artifactId>roa-parent</artifactId>
-        <version>0.0.0-SNAPSHOT-5ce18674-49634246736</version>
+        <version>0.0.0-SNAPSHOT-a0979893-50796208369</version>
     </parent>
 
     <groupId>io.cyborgcode.roa.usage</groupId>
@@ -41,11 +41,6 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.platform</groupId>
-            <artifactId>junit-platform-launcher</artifactId>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 

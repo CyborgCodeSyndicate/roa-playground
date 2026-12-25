@@ -12,7 +12,7 @@ Hard rules for Java code here. The shared `engineering` rules (simplicity,
 one source of truth, naming, no hidden errors) apply too; these add what is
 specific to Java and to this kind of project.
 
-1. Follow the project's formatting and its neighbours (the ROA reference projects use 3-space indentation); when the project has a formatter (Spotless, a Checkstyle config), its result is the format.
+1. Follow the project's existing code style and Checkstyle configuration where provided. When no applicable style rule is provided, match the surrounding code.
 2. Names: classes and enums in `PascalCase` saying what they are (`OrderService`, `ButtonFields`); methods and fields in `camelCase`; constants and enum constants in `UPPER_SNAKE_CASE`; test methods `<subject>_<expectedOutcome>`. No abbreviations a reader has to decode.
 3. No wildcard imports. Static imports only for constants, enum constants, assertion targets and types, rings and storage keys, the way the neighbours use them.
 4. Prefer immutable data: `final` fields, Lombok `@Builder`/`@Getter` (or a record) for models; `@Setter` only where the framework fills the object (table rows, insertion models).

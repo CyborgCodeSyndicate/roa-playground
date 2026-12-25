@@ -7,26 +7,23 @@ store. They are test runtime inputs, separate from MCP tokens.
 
 After changing Windows user environment variables, fully exit and restart IntelliJ,
 terminals and assistant processes. Reload the Maven project after dependency changes.
-The module's JUnit launcher-session listener automatically initializes DB bindings
-before discovery in Maven and direct IntelliJ runs; preserve service auto-registration
-and test resources on the classpath. No manual listener registration or Surefire-only
-credential mapping is needed. Unused DB inputs can be replaced by explicit DB property
-or selected-resource overrides; missing/blank required inputs fail without values.
+ROA resolves DB credentials through OWNER in both Maven and direct JUnit runs.
+Maven supplies the resource selectors.
+Explicit DB properties or values in the selected DB resource can supply credentials
+independently of the corresponding environment variables.
 
 CI must forward secrets under the canonical names to the actual Maven execution step.
-Any DB worker also needs its own authorized SSH tunnel. No tunnel is started by the
-Java listener. Keep Surefire's passing-test JVM-property XML dump disabled and never dump runtime
+Any DB worker also needs its own authorized SSH tunnel.
+Keep Surefire's passing-test JVM-property XML dump disabled and never dump runtime
 configuration or authentication traffic into logs/attachments. Direct IDE reporters
 need their own review because they bypass Surefire configuration.
 
 **Credential reporting:** the updated parent masks sensitive configuration values
 in Allure `environment.properties` and supports scoped sensitive UI input. The
-module uses those APIs without a temporary logger configuration. The DB launcher
-listener imports environment bindings into OWNER's cached DB configuration rather
-than copying secrets to JVM properties. Dummy checks verify metadata, input masking
-and an intentional failed-run XML/log export. Surefire's properties option protects
-passing tests only: externally supplied JVM-secret properties remain unsafe for
-failed XML, so use the canonical environment inputs for live runs. See the
+module uses those APIs. OWNER resolves DB environment bindings without copying
+secrets into JVM properties. Surefire's properties option protects passing tests
+only. Externally supplied JVM-secret properties can
+appear in failed XML, so use the canonical environment inputs for live runs. See the
 [runner documentation](README.md#orangehrm-credentials-and-local-runners) for details.
 
 ## Root reactor toolchain
