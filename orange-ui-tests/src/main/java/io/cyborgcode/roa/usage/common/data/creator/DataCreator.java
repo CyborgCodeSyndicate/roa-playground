@@ -10,7 +10,8 @@ import io.cyborgcode.roa.framework.parameters.Late;
  */
 public enum DataCreator implements DataForge<DataCreator> {
 
-   SKILLS(DataCreatorFunctions::skills);
+   SKILLS(DataCreatorFunctions::skills),
+   LOCATIONS(DataCreatorFunctions::locations);
 
    /**
     * Provides annotation-compatible names for the enclosing enum.
@@ -19,6 +20,7 @@ public enum DataCreator implements DataForge<DataCreator> {
     */
    public static final class Data {
       public static final String SKILLS = "SKILLS";
+      public static final String LOCATIONS = "LOCATIONS";
 
       private Data() {
       }

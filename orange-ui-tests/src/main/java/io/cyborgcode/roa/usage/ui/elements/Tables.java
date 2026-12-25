@@ -3,7 +3,9 @@ package io.cyborgcode.roa.usage.ui.elements;
 import io.cyborgcode.roa.ui.components.table.base.TableComponentType;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.service.tables.TableElement;
+import io.cyborgcode.roa.usage.ui.model.tables.LocationRow;
 import io.cyborgcode.roa.usage.ui.model.tables.SkillRow;
+import io.cyborgcode.roa.usage.ui.types.TableFieldTypes;
 import java.util.function.Consumer;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
@@ -16,7 +18,12 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
  */
 public enum Tables implements TableElement<Tables> {
 
-   SKILLS(SkillRow.class);
+   SKILLS(SkillRow.class),
+   LOCATIONS(LocationRow.class, TableFieldTypes.OXD_TABLE, driver -> {
+      driver.getWait().until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-loading-spinner")));
+      driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".oxd-table-header")));
+   }, driver -> {
+   });
 
    private final Class<?> rowRepresentationClass;
    private final TableComponentType tableType;
@@ -57,6 +64,10 @@ public enum Tables implements TableElement<Tables> {
       return driver -> {
          driver.getWait().until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".oxd-form-loader")));
          driver.getWait().until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".oxd-table")));
+         if (this == LOCATIONS) {
+            before.accept(driver);
+            return;
+         }
          driver.getWait().until(ignored -> {
             try {
                var rows = driver.findSmartElements(By.cssSelector(SkillRow.Locators.ROWS));

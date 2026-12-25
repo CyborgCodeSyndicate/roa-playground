@@ -9,7 +9,8 @@ import io.cyborgcode.roa.ui.parameters.DataIntercept;
  */
 public enum RequestsInterceptor implements DataIntercept<RequestsInterceptor> {
 
-   SKILLS("/api/v2/admin/skills");
+   SKILLS("/api/v2/admin/skills"),
+   LOCATIONS("/api/v2/admin/locations");
 
    /**
     * Provides annotation-compatible names for the enclosing enum.
@@ -18,6 +19,7 @@ public enum RequestsInterceptor implements DataIntercept<RequestsInterceptor> {
     */
    public static final class Data {
       public static final String SKILLS = "SKILLS";
+      public static final String LOCATIONS = "LOCATIONS";
 
       private Data() {
       }

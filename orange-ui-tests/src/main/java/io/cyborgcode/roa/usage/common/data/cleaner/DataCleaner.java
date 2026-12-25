@@ -11,7 +11,8 @@ import java.util.function.Consumer;
  */
 public enum DataCleaner implements DataRipper<DataCleaner> {
 
-   OWNED_SKILLS(DataCleanerFunctions::cleanOwnedSkills);
+   OWNED_SKILLS(DataCleanerFunctions::cleanOwnedSkills),
+   OWNED_LOCATIONS(DataCleanerFunctions::cleanOwnedLocations);
 
    /**
     * Provides annotation-compatible names for the enclosing enum.
@@ -20,6 +21,7 @@ public enum DataCleaner implements DataRipper<DataCleaner> {
     */
    public static final class Data {
       public static final String OWNED_SKILLS = "OWNED_SKILLS";
+      public static final String OWNED_LOCATIONS = "OWNED_LOCATIONS";
 
       private Data() {
       }

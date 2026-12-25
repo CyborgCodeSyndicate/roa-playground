@@ -1,8 +1,11 @@
 package io.cyborgcode.roa.usage.common.data.cleaner;
 
 import io.cyborgcode.roa.framework.quest.SuperQuest;
+import io.cyborgcode.roa.usage.common.data.LocationStorageKey;
 import io.cyborgcode.roa.usage.common.data.SkillStorageKey;
+import io.cyborgcode.roa.usage.db.queries.LocationQueries;
 import io.cyborgcode.roa.usage.db.queries.SkillQueries;
+import io.cyborgcode.roa.usage.ui.model.LocationDraft;
 import io.cyborgcode.roa.usage.ui.model.SkillDraft;
 import java.util.List;
 
@@ -43,6 +46,27 @@ public final class DataCleanerFunctions {
                   .queryAndValidate(SkillQueries.OWNED_REMAINDER.matching(skill.getName(), skill.getDescription()),
                         rows(0));
          }
+      }
+   }
+
+   /** Removes captured location identities and names registered before creation in this quest. */
+   public static void cleanOwnedLocations(SuperQuest quest) {
+      for (LocationStorageKey key : LocationStorageKey.creationKeys()) {
+         LocationDraft draft = quest.getStorage().get(key, LocationDraft.class);
+         if (draft == null) {
+            continue;
+         }
+         Integer id = quest.getStorage().get(key.identifierKey(), Integer.class);
+         if (id != null) {
+            quest
+                  .use(RING_OF_DB)
+                  .query(LocationQueries.DELETE_BY_ID.identified(id))
+                  .queryAndValidate(LocationQueries.BY_ID.identified(id), rows(0));
+         }
+         quest
+               .use(RING_OF_DB)
+               .query(LocationQueries.DELETE_OWNED.named(draft.getName()))
+               .queryAndValidate(LocationQueries.BY_NAME.named(draft.getName()), rows(0));
       }
    }
 }

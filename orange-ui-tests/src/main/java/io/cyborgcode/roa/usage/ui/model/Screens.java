@@ -7,7 +7,8 @@ package io.cyborgcode.roa.usage.ui.model;
  */
 public enum Screens {
    LOGIN("/auth/login"),
-   SKILLS("/admin/viewSkills");
+   SKILLS("/admin/viewSkills"),
+   LOCATIONS("/admin/viewLocations");
 
    private final String path;
 
