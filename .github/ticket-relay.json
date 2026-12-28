@@ -1,0 +1,6 @@
+{
+  "jira": { "readyLabel": "ai-ready" },
+  "agent": { "provider": "claude" },
+  "accounts": { "mode": "personal" },
+  "allowPublicRepository": true
+}
