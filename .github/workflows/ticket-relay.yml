@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: CyborgCodeSyndicate/ticket-relay
-          ref: b7998e32947662923f0243632374969f9d305303
+          ref: e62a37bed169fd4e0343cc081f75f146affc545f
           token: ${{ secrets.RELAY_READ_TOKEN }}
           path: .ticket-relay
           persist-credentials: false
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: CyborgCodeSyndicate/ticket-relay
-          ref: b7998e32947662923f0243632374969f9d305303
+          ref: e62a37bed169fd4e0343cc081f75f146affc545f
           token: ${{ secrets.RELAY_READ_TOKEN }}
           path: .ticket-relay
           persist-credentials: false
@@ -76,7 +76,7 @@ jobs:
           mvn-repositories: github-roa-libraries:https://maven.pkg.github.com/CyborgCodeSyndicate/roa-libraries:true
       # The ROA libraries are downloaded before the agent starts, so that it needs no token for them.
       - name: Download the Maven dependencies
-        if: matrix.session.key != 'doctor'
+        if: matrix.session.key != 'doctor' && matrix.session.provider != 'claude-cloud'
         continue-on-error: true
         env:
           PACKAGES_USER: ${{ github.actor }}
@@ -85,7 +85,8 @@ jobs:
           for module in roa-e2e-check orange-ui-tests orange-hybrid-tests orange-api-test; do
             mvn -q -B -f "$module/pom.xml" dependency:go-offline || echo "::warning::Not every dependency of $module was downloaded."
           done
-      - run: npm install --global @anthropic-ai/claude-code@2.1.355
+      - if: matrix.session.provider != 'claude-cloud'
+        run: npm install --global @anthropic-ai/claude-code@2.1.355
       - uses: ./.ticket-relay
         with:
           run: session
