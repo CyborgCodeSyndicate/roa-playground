@@ -1,0 +1,37 @@
+# Wakes paused ticket-relay sessions somebody wrote to in Slack, and restarts sessions whose machine went away.
+name: ticket-relay-tend
+
+on:
+  schedule:
+    # Not on the full hour or quarter: GitHub delays and drops schedules when most of them are due.
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  tend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: ticket-relay-tend
+    permissions: { contents: read, actions: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { sparse-checkout: .github, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: CyborgCodeSyndicate/ticket-relay
+          ref: e62a37bed169fd4e0343cc081f75f146affc545f
+          token: ${{ secrets.RELAY_READ_TOKEN }}
+          path: .ticket-relay
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22 }
+      - uses: ./.ticket-relay
+        with:
+          run: tend
+          workflow: ticket-relay.yml
+          jira-url: ${{ secrets.JIRA_URL }}
+          jira-email: ${{ secrets.JIRA_EMAIL }}
+          jira-api-token: ${{ secrets.JIRA_API_TOKEN }}
+          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
