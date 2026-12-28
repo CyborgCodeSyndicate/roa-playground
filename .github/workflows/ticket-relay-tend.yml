@@ -3,7 +3,8 @@ name: ticket-relay-tend
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Not on the full hour or quarter: GitHub delays and drops schedules when most of them are due.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions: {}
