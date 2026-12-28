@@ -1,6 +1,10 @@
 {
   "jira": { "readyLabel": "ai-ready" },
-  "agent": { "provider": "claude" },
+  "agent": {
+    "provider": "claude-cloud",
+    "cloudTask": "https://api.anthropic.com/v1/claude_code/routines/trig_01HoaGemPt9WWJ9RoJacbjEk/fire"
+  },
   "accounts": { "mode": "personal" },
+  "session": { "idleMinutes": 120 },
   "allowPublicRepository": true
 }
