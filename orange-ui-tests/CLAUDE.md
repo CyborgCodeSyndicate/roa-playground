@@ -1,18 +1,10 @@
 ## OrangeHRM session context
 
-At the start of each new session, the main agent must read [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md) before any OrangeHRM-related work. Check the module's current configuration alongside it, and pass relevant application facts to delegated specialists.
-
-Keep APP-KNOWLEDGE.md limited to application features, navigation, roles, business rules, API/DB facts and credential references. Do not add ticket details, task progress, dates, implementation history, ROA components, enums, framework internals or repository setup/troubleshooting. Put implementation guidance in README.md, setup/troubleshooting in AI-SETUP.md, and execution results in the workflow run artifacts.
-
-## Java code style and Checkstyle
-
-For new or modified Java files, follow the project's existing code style and Checkstyle configuration where provided. When no applicable style rule is provided, match the surrounding code. If the project provides Checkstyle, use it to check changed Java files when available and report any remaining violations or validation limitations. Install or introduce style tooling only when requested. In every added or modified enum, declare each enum constant on its own line.
-
-In ROA fluent chains, put the receiver on its own line and use the continuation indentation from the applicable project configuration. If none is specified, match nearby chains. Put each custom service method call and each other call (`use`, `open`, `awaitScreen`, `drop`, `complete`) on its own line. For built-in ROA component services, keep the component selector and its action or validation together, for example `.radio().select(...)` or `.button().click(...)`. Wrap long argument lists as needed without separating the selector from the action.
+OrangeHRM facts are in [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md). Read it before any OrangeHRM work and check the module's current configuration alongside it. Implementation guidance goes in README.md; setup and troubleshooting go in AI-SETUP.md.
 
 ## Project organization
 
-Keep `DataCreator`, `DataCleaner` and `Preconditions` as enum registries with annotation-compatible `Data` constants. Delegate their behavior to final function classes in their respective packages (`DataCreatorFunctions`, `DataCleanerFunctions`, `PreconditionFunctions`). Cleaners call underlying ROA rings directly and share any necessary per-quest ownership/lease state with the fixture lifecycle. Keep data factories in `common/data/creator` and UI data models and screen routes in `ui/model`; keep table rows in `ui/model/tables`. `ui/elements` contains element enums and table registration, type and readiness. Put table field mappings on the row model in a nested holder when ROA reflection inspects declared fields. Keep login-only success locators within the login client. Place DB result-path enums in `db/extractors` and DB assertion helper classes in `db/assertions`.
+Cleaners call underlying ROA rings directly and share any necessary per-quest ownership/lease state with the fixture lifecycle. Keep screen routes in `ui/model` and DB assertion helper classes in `db/assertions`.
 
 <!-- BEGIN AI CONFIG: ccs-ai-mcp-notes -->
 <!-- Managed by the AI CONFIG setup skill. Edits inside this block are overwritten. -->

@@ -120,11 +120,8 @@ the relevant status/business fields with the UI result. Login supports origin-sc
 site authentication followed by the application form; browser/Grid compatibility
 requires runtime verification. Keep authentication traffic out of attachments.
 
-Create unique fixtures, track their IDs and register cleanup through the normal
-creator/journey/cleaner mechanisms, including after failure. Preserve seed accounts
-and other users' records; do not rely on empty tables, fixed totals or test order.
-Respect entity-specific deletion behavior and dependencies. Report residual owned
-records instead of deleting broad ranges or resetting the shared environment.
+Preserve seed accounts and other users' records. Respect entity-specific
+deletion behavior and dependencies, and never reset the shared environment.
 
 Keep total team concurrency around ten test threads across developers and CI.
 Benchmarks belong on an isolated local deployment. Environment resets, migrations,

@@ -32,13 +32,8 @@ The root aggregator also builds `roa-e2e-check`, whose POM requires Java 25.
 Run root reactor builds with JDK 25 or newer; JDK 21 cannot compile release 25.
 The UI module retains its own parent-defined compilation target.
 
-On this machine, a portable Corretto 25 JDK is installed outside Git under
-`%LOCALAPPDATA%\Java\corretto-25`, with its official SHA256 verified. The personal
-`%USERPROFILE%\mavenrc_pre.cmd` selects it only when Maven starts in the
-`roa-playground` root; other working directories keep their existing JAVA_HOME.
-IntelliJ's embedded Maven runner does not use that command-script hook: select
-JDK 25 or newer for a root reactor build in its Maven runner/importer settings.
-No repository Java target or global MCP setting is changed by this local selection.
+IntelliJ's embedded Maven runner uses its own JDK setting: select JDK 25 or newer
+for a root reactor build in its Maven runner/importer settings.
 
 ## Database tunnel and client configuration
 
@@ -181,28 +176,6 @@ registrations were inspected. Live Toolbox initialization was attempted and fail
 because `127.0.0.1:3307` refused the connection. DB authentication, MCP tool listing
 and metadata reads remain unverified until you start the tunnel. No tunnel was
 created, restarted or closed.
-
-## Atlassian MCP and client reload
-
-`mcp.servers.atlassian.enabled: true` in `ai-config.yaml` enables the optional server.
-The installed CCS v0.0.3 setup generator configured **both Codex and Claude**, retaining
-the existing marketplace pin, with `https://mcp.atlassian.com/v2/mcp` and native OAuth.
-For later regeneration, run the installed `ccs-base` setup for `roa` with
-`provider=codex,claude features=ui,db ref=v0.0.3`; no marketplace/framework edits or
-global MCP registration are required.
-
-Reload/reconnect the module's MCP servers or start a new client session after these
-configuration changes. If authentication is required, run `codex mcp login atlassian`
-from this module, or in Claude use `/mcp` -> `atlassian` -> Authenticate. Complete
-native browser consent; never save OAuth tokens in repository files. A successful
-read of `getAccessibleAtlassianResources` verifies the connected session without
-changing Jira/Confluence data. New clients and other developers may need their own
-sign-in. Tool approval prompts remain in place.
-
-On **13 December 2026**, the current session's read-only
-`getAccessibleAtlassianResources` call succeeded after setup. Codex's module-local
-registration reports native OAuth. This does not authenticate a different client's
-session, so Claude or a freshly restarted client may still request consent.
 
 <!-- BEGIN AI CONFIG: ccs-ai-developer-setup-claude -->
 <!-- Managed by the AI CONFIG setup skill. Edits inside this block are overwritten. -->
