@@ -1,5 +1,7 @@
 package io.cyborgcode.roa.usage.ui;
 
+import static io.cyborgcode.roa.ui.config.UiConfigHolder.getUiConfig;
+
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
 import io.cyborgcode.roa.ui.service.fluent.ButtonServiceFluent;
@@ -11,6 +13,8 @@ import io.cyborgcode.roa.ui.service.fluent.SelectServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.UiServiceFluent;
 import io.cyborgcode.roa.ui.service.fluent.ValidationServiceFluent;
 import io.cyborgcode.roa.ui.service.tables.TableServiceFluent;
+import io.cyborgcode.roa.usage.ui.elements.Pages;
+import io.cyborgcode.roa.usage.ui.functions.SharedUiFunctions;
 
 public class AppUiService extends UiServiceFluent<AppUiService> {
 
@@ -52,4 +56,17 @@ public class AppUiService extends UiServiceFluent<AppUiService> {
         return getValidation();
     }
 
+    /** Opens a page in a desktop window. */
+    public AppUiService open(Pages page) {
+        getNavigation().navigate(getUiConfig().baseUrl() + page.path());
+        SharedUiFunctions.useDesktopWindow(getDriver());
+        return this;
+    }
+
+    /** Checks the title of the page; validateTextInField misses it behind the empty text node before it. */
+    public AppUiService validateHeading(String expected) {
+        String heading = SharedUiFunctions.headingOf(getDriver());
+        validate(soft -> soft.assertThat(heading).as("Heading of the page").isEqualTo(expected));
+        return this;
+    }
 }
