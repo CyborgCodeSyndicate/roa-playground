@@ -1,0 +1,25 @@
+# A test, not for main: can a GitHub job put a message into a session in the Claude app, with a token of
+# `claude setup-token`? And does the message wake a session that sleeps?
+name: test-message-into-session
+on:
+  push: { branches: [test/message-into-session] }
+permissions: {}
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SESSION: session_018BG7uh6j4vEVDoZqkzr52o
+    steps:
+      - run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - name: At once
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_GANDALF }}" }
+        run: |
+          echo "[Automatic test 1 of 2, from a GitHub job, not typed by a person] Delivery works. Nothing to do." |
+            claude -p --cloud "$SESSION" --output-format json
+      - run: sleep 1200
+      - name: After 20 minutes
+        env: { CLAUDE_CODE_OAUTH_TOKEN: "${{ secrets.CLAUDE_GANDALF }}" }
+        run: |
+          echo "[Automatic test 2 of 2, from a GitHub job, not typed by a person] If the session slept, this woke it. Nothing to do but note the time." |
+            claude -p --cloud "$SESSION" --output-format json
