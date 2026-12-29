@@ -21,6 +21,11 @@ mvn -B -f orange-ui-tests/pom.xml test -Pstaging
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.
 
+Without that token or without the shared test server, for example in a Claude
+cloud session, `orange-ui-tests/local-app/start.sh` builds the libraries from
+their public source and starts OrangeHRM and a browser with Docker. Run the
+tests against it with `-Pe2e,dev`.
+
 ## AI configuration
 
 | What | Where |
