@@ -46,6 +46,29 @@
 
     <profiles>
         <profile>
+            <id>dev</id>
+            <properties>
+                <ui.config.file>config-dev</ui.config.file>
+                <db.config.file>config-dev</db.config.file>
+                <framework.config.file>config-dev</framework.config.file>
+                <test.data.file>test_data-dev</test.data.file>
+            </properties>
+            <!-- The driver list from GitHub: cloud sessions can't reach the default address. -->
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <systemPropertyVariables>
+                                <wdm.chromeLastGoodVersionsUrl>https://raw.githubusercontent.com/GoogleChromeLabs/chrome-for-testing/main/data/last-known-good-versions-with-downloads.json</wdm.chromeLastGoodVersionsUrl>
+                                <wdm.chromeGoodVersionsUrl>https://raw.githubusercontent.com/GoogleChromeLabs/chrome-for-testing/main/data/known-good-versions-with-downloads.json</wdm.chromeGoodVersionsUrl>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
             <id>staging</id>
             <properties>
                 <ui.config.file>config-staging</ui.config.file>

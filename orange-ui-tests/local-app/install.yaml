@@ -1,0 +1,24 @@
+database:
+  hostName: db
+  hostPort: 3306
+  databaseName: orangehrm
+  privilegedDatabaseUser: root
+  privilegedDatabasePassword: local-only
+  useSameDbUserForOrangeHRM: y
+  orangehrmDatabaseUser: ~
+  orangehrmDatabasePassword: ~
+  isExistingDatabase: n
+  enableDataEncryption: n
+organization:
+  name: OrangeHRM
+  country: US
+admin:
+  adminUserName: Admin
+  adminPassword: Local-only-1423
+  adminEmployeeFirstName: Local
+  adminEmployeeLastName: Admin
+  workEmail: admin@example.com
+  contactNumber: ~
+  registrationConsent: false
+license:
+  agree: y
