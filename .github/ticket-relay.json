@@ -2,7 +2,8 @@
   "jira": { "readyLabel": "ai-ready" },
   "agent": {
     "provider": "claude-cloud",
-    "cloudTask": "https://api.anthropic.com/v1/claude_code/routines/trig_01HoaGemPt9WWJ9RoJacbjEk/fire"
+    "cloudTask": "https://api.anthropic.com/v1/claude_code/routines/trig_01HoaGemPt9WWJ9RoJacbjEk/fire",
+    "taskCommand": "{skill}roa:automate-tests {task.key} env=dev mode=collaborative"
   },
   "accounts": { "mode": "personal" },
   "session": { "idleMinutes": 60, "waitHours": 24 },
