@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: CyborgCodeSyndicate/ticket-relay
-          ref: d821dc0e637ae85544acba1d8d8f703e6e88534d
+          ref: 13a72207910d7d9db1222531e73301d3f24a713a
           token: ${{ secrets.RELAY_READ_TOKEN }}
           path: .ticket-relay
           persist-credentials: false
