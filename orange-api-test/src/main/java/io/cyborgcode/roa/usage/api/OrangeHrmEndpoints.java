@@ -30,6 +30,7 @@ public enum OrangeHrmEndpoints implements Endpoint<OrangeHrmEndpoints> {
     POST_USER(POST, "/api/v2/admin/users"),
     DELETE_USERS(DELETE, "/api/v2/admin/users"),
     GET_LEAVE_PERIOD(GET, "/api/v2/leave/leave-period"),
+    GET_LEAVE_PERIODS(GET, "/api/v2/leave/leave-periods"),
     GET_WORKWEEK(GET, "/api/v2/leave/workweek"),
     GET_HOLIDAYS(GET, "/api/v2/leave/holidays"),
     POST_LEAVE_TYPE(POST, "/api/v2/leave/leave-types"),

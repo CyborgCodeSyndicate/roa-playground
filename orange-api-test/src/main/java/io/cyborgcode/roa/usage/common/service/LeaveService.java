@@ -10,6 +10,7 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_MY_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.PUT_TEAM_LEAVE_REQUEST;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.AVAILABLE_BALANCE;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.BALANCE_PERIODS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ERROR_MESSAGE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ERROR_STATUS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.GRANTED_BALANCE;
@@ -361,8 +362,12 @@ public class LeaveService extends FluentService {
     }
 
     private JsonPath employeeBalance(int leaveTypeId) {
-        quest.use(RING_OF_API).requestAndValidate(
-                asEmployee(GET_LEAVE_BALANCE.withPathParam(LEAVE_TYPE_ID, leaveTypeId)), status(SC_OK));
+        LeaveDates dates = scenario().getDates();
+        var balance = GET_LEAVE_BALANCE.withPathParam(LEAVE_TYPE_ID, leaveTypeId)
+                .withQueryParam(FROM_DATE, dates.from().toString())
+                .withQueryParam(TO_DATE, dates.to().toString());
+        quest.use(RING_OF_API).requestAndValidate(asEmployee(balance), status(SC_OK),
+                Assertion.builder().target(BODY).key(BALANCE_PERIODS.path()).type(LENGTH).expected(1).build());
         return response(GET_LEAVE_BALANCE).jsonPath();
     }
 

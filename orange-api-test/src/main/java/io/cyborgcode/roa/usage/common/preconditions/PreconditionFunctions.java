@@ -4,6 +4,7 @@ import static io.cyborgcode.roa.api.storage.StorageKeysApi.API;
 import static io.cyborgcode.roa.api.validator.RestAssertionTarget.STATUS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_HOLIDAYS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_LEAVE_PERIOD;
+import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_LEAVE_PERIODS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.GET_WORKWEEK;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_EMPLOYEE;
 import static io.cyborgcode.roa.usage.api.OrangeHrmEndpoints.POST_ENTITLEMENT;
@@ -14,7 +15,9 @@ import static io.cyborgcode.roa.usage.api.OrangeHrmFields.EMPLOYEE_NUMBER;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.HOLIDAY_DATES;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.ID;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.PERIOD_END;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.PERIOD_ENDS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.PERIOD_START;
+import static io.cyborgcode.roa.usage.api.OrangeHrmFields.PERIOD_STARTS;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.TOTAL;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_FRIDAY;
 import static io.cyborgcode.roa.usage.api.OrangeHrmFields.WORKWEEK_MONDAY;
@@ -66,6 +69,7 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -228,7 +232,15 @@ final class PreconditionFunctions {
         }
         LocalDate today = quest.use(RING_OF_LEAVE_PERSISTENCE).serverDate();
         verifyWorkweek(quest);
-        return nextWorkingWeekend(today, start, end, readHolidays(quest, start, end));
+        return nextWorkingWeekend(quest, today, start, end).orElseGet(() -> {
+            JsonPath periods = readCalendar(quest, GET_LEAVE_PERIODS).jsonPath();
+            LocalDate nextStart = end.plusDays(1);
+            int index = periods.getList(PERIOD_STARTS.path(), String.class).indexOf(nextStart.toString());
+            Assertions.assertTrue(index >= 0, "OrangeHRM lists the leave period starting " + nextStart);
+            LocalDate nextEnd = LocalDate.parse(periods.getList(PERIOD_ENDS.path(), String.class).get(index));
+            return nextWorkingWeekend(quest, today, nextStart, nextEnd).orElseThrow(() ->
+                    new IllegalStateException("No future working Friday-to-Monday range in the current or next leave period"));
+        });
     }
 
     private static List<LocalDate> futureFullWorkingDays(SuperQuest quest, LeaveDates period, int count) {
@@ -285,16 +297,17 @@ final class PreconditionFunctions {
                 () -> OrangeHrmResponseExtractors.validateField(quest, workweek, WORKWEEK_MONDAY.path(), FULL_WORKING_DAY));
     }
 
-    private static LeaveDates nextWorkingWeekend(LocalDate today, LocalDate start, LocalDate end, Set<LocalDate> holidays) {
+    private static Optional<LeaveDates> nextWorkingWeekend(SuperQuest quest, LocalDate today, LocalDate start, LocalDate end) {
+        Set<LocalDate> holidays = readHolidays(quest, start, end);
         LocalDate earliest = earliestRequestDate(today, start);
         LocalDate friday = earliest.with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY));
         while (!friday.plusDays(DAYS_TO_MONDAY).isAfter(end)) {
             LocalDate monday = friday.plusDays(DAYS_TO_MONDAY);
             if (!holidays.contains(friday) && !holidays.contains(monday)) {
-                return new LeaveDates(start, end, friday, monday, List.of(friday, monday));
+                return Optional.of(new LeaveDates(start, end, friday, monday, List.of(friday, monday)));
             }
             friday = friday.plusWeeks(1);
         }
-        throw new IllegalStateException("Current leave period has no future working Friday-to-Monday range");
+        return Optional.empty();
     }
 }
