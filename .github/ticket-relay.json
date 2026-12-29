@@ -6,6 +6,6 @@
     "taskCommand": "{skill}roa:automate-tests {task.key} env=dev mode=collaborative"
   },
   "accounts": { "mode": "personal" },
-  "session": { "idleMinutes": 60, "waitHours": 24 },
+  "session": { "idleMinutes": 1440, "waitHours": 24 },
   "allowPublicRepository": true
 }

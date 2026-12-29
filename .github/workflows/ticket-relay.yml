@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   relay:
-    uses: CyborgCodeSyndicate/ticket-relay/.github/workflows/relay.yml@1ac77cf687cdad726dafc627bf9f46a1348631b5
+    uses: CyborgCodeSyndicate/ticket-relay/.github/workflows/relay.yml@94e64dbaeacf6108e6e981fa41b4e5909acbb4ac
     permissions: { contents: write, actions: write }
     secrets: inherit
     with:
