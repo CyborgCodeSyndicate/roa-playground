@@ -1,98 +1,22 @@
-# A labelled Jira ticket starts this workflow; it runs the ticket's Claude Code or Codex session and
-# connects it with a Slack channel. `ticket: doctor` checks the setup.
-# CyborgCodeSyndicate/ticket-relay is private, and a public repository cannot use a private action
-# directly, so each job checks it out first with RELAY_READ_TOKEN.
+# A labelled Jira ticket starts this workflow; the steps are in CyborgCodeSyndicate/ticket-relay.
+# `ticket: doctor` checks the setup.
 name: ticket-relay
+# `tend` finds the ticket of a run in this title.
 run-name: ticket-relay ${{ inputs.ticket }}
 
 on:
   workflow_dispatch:
     inputs:
-      ticket: { description: "Jira key such as SCRUM-12, or doctor", required: true, type: string }
+      ticket: { description: "Jira key such as ABC-123, or doctor", required: true, type: string }
       restart: { description: "Replace the session by a new one", type: boolean, default: false }
 
 permissions: {}
 
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency: ticket-relay-plan-${{ inputs.ticket }}
-    permissions: { contents: read }
-    outputs:
-      sessions: ${{ steps.plan.outputs.sessions }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { sparse-checkout: .github, persist-credentials: false }
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: CyborgCodeSyndicate/ticket-relay
-          ref: fbb0c978a2263efc408ed0b652d77aea1d4b10f2
-          token: ${{ secrets.RELAY_READ_TOKEN }}
-          path: .ticket-relay
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with: { node-version: 22 }
-      - id: plan
-        uses: ./.ticket-relay
-        with:
-          run: plan
-          ticket: ${{ inputs.ticket }}
-          restart: ${{ inputs.restart }}
-          jira-url: ${{ secrets.JIRA_URL }}
-          jira-email: ${{ secrets.JIRA_EMAIL }}
-          jira-api-token: ${{ secrets.JIRA_API_TOKEN }}
-          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
-
-  session:
-    needs: plan
-    if: needs.plan.outputs.sessions != '[]' && needs.plan.outputs.sessions != ''
-    strategy:
-      fail-fast: false
-      matrix: { session: "${{ fromJSON(needs.plan.outputs.sessions) }}" }
-    name: session ${{ matrix.session.key }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 355
-    permissions: { contents: write, actions: write, packages: read }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false }
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: CyborgCodeSyndicate/ticket-relay
-          ref: fbb0c978a2263efc408ed0b652d77aea1d4b10f2
-          token: ${{ secrets.RELAY_READ_TOKEN }}
-          path: .ticket-relay
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with: { node-version: 22 }
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: 27
-          server-id: github-roa-libraries
-          server-username-env-var: PACKAGES_USER
-          server-password-env-var: PACKAGES_TOKEN
-          mvn-repositories: github-roa-libraries:https://maven.pkg.github.com/CyborgCodeSyndicate/roa-libraries:true
-      # The ROA libraries are downloaded before the agent starts, so that it needs no token for them.
-      - name: Download the Maven dependencies
-        if: matrix.session.key != 'doctor' && matrix.session.provider != 'claude-cloud'
-        continue-on-error: true
-        env:
-          PACKAGES_USER: ${{ github.actor }}
-          PACKAGES_TOKEN: ${{ github.token }}
-        run: |
-          for module in roa-e2e-check orange-ui-tests orange-hybrid-tests orange-api-test; do
-            mvn -q -B -f "$module/pom.xml" dependency:go-offline || echo "::warning::Not every dependency of $module was downloaded."
-          done
-      - if: matrix.session.provider != 'claude-cloud'
-        run: npm install --global @anthropic-ai/claude-code@2.1.355
-      - uses: ./.ticket-relay
-        with:
-          run: session
-          session: ${{ toJSON(matrix.session) }}
-          agent-credential: ${{ secrets[matrix.session.secret || 'NONE'] }}
-          jira-url: ${{ secrets.JIRA_URL }}
-          jira-email: ${{ secrets.JIRA_EMAIL }}
-          jira-api-token: ${{ secrets.JIRA_API_TOKEN }}
-          slack-bot-token: ${{ secrets.SLACK_BOT_TOKEN }}
+  relay:
+    uses: CyborgCodeSyndicate/ticket-relay/.github/workflows/relay.yml@1ac77cf687cdad726dafc627bf9f46a1348631b5
+    permissions: { contents: write, actions: write }
+    secrets: inherit
+    with:
+      ticket: ${{ inputs.ticket }}
+      restart: ${{ inputs.restart }}
