@@ -1,0 +1,47 @@
+name: ROA validation
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: OrangeHRM test environment
+        required: true
+        type: choice
+        default: staging
+        options:
+          - staging
+          - dev
+      tagsInclude:
+        description: JUnit tags to include
+        required: false
+        default: shared
+      tagsExclude:
+        description: JUnit tags to exclude
+        required: false
+        default: interception
+
+jobs:
+  run:
+    uses: CyborgCodeSyndicate/roa-github-workflows/.github/workflows/roa-tests.yml@orangehrm-test-secrets
+    with:
+      kind: ui
+      project_module: roa-e2e-check
+      java_version: '27'
+      test_profiles: e2e,${{ inputs.environment }}
+      tags_include: ${{ inputs.tagsInclude }}
+      tags_exclude: ${{ inputs.tagsExclude }}
+      max_methods_per_job: 4
+      github_environment: ${{ inputs.environment == 'dev' && 'orangehrm-dev' || 'orangehrm-shared' }}
+      mvn_secret_test_args: |
+        username=ORANGEHRM_ADMIN_USER
+        password=ORANGEHRM_ADMIN_PASSWORD
+        site.username=ORANGEHRM_SITE_USER
+        site.password=ORANGEHRM_SITE_PASSWORD
+      grid_hub_image: selenium/hub:4.44.0
+      grid_node_image: selenium/node-chrome:4.44.0
+      grid_node_max_sessions: 3
+      pages_publish: true
+    secrets: inherit

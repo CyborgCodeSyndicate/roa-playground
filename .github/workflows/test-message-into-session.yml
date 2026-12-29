@@ -1,0 +1,15 @@
+# A test, not for main: does a message on a git reference wake a session in the Claude app that has gone to sleep?
+name: test-message-into-session
+on:
+  push: { branches: [test/message-into-session] }
+permissions: { contents: write }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sleep 600
+      - run: |
+          commit=$(git -c user.name=Test -c user.email=test@localhost commit-tree 'HEAD^{tree}' -m "{\"text\":\"Automatic test, left at $(date -u +%T) UTC\"}")
+          git push origin "$commit:refs/ticket-relay/TEST-$GITHUB_RUN_ID"
