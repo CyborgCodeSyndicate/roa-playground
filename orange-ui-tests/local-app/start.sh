@@ -10,7 +10,16 @@ VERSION=$(sed -n '/<parent>/,/<\/parent>/s/.*<version>\(.*\)<\/version>.*/\1/p' 
 if [ ! -d "$HOME/.m2/repository/io/cyborgcode/roa/roa-parent/$VERSION" ]; then
   echo "Building the ROA libraries $VERSION from their public source (about 2 minutes)"
   source=$(mktemp -d)
-  git clone -q --depth 1 --branch "v$VERSION" -c advice.detachedHead=false https://github.com/CyborgCodeSyndicate/roa-libraries "$source"
+  git clone -q https://github.com/CyborgCodeSyndicate/roa-libraries "$source"
+  case "$VERSION" in
+    *-SNAPSHOT-*)
+      # 0.0.0-SNAPSHOT-<commit>-<run>: the source says 0.0.0, the version is set when it is published.
+      commit=${VERSION#*-SNAPSHOT-}
+      git -C "$source" checkout -q --detach "${commit%%-*}"
+      grep -rlF '<version>0.0.0</version>' --include=pom.xml "$source" | xargs sed -i "s#<version>0\.0\.0</version>#<version>$VERSION</version>#"
+      ;;
+    *) git -C "$source" checkout -q --detach "v$VERSION" ;;
+  esac
   mvn -q -B -f "$source/pom.xml" install -Dmaven.test.skip=true -DskipTests -Dspotbugs.skip=true > "$source.log" 2>&1 \
     || { tail -40 "$source.log"; exit 1; }
   rm -rf "$source"
