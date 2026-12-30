@@ -1,0 +1,27 @@
+# OrangeHRM on this machine, for writing and running UI tests without the shared test server.
+# Every name and password here exists only in these containers. start.sh starts them.
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: local-only
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+    ports: ["127.0.0.1:3307:3306"]
+  app:
+    image: orangehrm/orangehrm:5.9
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:8089:80"]
+  browser:
+    image: selenium/standalone-chrome:latest
+    network_mode: host
+    shm_size: 2gb
+    environment:
+      SE_START_VNC: "false"
+      SE_OFFLINE: "true"
+      SE_NODE_MAX_SESSIONS: "4"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
