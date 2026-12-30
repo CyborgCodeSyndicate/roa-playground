@@ -1,0 +1,18 @@
+/target/
+/roa-e2e-check/target/
+/roa-e2e-check/*.log
+/logs/
+/*.log
+/grouped-tests*.json
+/.playwright-mcp/
+/.env
+/.env.*
+/environment/.env.*
+/.idea/
+*.iml
+
+# AI workflow run folders: working files of one session
+/.ccs-ai/runs/
+
+# Maven build output, in every module
+target/
