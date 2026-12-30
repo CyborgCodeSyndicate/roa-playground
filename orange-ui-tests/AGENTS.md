@@ -4,7 +4,7 @@ OrangeHRM facts are in [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md). Read it before any 
 
 ## Project organization
 
-Cleaners call underlying ROA rings directly and share any necessary per-quest ownership/lease state with the fixture lifecycle. Keep screen routes in `ui/model` and DB assertion helper classes in `db/assertions`.
+Keep screen routes in `ui/model` and DB assertion helper classes in `db/assertions`.
 
 <!-- BEGIN AI CONFIG: ccs-ai-mcp-notes -->
 <!-- Managed by the AI CONFIG setup skill. Edits inside this block are overwritten. -->

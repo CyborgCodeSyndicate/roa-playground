@@ -1,30 +1,13 @@
 ## OrangeHRM test runtime
 
-Read [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md), especially its canonical credential table,
-and the [module runner setup](README.md#orangehrm-credentials-and-local-runners).
-Keep all twelve `ORANGEHRM_*` inputs in the private process environment or CI secret
-store. They are test runtime inputs, separate from MCP tokens.
+The [OrangeHRM credential table](APP-KNOWLEDGE.md#canonical-credentials)
+lists the twelve `ORANGEHRM_*` inputs. Supply them through the private process
+environment or CI secret store. These test inputs are separate from MCP tokens.
 
-After changing Windows user environment variables, fully exit and restart IntelliJ,
-terminals and assistant processes. Reload the Maven project after dependency changes.
-ROA resolves DB credentials through OWNER in both Maven and direct JUnit runs.
-Maven supplies the resource selectors.
-Explicit DB properties or values in the selected DB resource can supply credentials
-independently of the corresponding environment variables.
-
-CI must forward secrets under the canonical names to the actual Maven execution step.
-Any DB worker also needs its own authorized SSH tunnel.
-Keep Surefire's passing-test JVM-property XML dump disabled and never dump runtime
-configuration or authentication traffic into logs/attachments. Direct IDE reporters
-need their own review because they bypass Surefire configuration.
-
-**Credential reporting:** the updated parent masks sensitive configuration values
-in Allure `environment.properties` and supports scoped sensitive UI input. The
-module uses those APIs. OWNER resolves DB environment bindings without copying
-secrets into JVM properties. Surefire's properties option protects passing tests
-only. Externally supplied JVM-secret properties can
-appear in failed XML, so use the canonical environment inputs for live runs. See the
-[runner documentation](README.md#orangehrm-credentials-and-local-runners) for details.
+The [module runner setup](README.md#orangehrm-credentials-and-local-runners)
+covers OWNER bindings and reporting for Maven and direct JUnit runs.
+Each DB worker needs its own authorized SSH tunnel. See the
+[CI setup](#ci-credential-and-connectivity-setup) for runner requirements.
 
 ## Root reactor toolchain
 
@@ -79,9 +62,8 @@ It runs Maven on each matrix worker without SSH tunnel bootstrap. Its selected
 entries when configuring credentials. JSON-property and environment-variable
 delivery are separate mechanisms.
 
-Forward the canonical names from Actions secrets to the step that actually starts
-Maven, including through reusable workflows. Laptop variables are unavailable on
-CI workers. Each DB worker needs a separately authorized CI SSH key, verified host
+Forward the canonical `ORANGEHRM_*` names to the Maven step on each CI worker.
+Each DB worker needs a separately authorized CI SSH key, verified host
 identity, noninteractive authentication and an active tunnel in the test JVM's
 network environment. A tunnel on a laptop, another job or a browser Grid container
 does not provide the test JVM's localhost connection. Check DB authentication and

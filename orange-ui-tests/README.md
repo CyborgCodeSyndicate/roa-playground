@@ -46,9 +46,8 @@ in a selected DB resource can supply a credential without its environment input.
 ROA resolves environment credentials through OWNER without copying them into
 JVM properties.
 
-In IntelliJ, reload the Maven project and run with the module's test classpath.
-Fully exit and restart IntelliJ, terminals and assistant processes after changing
-Windows user environment variables so they inherit the new values.
+In IntelliJ, use the UI module's test classpath and restart the IDE after
+changing Windows user environment variables.
 
 Surefire's XML JVM-property dump is disabled for passing tests. Caller-supplied
 JVM secrets can still appear in failed-suite XML, so use the canonical environment
@@ -69,8 +68,7 @@ rows. The empty-name case checks that the rejected submission produces no record
 with its unique description and that its control skill retains its original ID,
 name and description.
 
-The creator, cleaner and precondition enums delegate to their corresponding final
-function classes. SkillScenario and Screens live with UI models. SkillRow.Fields
+SkillScenario and Screens live with UI models. SkillRow.Fields
 contains field mappings in a nested holder to avoid ROA row-field reflection,
 while Tables owns registration and readiness. DataCleanerFunctions uses the DB
 ring directly and reads registered mutation details and verified IDs from the
@@ -83,11 +81,11 @@ Skills methods use JUnit CONCURRENT execution. For a bounded run, select one for
 and fixed parallelism/max-pool-size 5 with the existing JUnit configuration; this
 leaves five slots of the shared approximate ten-test budget for other users.
 Coordinate other runners separately; this process cannot enforce their limits.
-Fixtures, quest storage, browser profiles and interception lists are per invocation.
-The Skills checks are scoped to invocation-owned records, so parallel methods
-need no observation lock. Quest storage isolates bookkeeping only. The database
-and Spring beans can still be shared. Every owned fixture has registered cleanup,
-including failure paths. Basic authentication uses per-browser,
+Skills methods operate on independent records and need no observation lock.
+Each invocation owns its browser profile, interception list and Quest storage.
+The database and Spring beans can still be shared.
+
+Basic authentication uses per-browser,
 origin-restricted request-stage Fetch callbacks, avoiding response-pausing conflicts
 with concurrent response capture. Global JUnit parallel settings are unchanged.
 
@@ -102,10 +100,8 @@ failed XML/log/metadata without password values. These checks cover the canonica
 environment path; review new reporters and explicit JVM-secret inputs separately.
 Previously contaminated artifacts remain redacted and excluded from reusable evidence.
 
-For CI, expose the canonical environment names in the step that actually starts
-Maven, forwarding secrets through reusable workflows. Laptop variables are not
-available on runners. DB tests require an authorized tunnel on each test worker.
-Existing CI targets the sibling module and is unchanged by this module setup.
+See [CI credential and connectivity setup](AI-SETUP.md#ci-credential-and-connectivity-setup)
+for the current workflow and per-worker tunnel requirements.
 
 ## Implementation and test-data conventions
 
@@ -115,23 +111,20 @@ observe browser-generated traffic through UI interception; no standalone API
 adapter is declared. Read the current POM, resources and folder guides for the
 implemented types rather than treating an application fact as an implemented capability.
 
-Keep endpoint matching narrow, start interception before the UI action and assert
-the relevant status/business fields with the UI result. Login supports origin-scoped
-site authentication followed by the application form; browser/Grid compatibility
-requires runtime verification. Keep authentication traffic out of attachments.
+OrangeHRM login uses site authentication scoped to the configured origin,
+followed by the application form. Verify browser or Grid support before running
+the suite. Keep authentication traffic out of attachments.
 
 Preserve seed accounts and other users' records. Respect entity-specific
 deletion behavior and dependencies, and never reset the shared environment.
 
-Keep total team concurrency around ten test threads across developers and CI.
 Benchmarks belong on an isolated local deployment. Environment resets, migrations,
 deployments and SSH-account administration remain owner-managed.
 
 Application facts originate in the team's `AI-TESTING-GUIDE.md` and `TEAM-GUIDE.md`;
 credential-bearing originals remain private. The sibling `roa-e2e-check` module
 provides implementation references for routes, elements and authentication, not
-proof of the deployed DOM. Reconcile contracts and runtime observations explicitly.
-Keep task progress and execution evidence in workflow run artifacts.
+proof of the deployed DOM.
 
 ## AI configuration
 
