@@ -1,14 +1,11 @@
 # OrangeHRM application knowledge
 
-OrangeHRM Starter 5.9.1 is the application under test. This reference is for test design, implementation, and investigation across UI, API, database, and hybrid scenarios. Read [Start here](#start-here) and only the sections that apply to the task.
+OrangeHRM Starter 5.9.1 is the application under test. This reference is for test design, implementation, and investigation across UI, API, database, and hybrid scenarios. See [Start here](#start-here) for the OrangeHRM contracts and staging restrictions.
 
 ## Start here
 
-1. Read the ticket or supplied scenarios for the expected business outcome, actor, and scope. Use the feature sections below as evidence and leads. Confirm material gaps or disagreements with the requirement owner.
-2. Open the relevant [OpenAPI operation](https://78-18-4-18.sslip.io/docs/), [database table](https://78-18-4-18.sslip.io/docs/db/), or actual screen before choosing assertions. Check the [upstream 5.9.1 source](https://github.com/orangehrm/orangehrm/tree/v5.9.1) when the contract omits details or behavior differs. A matching source tag alone does not establish the deployed Git revision.
-3. Use the layer named by the task. Assert visible behavior in a UI test, the public contract and business effect in an API test, and persistence in a DB check. In a hybrid test, use complementary assertions on the same test-owned records.
-4. Establish the authorized environment, actor credentials, fixture ownership, and cleanup before execution. Pass the relevant section and exact source links to any delegated specialist.
-5. Keep **expected**, **documented**, and **observed** behavior distinct. Report disagreements with the smallest useful evidence. Get a requirement decision before changing an exact expectation.
+- Use the [OpenAPI operation](https://78-18-4-18.sslip.io/docs/), [database table](https://78-18-4-18.sslip.io/docs/db/), or rendered screen for the feature under test. When the contract omits details or behavior differs, consult the [upstream 5.9.1 source](https://github.com/orangehrm/orangehrm/tree/v5.9.1). The source tag alone does not establish the deployed Git revision.
+- Check the [actor and login flow](#actors-and-authentication) and [shared data restrictions](#shared-data-and-safe-cleanup) before using the staging environment.
 
 ## Application and environments
 
@@ -84,13 +81,13 @@ Read the exact operation before coding. Paths below include `/api/v2` for lookup
 
 Common conventions in the guide are a `data` envelope with optional metadata and relationships, HTTP 422 for invalid parameters with `invalidParamKeys`, HTTP 400 for business rule rejections, and HTTP 403 for application permission failures. Confirm each operation and layer. If login fails, locate the failing step before changing test expectations: the site challenge and OrangeHRM session are separate.
 
-Use endpoint enums, request/response models, and JSON paths through the ROA API ring. Assert meaningful response fields and persisted or visible effects as appropriate. Use owned IDs for follow-up reads. The earlier Leave investigation found differences between generated schemas and the 5.9.1 implementation for the balance data and leave breakdown shapes. Inspect a minimal sanitized sample before relying on those schemas. SCRUM-1 confirmed both rejection messages shown above without trailing periods. Keep exact-message assertions tied to the approved requirement.
+The earlier Leave investigation found differences between generated schemas and the 5.9.1 implementation for the balance data and leave breakdown shapes. Inspect a minimal sanitized sample before relying on those schemas. SCRUM-1 confirmed both rejection messages shown above without trailing periods. Keep exact-message assertions tied to the approved requirement.
 
 ## UI journeys
 
-Use the right role and navigate through the relevant module. Keep API fixture setup separate from the UI step under test. Assert the user-visible outcome in the right view, such as the owned request and status in My Leave or the supervisor’s Leave List.
+Employees see their requests and statuses in My Leave. Supervisors use the Leave List for their direct reports.
 
-OrangeHRM uses custom Vue dropdowns, autocomplete fields, date pickers, and filtered or paginated tables. Inspect the rendered control. Prefer stable labels, roles, and container-scoped locators, and verify uniqueness in the intended state. Target owned records by their visible identity, avoid position-based row selection, and wait for observable readiness using ROA UI components. Recheck locators in the running environment when the source or screen changes.
+OrangeHRM uses custom Vue dropdowns, autocomplete fields, date pickers, and filtered or paginated tables. Match the visible record across pages by its identity.
 
 ## Database and hybrid checks
 
@@ -105,13 +102,13 @@ For DBeaver with a built-in tunnel, connect to remote loopback `127.0.0.1:3306` 
 | `hs_hr_emp_reportto` | Supervisor and subordinate employee numbers are `erep_sup_emp_number` and `erep_sub_emp_number`. Reporting mode `1` is direct and `2` is indirect. |
 | `ohrm_work_week` | Calendar day values `0` full working day, `4` half working day, and `8` non-working. |
 
-In hybrid tests, correlate every assertion to the same owned identity. For example, provision the data via API, apply through the UI when the story is about the user journey, confirm the visible result, then query only the corresponding request-day rows if persistence is in scope. Bind parameters in ROA query enums, project only necessary columns, and account for soft deletion or intentional cancellation in the assertion.
+For a leave journey spanning the API, UI and database, match the request shown in the UI to its daily rows by `leave_request_id`. Account for soft deletion and cancellation when checking the resulting state.
 
 ### Database access for agents and tests
 
-Use the `orangehrm-db` MCP when a task needs live schema facts, actual rows, or joins. Use `list_tables` or run `SHOW FULL TABLES`, `SHOW COLUMNS`, and targeted `SELECT` statements through `execute_sql`. To verify a foreign key, inspect `information_schema.KEY_COLUMN_USAGE` or the table definition. Give a specialist the exact schema or data question and share only the findings needed for the test. Skip live DB calls when the task can be completed from the API contract or the documented schema.
+Use the `orangehrm-db` MCP when a task needs live schema facts, actual rows, or joins. Use `list_tables` or run `SHOW FULL TABLES`, `SHOW COLUMNS`, and targeted `SELECT` statements through `execute_sql`. To verify a foreign key, inspect `information_schema.KEY_COLUMN_USAGE` or the table definition.
 
-Use read-only SQL for discovery. Execute `INSERT`, `UPDATE`, or `DELETE` only when the requested testing task calls for it and the affected rows belong to that test. Identify the rows by their owned keys and account for cleanup. Keep repeatable database assertions and fixture operations in ROA via JDBC, using the repository's fixture and cleanup conventions. If MCP access is unavailable, use the relevant documentation or application source and report any essential facts that remain unverified.
+Use read-only SQL for discovery. Execute `INSERT`, `UPDATE`, or `DELETE` only when the requested testing task calls for it and the affected rows belong to that test. If MCP access is unavailable, use the relevant documentation or application source and report any essential facts that remain unverified.
 
 Open the SSH forward in a separate terminal and leave it running.
 
@@ -133,7 +130,7 @@ For agents, launch Codex or Claude Code from `orange-api-test` with [MCP Toolbox
 
 ## Shared data and safe cleanup
 
-- Give each scenario unique fixtures and retain the IDs returned at creation. Keep seed accounts and global settings unchanged. Plan cleanup for partial setup and failures, and use ROA’s test-owned fixture and cleanup mechanisms where applicable.
+- Keep seed accounts and global settings unchanged.
 - Cancel requests before removing their dependent entitlements, accounts, types, or employee records. Use the normal API for each owned resource. Leave requests are cancelled. Leave types, entitlements, and accounts are soft-deleted. Employee removal can be a hard delete. Verify the correct final state for each resource and report any residue.
 - Coordinate parallelism on the shared environment. The team guide targets about ten concurrent test threads across the team. Resets are owner-managed. Browser control, database write access, or a published API operation does not by itself authorize a shared-data mutation.
 

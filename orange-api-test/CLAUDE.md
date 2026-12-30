@@ -109,6 +109,4 @@ If `AI-SETUP.md` exists at the repository root, it lists the one-time steps ever
 
 ## OrangeHRM application reference
 
-OrangeHRM facts are in [APP-KNOWLEDGE.md](./APP-KNOWLEDGE.md). Read Start here and the sections for the requested behavior and test layer, and verify details in the linked OpenAPI, database schema, or rendered UI.
-
-For work that needs live schema facts or row data, follow [the database MCP guidance](./APP-KNOWLEDGE.md#database-access-for-agents-and-tests). Give specialists the exact database question. Use read-only SQL for discovery and keep repeatable DB assertions and fixture cleanup in the ROA test runtime.
+OrangeHRM facts are in [APP-KNOWLEDGE.md](./APP-KNOWLEDGE.md). For live schema facts or row data, follow [the database MCP guidance](./APP-KNOWLEDGE.md#database-access-for-agents-and-tests). Use read-only SQL for discovery.
