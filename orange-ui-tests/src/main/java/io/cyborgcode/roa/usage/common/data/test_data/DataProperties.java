@@ -10,4 +10,7 @@ import org.aeonbits.owner.Config;
 })
 public interface DataProperties extends PropertyConfig {
 
+    String username();
+
+    String password();
 }

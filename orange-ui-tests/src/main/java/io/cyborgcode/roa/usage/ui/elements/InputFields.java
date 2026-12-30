@@ -3,13 +3,17 @@ package io.cyborgcode.roa.usage.ui.elements;
 import io.cyborgcode.roa.ui.components.base.ComponentType;
 import io.cyborgcode.roa.ui.selenium.InputUiElement;
 import io.cyborgcode.roa.ui.selenium.smart.SmartWebDriver;
+import io.cyborgcode.roa.usage.ui.functions.SharedUiFunctions;
 import io.cyborgcode.roa.usage.ui.types.InputFieldTypes;
 import org.openqa.selenium.By;
 import java.util.function.Consumer;
 
 public enum InputFields implements InputUiElement {
 
-    ;
+    USERNAME_FIELD(By.cssSelector(".oxd-input-group:has([name='username'])"), InputFieldTypes.OXD_INPUT_TYPE),
+    PASSWORD_FIELD(By.cssSelector(".oxd-input-group:has([name='password'])"), InputFieldTypes.OXD_INPUT_TYPE),
+    JOB_CATEGORY_NAME_FIELD(By.cssSelector(".orangehrm-card-container .oxd-form .oxd-input-group"),
+            InputFieldTypes.OXD_INPUT_TYPE, SharedUiFunctions::waitForLoadingToFinish, driver -> {});
 
     private final By locator;
     private final InputFieldTypes componentType;
