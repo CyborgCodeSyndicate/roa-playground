@@ -15,11 +15,28 @@ as pull requests.
 
 ```bash
 mvn -q -B -f orange-api-test/pom.xml test-compile
-mvn -B -f orange-api-test/pom.xml test -Pstaging
+mvn -B -f orange-api-test/pom.xml test -Pe2e,staging
 ```
+
+Maven runs independent test classes and methods concurrently in one Surefire
+fork with four JUnit workers by default. The ROA DB adapter closes shared
+connections at the end of the JUnit Jupiter run. Set
+`-Djunit.parallel.workers=<count>` to change the worker count for a run.
+Document the shared resource or ordering constraint when a test must run
+serially.
 
 The ROA libraries come from GitHub Packages: Maven needs a token for
 `github-roa-libraries` in its `settings.xml`.
+
+For SCRUM-1, supply `OHRM_SITE_USER`, `OHRM_SITE_PASSWORD`, `OHRM_ADMIN_PASSWORD`,
+`MYSQL_USER` and `MYSQL_PASSWORD` through the process environment. The staging
+database uses the local SSH forward documented in [APP-KNOWLEDGE.md](APP-KNOWLEDGE.md#database-access-for-agents-and-tests).
+The suite creates a short-lived ESS employee, leave type and entitlement per test.
+Admin signs in through ROA for setup and cleanup. The journey signs in as the
+fixture employee in a separate session for employee operations.
+For per-test cleanup evidence, use the scenario-tagged ROA log at `logs/log.log`
+by default. Match the `[scenario=Class.method]` tag on each `Leave cleanup verified`
+and `SCRUM-4 team cleanup verified` line to the test that owned the fixture.
 
 ## AI configuration
 

@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "atlassian": {
+      "type": "http",
+      "url": "https://mcp.atlassian.com/v2/mcp"
+    },
     "github": {
       "headers": {
         "Authorization": "Bearer ${GITHUB_PAT}",
@@ -7,6 +11,15 @@
       },
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "orangehrm-db": {
+      "type": "stdio",
+      "command": "toolbox",
+      "args": [
+        "--prebuilt=mysql/data",
+        "--stdio",
+        "--disable-version-check"
+      ]
     }
   }
 }

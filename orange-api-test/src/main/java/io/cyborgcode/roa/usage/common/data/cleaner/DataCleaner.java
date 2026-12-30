@@ -4,9 +4,18 @@ import io.cyborgcode.roa.framework.parameters.DataRipper;
 import io.cyborgcode.roa.framework.quest.SuperQuest;
 import java.util.function.Consumer;
 
+/** Registers application cleanup for resources owned by a test invocation. */
 public enum DataCleaner implements DataRipper<DataCleaner> {
 
-    ;
+    REMOVE_LEAVE_FIXTURES(DataCleanerFunctions::removeLeaveFixtures);
+
+    /** Provides cleanup names for Ripper annotations. */
+    public static final class Data {
+        public static final String REMOVE_LEAVE_FIXTURES = "REMOVE_LEAVE_FIXTURES";
+
+        private Data() {
+        }
+    }
 
     private final Consumer<SuperQuest> cleanUpFunction;
 
