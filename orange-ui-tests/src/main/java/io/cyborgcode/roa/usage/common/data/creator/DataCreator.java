@@ -5,7 +5,14 @@ import io.cyborgcode.roa.framework.parameters.Late;
 
 public enum DataCreator implements DataForge<DataCreator> {
 
-    ;
+    NEW_JOB_CATEGORY(DataCreatorFunctions::newJobCategory);
+
+    public static final class Data {
+        public static final String NEW_JOB_CATEGORY = "NEW_JOB_CATEGORY";
+
+        private Data() {
+        }
+    }
 
     private final Late<Object> createDataFunction;
 

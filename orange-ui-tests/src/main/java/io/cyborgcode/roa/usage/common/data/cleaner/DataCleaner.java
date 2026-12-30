@@ -6,7 +6,14 @@ import java.util.function.Consumer;
 
 public enum DataCleaner implements DataRipper<DataCleaner> {
 
-    ;
+    DELETE_OWN_JOB_CATEGORIES(DataCleanerFunctions::deleteOwnJobCategories);
+
+    public static final class Data {
+        public static final String DELETE_OWN_JOB_CATEGORIES = "DELETE_OWN_JOB_CATEGORIES";
+
+        private Data() {
+        }
+    }
 
     private final Consumer<SuperQuest> cleanUpFunction;
 
