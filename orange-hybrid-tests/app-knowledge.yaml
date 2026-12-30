@@ -1,0 +1,483 @@
+app:
+  name: "OrangeHRM"
+  domain: "Human resource management"
+  type: "Web Application (OrangeHRM OS 5.9.1, PHP backend with a Vue single-page UI per module)"
+  version: "5.9.1"
+  version_date: "2026-11-28"
+  base_url: "https://78-18-4-18.sslip.io/web/index.php"
+  description: >
+    OrangeHRM is the HR system of the company "Bench Corp". HR administrators keep the employee
+    records (PIM), maintain the organisation's reference data (job titles, locations, employment
+    statuses, nationalities) and the system user accounts that let employees sign in. Employees
+    use self-service pages (My Info, Leave, Time, Claim, Buzz, Directory). The UI is built from
+    OrangeHRM's own "oxd" Vue components (inputs, selects, autocompletes, div-based tables, toasts,
+    confirmation dialogs); there is no shadow DOM.
+    The whole site sits behind an HTTP Basic Authentication gate in front of the application login.
+  paths_note: "Every UI path below is relative to base_url; every API path is relative to base_url + /api/v2"
+
+# -------------------------------------------------
+# AUTHORITATIVE SOURCES (read these before this file's summaries)
+# -------------------------------------------------
+# This file holds what the sources below do not say: environment behaviour, seed data,
+# known issues and test guidance. For an endpoint, parameter, schema, table or column, the
+# OpenAPI spec and the database reference win over anything written here.
+sources:
+  access: >
+    All URLs below sit behind the HTTP Basic site gate (401 without it). The OpenAPI MCP server
+    cannot pass the gate by itself: point mcp.servers.openapi.specUrl in ai-config.yaml at a
+    checked-in copy of openapi.json, or at a URL that the server can reach.
+  openapi:
+    swagger_ui: "https://78-18-4-18.sslip.io/docs/"
+    spec: "https://78-18-4-18.sslip.io/docs/openapi.json"
+    format: "OpenAPI 3.1.0, info.version 2.8.1, title 'OrangeHRM 5.9.1 REST API v2'; 273 paths, 490 operations"
+    servers:
+      - "https://78-18-4-18.sslip.io/web/index.php (team server)"
+      - "http://localhost:8080/web/index.php (local Docker copy)"
+    security: "apiKey cookie 'orangehrm' (session cookie from the form login); the OAuth2 flow in the spec is the mobile-app flow and is not usable by tests"
+    generated_from: "@OA annotations in the OrangeHRM 5.9.1 source"
+    not_in_spec: >
+      11 routes have no annotations: /attendance/records, /auth/public/validation/password,
+      /core/data-groups, /core/public/version, /core/system-check, /pim/reports, /pim/reports/data,
+      /recruitment/public/vacancies, /recruitment/public/vacancies/{id}, /time/timesheets, /time/timesheets/{id}
+    caution: "Swagger 'Try it out' runs as the browser's logged-in user and changes shared data"
+  database:
+    docs: "https://78-18-4-18.sslip.io/docs/db/"
+    overview: "https://78-18-4-18.sslip.io/docs/db/README.md"
+    schema: "https://78-18-4-18.sslip.io/docs/db/schema.json (tables, columns, keys, module per table)"
+    modules: "https://78-18-4-18.sslip.io/docs/db/modules/{module}.md (admin, attendance, authentication, buzz, claim, email-and-notifications, i18n, leave, oauth, performance, pim, recruitment, reports, system, time, users-and-permissions)"
+    format: "MariaDB 11.4, 171 tables, 1067 columns, 172 foreign keys, generated from the live database in its clean state"
+
+# -------------------------------------------------
+# CREDENTIALS (names of environment variables only; never write a value here)
+# -------------------------------------------------
+credentials:
+  storage: "Windows user environment variables on the developer machine; CI must provide the same names"
+  site_gate: { username: ORANGEHRM_SITE_USER, password: ORANGEHRM_SITE_PASSWORD }
+  admin: { username: ORANGEHRM_ADMIN_USER, password: ORANGEHRM_ADMIN_PASSWORD, account: "Admin (role Admin, employee Bench Admin)" }
+  supervisor: { username: ORANGEHRM_SUPERVISOR_USER, password: ORANGEHRM_SUPERVISOR_PASSWORD, account: "sam.supervisor (ESS, supervisor of Eva and Ed)" }
+  employee_1: { username: ORANGEHRM_EMP1_USER, password: ORANGEHRM_EMP1_PASSWORD, account: "TODO: eva.employee or ed.employee?" }
+  employee_2: { username: ORANGEHRM_EMP2_USER, password: ORANGEHRM_EMP2_PASSWORD, account: "TODO: eva.employee or ed.employee?" }
+  database: { username: ORANGEHRM_DB_USER, password: ORANGEHRM_DB_PASSWORD }
+  note: "A session that started before these variables were set does not see them; restart the tool."
+
+# -------------------------------------------------
+# ACTORS / ROLES
+# -------------------------------------------------
+actors:
+  - id: "anonymous_user"
+    description: "Visitor who passed the site gate but has not logged in to OrangeHRM"
+    capabilities:
+      - view_login_page
+    restrictions:
+      - cannot_access_any_application_page
+
+  - id: "admin"
+    description: "HR administrator (user role Admin), account 'Admin' linked to employee Bench Admin"
+    capabilities:
+      - manage_employees
+      - manage_system_users
+      - manage_job_and_organization_data
+      - view_dashboard
+      - use_all_modules
+
+  - id: "ess"
+    description: >
+      Employee self-service user (user role ESS). Accounts ed.employee, eva.employee and
+      sam.supervisor exist; their logins are in the credentials section. sam.supervisor has the
+      ESS role; the Supervisor role (id 3) is not assignable and follows from hs_hr_emp_reportto rows.
+    capabilities:
+      - view_own_info
+      - apply_leave
+      - view_directory
+    restrictions:
+      - cannot_access_admin_module
+      - cannot_manage_other_employees
+
+# -------------------------------------------------
+# AUTHENTICATION
+# -------------------------------------------------
+authentication:
+  type: "HTTP Basic Authentication gate, then OrangeHRM form login (username and password)"
+  site_gate:
+    description: >
+      Every request to the host needs HTTP Basic credentials. Without them the
+      server answers 401. Browsers and API clients must both send the Basic credentials;
+      the gate strips them before OrangeHRM.
+  test_credentials: "see the credentials section (environment variable names)"
+  session_behavior:
+    - "Session cookie 'orangehrm' is created on login"
+    - "After login the user lands on the Dashboard (/dashboard/index)"
+    - "The REST API (/api/v2/...) accepts the same session cookie, so tests can reuse the UI login for API calls"
+    - "Login without a browser: GET /auth/login sets an 'orangehrm' cookie and embeds the CSRF token as :token=\"&quot;...&quot;\"; POST /auth/validate (form: _token, username, password) with that cookie answers 302 to /dashboard/index and a renewed cookie, or 302 back to /auth/login when the login is refused"
+    - "With a valid session cookie GET /auth/login redirects instead of starting a new session, so a second login must not send the old cookie"
+    - "Logout (user menu > Logout, /auth/logout) ends the session and shows the login page"
+  failure_modes:
+    - scenario: "Wrong username or password"
+      result: "User stays on the login page and an error alert 'Invalid credentials' is shown above the form"
+    - scenario: "Empty username or password"
+      result: "The form is not submitted; each empty field shows 'Required' under it"
+
+# -------------------------------------------------
+# PAGES
+# -------------------------------------------------
+pages:
+  - name: "Login"
+    path: "/auth/login"
+    content: "Username and Password fields, Login button, 'Forgot your password?' link, version 'OrangeHRM OS 5.9.1' in the footer"
+
+  - name: "Dashboard"
+    path: "/dashboard/index"
+    roles: [admin, ess]
+    content:
+      - "Widgets: Time at Work, My Actions, Quick Launch, Buzz Latest Posts, Employees on Leave Today, Employee Distribution by Sub Unit and by Location"
+
+  - name: "PIM - Employee List"
+    path: "/pim/viewEmployeeList"
+    roles: [admin]
+    content:
+      - "Search form: Employee Name (autocomplete), Employee Id, Employment Status, Include (current/past employees), Supervisor Name (autocomplete), Job Title, Sub Unit; Reset and Search buttons"
+      - "Records count and a table: Id, First (& Middle) Name, Last Name, Job Title, Employment Status, Sub Unit, Supervisor, Actions (delete, edit)"
+      - "Add button opening Add Employee"
+      - "The Employee Id filter matches exact ids only (B00 finds nothing); the API nameOrId parameter matches partially"
+      - "Each sortable header has a sort icon (.oxd-table-header-sort-icon) opening a menu: Ascending item has i.bi-sort-alpha-down, Descending i.bi-sort-alpha-up; sorting reloads rows from the server. Default order is First Name ascending; there is no way to remove a sort"
+      - "First cell of each row holds a hidden checkbox (click span.oxd-checkbox-input); a ticked row shows a Delete Selected button (.orangehrm-horizontal-padding button.oxd-button--label-danger) that opens the same confirm dialog"
+      - "The signed-in user's own row has only the edit (pencil) action, no delete (trash)"
+      - "Tables carry ARIA roles: [role=table] > [role=rowgroup] (header, body) > [role=row] > [role=columnheader] / [role=cell]; the sort dropdown (role=dropdown, not a real ARIA role), the row checkbox and the action buttons have no usable role, only oxd classes and icons"
+      - "The search form is a collapsible panel (.oxd-table-filter): the caret button in .oxd-table-filter-header hides the .oxd-table-filter-area with display:none (it stays in the page) and shows it again; the title is a translation key"
+      - "Rows load behind .oxd-table-loader, which is removed when the rows have arrived"
+      - "Delete confirmation dialog: [role=dialog] [role=document] (.orangehrm-dialog-popup) with header .orangehrm-modal-header, body .orangehrm-text-center-align, close button .oxd-dialog-close-button, Cancel button.oxd-button--ghost and Yes, Delete button.oxd-button--label-danger; it closes within about 100 ms after Cancel"
+
+  - name: "PIM - Add Employee"
+    path: "/pim/addEmployee"
+    roles: [admin]
+    content:
+      - "Photo upload, First Name (required), Middle Name, Last Name (required), Employee Id (pre-filled with the next free number, e.g. 0005)"
+      - "'Create Login Details' switch that adds Username, Status (Enabled by default), Password and Confirm Password"
+      - "Cancel and Save"
+      - "An Employee Id that already exists marks the Employee Id field as invalid and the page stays on Add Employee"
+
+  - name: "PIM - Employee details"
+    path: "/pim/viewPersonalDetails/empNumber/{empNumber}"
+    roles: [admin]
+    content:
+      - "Employee full name as the page title"
+      - "Tabs: Personal Details, Contact Details, Emergency Contacts, Dependents, Immigration, Job, Salary, Report-to, Qualifications, Memberships"
+      - "Personal Details form: First/Middle/Last Name, Employee Id, Other Id, Driver's License Number, License Expiry Date, Nationality, Marital Status, Date of Birth, Gender (Male/Female); Save"
+      - "Gender is a pair of oxd radio buttons (.oxd-radio-wrapper > label > input[type=radio] + span.oxd-radio-input) with value 1 (Male) and 2 (Female); a new employee has neither chosen. Smoker and Military Service are hidden (deprecated fields are off in PIM configuration), so the form has no checkbox"
+      - "The tab links are a.orangehrm-tabs-item; the open tab's link has the --active class (no aria-selected)"
+      - "Job tab (/pim/viewJobDetails/empNumber/{empNumber}): Joined Date, Job Title, Job Specification, Job Category, Sub Unit, Location, Employment Status; Save shows a success toast. The form loads its record after the page opens"
+
+  - name: "Admin - User Management"
+    path: "/admin/viewSystemUsers"
+    roles: [admin]
+    content:
+      - "Search form: Username, User Role (Admin, ESS), Employee Name (autocomplete), Status (Enabled, Disabled); Reset and Search"
+      - "Table: Username, User Role, Employee Name, Status, Actions (delete, edit)"
+      - "Add button opening Add User (User Role, Employee Name, Status, Username, Password, Confirm Password)"
+
+  - name: "Admin - Job Titles"
+    path: "/admin/viewJobTitleList"
+    roles: [admin]
+    content:
+      - "Table: Job Titles, Job Description, Actions (delete, edit); Add button"
+      - "Edit opens /admin/saveJobTitle/{id} with the same form as Add; Save returns to the list"
+      - "Add Job Title (/admin/saveJobTitle): Job Title (required), Job Description, Job Specification file, Note; Cancel and Save"
+
+  - name: "Admin - Add Work Shift"
+    path: "/admin/saveWorkShifts"
+    roles: [admin]
+    content:
+      - "Form: Shift Name (required), Working Hours From/To, Duration, Assigned Employees; Cancel and Save"
+      - "Assigned Employees is a multi-value autocomplete (.oxd-autocomplete-wrapper): typing a name lists matching current employees as [role=option] after a server lookup; each chosen employee becomes an .oxd-chip in the same .oxd-input-group and the input empties"
+      - "Option and chip texts are 'first middle last' with spaces collapsed; an empty middle name leaves a double space"
+
+  - name: "Other modules"
+    roles: [admin, ess]
+    content:
+      - "Leave, Time, Recruitment, My Info, Performance, Directory, Maintenance, Claim and Buzz are reachable from the side menu"
+      - "Side menu: aside ul.oxd-main-menu with a.oxd-main-menu-item links (href ends with the module path, e.g. /pim/viewPimModule); the open module's link has the active class"
+      - "Leave types, recruitment vacancies and candidates, claim events, Buzz posts, locations and employment statuses are empty in this environment"
+
+# -------------------------------------------------
+# CORE FLOWS
+# -------------------------------------------------
+core_flows:
+  - id: "login"
+    name: "User logs into OrangeHRM"
+    category: "authentication"
+    business_goal: "Give HR staff and employees access according to their role"
+    preconditions:
+      - "The browser passed the HTTP Basic site gate"
+      - "User is not logged in"
+    steps:
+      - step: 1
+        description: "Open the login page"
+      - step: 2
+        description: "Enter username and password and click Login"
+      - step: 3
+        description: "System validates the credentials and opens the Dashboard"
+    alternative_outcomes:
+      - scenario: "Invalid credentials"
+        result: "User stays on the login page and sees 'Invalid credentials'"
+      - scenario: "Empty fields"
+        result: "Each empty field shows 'Required'"
+    postconditions:
+      - "User is logged in; the side menu shows the modules allowed for the role"
+
+  - id: "logout"
+    name: "User logs out"
+    category: "authentication"
+    steps:
+      - step: 1
+        description: "Open the user menu (name in the top bar) and click Logout"
+      - step: 2
+        description: "System ends the session and shows the login page"
+    postconditions:
+      - "Application pages redirect to the login page until the user logs in again"
+
+  - id: "add_employee"
+    name: "Add an employee"
+    category: "pim"
+    business_goal: "Register a new employee record"
+    preconditions:
+      - "User is logged in as admin"
+    steps:
+      - step: 1
+        description: "PIM > Add Employee"
+      - step: 2
+        description: "Enter First Name and Last Name (Middle Name optional); keep or change the proposed Employee Id"
+      - step: 3
+        description: "Click Save; a success toast appears and the employee's Personal Details page opens"
+    alternative_outcomes:
+      - scenario: "First or Last Name empty"
+        result: "Save is refused and the empty name field shows 'Required'"
+      - scenario: "Employee Id already used"
+        result: "The Employee Id field shows 'Employee Id already exists'"
+    postconditions:
+      - "The employee appears in the Employee List and can be found by name or Id"
+
+  - id: "edit_personal_details"
+    name: "Edit an employee's personal details"
+    category: "pim"
+    steps:
+      - step: 1
+        description: "Open the employee from the Employee List (row click or edit icon)"
+      - step: 2
+        description: "Change Personal Details fields (e.g. Other Id, Driver's License Number, Gender) and click Save"
+      - step: 3
+        description: "A success toast 'Successfully Updated' appears"
+    postconditions:
+      - "The changed values are shown again after the page is reloaded"
+
+  - id: "search_employees"
+    name: "Search employees"
+    category: "pim"
+    steps:
+      - step: 1
+        description: "On the Employee List enter an Employee Id or pick a name from the Employee Name autocomplete"
+      - step: 2
+        description: "Click Search"
+    postconditions:
+      - "Only matching employees are listed; Reset restores the full list"
+
+  - id: "delete_employee"
+    name: "Delete an employee"
+    category: "pim"
+    steps:
+      - step: 1
+        description: "On the Employee List click the delete icon of a row"
+      - step: 2
+        description: "Confirm 'Are you Sure?' with 'Yes, Delete' (or 'No, Cancel')"
+    postconditions:
+      - "A 'Successfully Deleted' toast appears and the employee is no longer listed"
+    notes:
+      - "The logged-in admin's own employee record (Bench Admin) has no delete icon"
+
+  - id: "manage_job_titles"
+    name: "Create and delete job titles"
+    category: "admin"
+    steps:
+      - step: 1
+        description: "Admin > Job > Job Titles, click Add"
+      - step: 2
+        description: "Enter Job Title (required, unique) and optional description and note, click Save"
+      - step: 3
+        description: "A 'Successfully Saved' toast appears and the list opens with the new title"
+      - step: 4
+        description: "To delete: delete icon on the row, confirm with 'Yes, Delete'"
+    postconditions:
+      - "The job title list reflects the change; job titles become selectable on employees' Job tab"
+
+  - id: "search_system_users"
+    name: "Find system users"
+    category: "admin"
+    steps:
+      - step: 1
+        description: "Admin > User Management > Users; enter a username and/or choose a role, status or employee"
+      - step: 2
+        description: "Click Search"
+    postconditions:
+      - "Only matching user accounts are listed with their role, employee and status"
+
+  - id: "create_system_user"
+    name: "Give an employee a login"
+    category: "admin"
+    steps:
+      - step: 1
+        description: "Admin > User Management > Add"
+      - step: 2
+        description: "Choose User Role, pick the employee, choose Status, enter Username, Password and Confirm Password, click Save"
+    alternative_outcomes:
+      - scenario: "Any field empty"
+        result: "Each empty field shows 'Required'; an empty Confirm Password shows 'Passwords do not match'"
+    postconditions:
+      - "The user appears in the Users list and can log in"
+
+# -------------------------------------------------
+# COMPLEX SCENARIOS (TEST FLOWS)
+# -------------------------------------------------
+complex_scenarios:
+  - id: "employee_lifecycle"
+    name: "Create, find, update and delete an employee"
+    steps:
+      - step: 1
+        description: "Add an employee with a unique name"
+      - step: 2
+        description: "Find the employee in the Employee List by name"
+      - step: 3
+        description: "Change personal details and verify they persist after reload"
+      - step: 4
+        description: "Delete the employee and verify it is no longer listed"
+
+  - id: "employee_gets_login"
+    name: "New employee receives a system user"
+    steps:
+      - step: 1
+        description: "Add an employee"
+      - step: 2
+        description: "Create an ESS user for that employee"
+      - step: 3
+        description: "Search Users by the new username and verify the linked employee name"
+
+# -------------------------------------------------
+# DOMAIN ENTITIES
+# -------------------------------------------------
+domain_entities:
+  - name: "Employee"
+    description: "A person employed by Bench Corp, identified by an internal empNumber and a visible Employee Id."
+    attributes: [empNumber, employee id, first name, middle name, last name, personal details, job, supervisors]
+    seed_data:
+      - "0001 Bench Admin"
+      - "B001 Sam Supervisor (supervisor of Eva Employee and Ed Employee)"
+      - "B002 Eva Employee"
+      - "B003 Ed Employee"
+
+  - name: "System user"
+    description: "A login account linked to one employee, with a user role (Admin or ESS) and a status (Enabled or Disabled)."
+    seed_data:
+      - "Admin (Admin, Bench Admin, Enabled)"
+      - "sam.supervisor, eva.employee, ed.employee (ESS, Enabled)"
+
+  - name: "Job title"
+    description: "A named position with optional description; none exist by default."
+
+  - name: "Organization"
+    description: "General information of the company: name 'Bench Corp', country US."
+
+# -------------------------------------------------
+# TERMINOLOGY
+# -------------------------------------------------
+terminology:
+  - term: "PIM"
+    meaning: "Personnel Information Management: the employee records module."
+  - term: "ESS"
+    meaning: "Employee Self Service: the user role for ordinary employees."
+  - term: "Employee Id"
+    meaning: "The company's visible identifier of an employee (e.g. B002); different from the internal empNumber in URLs."
+  - term: "Toast"
+    meaning: "Short notification at the bottom left after a save or delete (Success / Successfully Saved, Updated or Deleted)."
+
+# -------------------------------------------------
+# BUSINESS RULES
+# -------------------------------------------------
+business_rules:
+  - id: "auth_required"
+    description: "Every application page except login requires a logged-in session"
+    category: "security"
+  - id: "employee_requires_names"
+    description: "An employee needs a first name and a last name"
+    category: "validation"
+  - id: "employee_id_unique"
+    description: "Employee Id must be unique"
+    category: "validation"
+  - id: "job_title_required_unique"
+    description: "A job title needs a name that is not already used"
+    category: "validation"
+  - id: "own_record_not_deletable"
+    description: "The logged-in user cannot delete their own employee record"
+    category: "pim"
+  - id: "delete_needs_confirmation"
+    description: "Deleting employees, users or job titles asks for confirmation"
+    category: "general"
+
+# -------------------------------------------------
+# API (HTTP)
+# -------------------------------------------------
+api:
+  available: true
+  base_path: "/web/index.php/api/v2"
+  description: >
+    The UI is driven by a JSON REST API under /api/v2. It accepts the browser's 'orangehrm'
+    session cookie (plus the Basic site-gate header). Responses have the shape
+    {"data": ..., "meta": ..., "rels": []}.
+  contract: "sources.openapi.spec is the authority for every endpoint, parameter and schema; the list below only names the ones the tests use first"
+  endpoints_used_by_tests:  # checked against openapi.json; * = required
+    - "GET /pim/employees - query: name, nameOrId, employeeId, jobTitleId, subunitId, empStatusId, includeEmployees, model, sortField, sortOrder, limit, offset"
+    - "POST /pim/employees - body: firstName*, lastName*, middleName, employeeId, empPicture; response data.empNumber"
+    - "DELETE /pim/employees - body {\"ids\": [empNumber]}"
+    - "GET|PUT /pim/employees/{empNumber}/personal-details - PUT body: firstName*, lastName*, middleName, employeeId, otherId, drivingLicenseNo, drivingLicenseExpiredDate, ssnNumber, sinNumber, gender, maritalStatus, birthday, nationalityId, nickname, smoker, militaryService"
+    - "GET|PUT /pim/employees/{empNumber}/job-details - PUT body: joinedDate, jobTitleId, empStatusId, jobCategoryId, subunitId, locationId"
+    - "GET /admin/users - query: username, userRoleId, empNumber, status, sortField, sortOrder, limit, offset; GET /admin/users/{id}"
+    - "POST /admin/users - body: username*, password*, status*, userRoleId* (1 Admin, 2 ESS), empNumber*"
+    - "DELETE /admin/users - body {\"ids\": [id]}"
+    - "GET /admin/job-titles - query: activeOnly, sortField, sortOrder, limit, offset; GET /admin/job-titles/{id}"
+    - "POST /admin/job-titles - body: title*, description, note, specification"
+    - "DELETE /admin/job-titles - body {\"ids\": [id]}"
+  spec_vs_observed:  # the live server differs from the generated spec here; trust the observation
+    - "Validation errors: the spec declares 400 (POST /pim/employees) or only 200 (POST /admin/users); the server answers 422"
+    - "GET /pim/employees/{empNumber}/personal-details for an unknown empNumber: spec 404, server 422 with invalidParamKeys [empNumber]"
+  observed_behaviour:
+    - "Calls without a session answer 401 {\"error\": {\"status\": 401, \"message\": \"Session expired\"}}; time/projects and time/customers answer 403 for the Admin user"
+    - "Validation errors answer 422 {\"error\": {\"status\": \"422\", \"message\": \"Invalid Parameter\", \"data\": {\"invalidParamKeys\": [...]}}} (status is a string here): empty firstName, Employee Id or job title already in use, weak password"
+    - "PUT personal-details answers 500 when optional fields are sent as null (for example nationalityId); send only the fields to change plus names and employeeId"
+    - "ESS users can read their own personal details but get 403 from /admin/users"
+    - "DELETE with ids that do not exist answers 404 'Records Not Found'"
+    - "GET /pim/employees/{empNumber}/personal-details for a deleted or unknown empNumber answers 422 'Invalid Parameter' with invalidParamKeys [empNumber], not 404"
+    - "The browser's own POST /pim/employees response body holds data.empNumber"
+
+# -------------------------------------------------
+# DATA ACCESS
+# -------------------------------------------------
+database:
+  available: true
+  description: >
+    MariaDB 11.4 (MySQL compatible, OrangeHRM OS 5 schema), database orangehrm, reached through an SSH
+    tunnel (see the team guide), then 127.0.0.1:3307.
+    The DB user (ORANGEHRM_DB_USER) can read and write data but not change the schema; its password
+    (ORANGEHRM_DB_PASSWORD) is never committed.
+    sources.database is the authority for tables, columns, keys and lookup values.
+    tinyint(1) flags (status, deleted, is_deleted) come back from the MariaDB driver as booleans.
+    Foreign keys to hs_hr_employee cascade or set null, so deleting an employee row with SQL also
+    removes its user and detail rows.
+  conventions:
+    - "Prefixes hs_hr_ (older) and ohrm_ (newer) are both current"
+    - "Many tables soft-delete (deleted, is_deleted, purged_at): filter those rows out in checks"
+    - "Leave requests cannot be deleted in the app, only cancelled (ohrm_leave.status 0)"
+  tables_used_by_tests:  # columns checked against schema.json
+    - "hs_hr_employee - employees (emp_number, employee_id, emp_firstname, emp_middle_name, emp_lastname, emp_other_id, emp_dri_lice_num, emp_gender, job_title_code, purged_at)"
+    - "hs_hr_employee.job_title_code - the job title assigned on the Job tab (SET NULL when the job title row is deleted)"
+    - "hs_hr_emp_reportto - supervisor links (2 seed rows); makes an employee a supervisor"
+    - "ohrm_job_title - job titles (id, job_title, job_description, note, is_deleted); deleting in the UI sets is_deleted = 1"
+    - "ohrm_user - system users (id, user_name, emp_number, user_role_id, status, deleted)"
+    - "ohrm_user_role - roles: 1 Admin, 2 ESS (assignable); 3 Supervisor, 4 ProjectAdmin, 5 Interviewer, 6 HiringManager, 7 Reviewer (derived from data)"
+  clean_state_rows: "hs_hr_employee 4, ohrm_user 4, ohrm_job_title 0, ohrm_location 0, ohrm_employment_status 0, ohrm_job_category 9, ohrm_subunit 1, ohrm_nationality 193"
