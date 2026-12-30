@@ -3,6 +3,7 @@
   "agent": {
     "provider": "claude-cloud",
     "cloudTask": "https://api.anthropic.com/v1/claude_code/routines/trig_01HoaGemPt9WWJ9RoJacbjEk/fire",
+    "featureStart": "with-tickets",
     "taskCommand": "{skill}roa:automate-tests {task.key} env=dev mode=collaborative"
   },
   "accounts": { "mode": "personal" },
